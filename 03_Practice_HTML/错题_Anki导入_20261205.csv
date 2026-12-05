@@ -1,0 +1,15 @@
+﻿Front,Back,Tags
+"<div style=""font-size: 15px; font-weight: bold; color: #1f4e79; margin-bottom: 8px;"">
+                [物理] 凸透镜成像规律（物距、像距、像的性质与应用） (2026-12-05)
+            </div>
+            <div style=""font-size: 14px; line-height: 1.6;"">
+                <p>请根据凸透镜成像规律，在下表中填写不同物距 $u$ 对应的像的特点（正倒、大小、虚实）、像的位置（同侧异侧、像距 $v$）以及主要生活应用：</p> <div class='spacer'></div> <p><div class=""img-container""><img src=""../assets/20261205_physics_convex_lens_table.png"" /></div></p>
+            </div>","<div style=""margin-bottom: 10px; border-left: 3px solid #d9534f; padding-left: 8px;"">
+                <b style=""color: #d9534f;"">【错因复盘】</b><br/><p>1. <strong>分界点混淆</strong>：容易把“一倍焦距 $f$（分虚实）”和“二倍焦距 $2f$（分大小）”记反；</p> <p>2. <strong>像距范围漏记</strong>：常忘记 $u > 2f$ 时像距 $v$ 必须在 $f < v < 2f$ 之间，以及 $f < u < 2f$ 时像距 $v > 2f$；</p> <p>3. <strong>虚实与正倒/同异侧关系模糊</strong>：实像一定<strong>倒立且异侧</strong>（能呈现在光屏上），虚像一定<strong>正立且同侧</strong>（不能呈现在光屏上）。</p>
+            </div>
+            <div style=""margin-bottom: 10px; border-left: 3px solid #2e6da4; padding-left: 8px;"">
+                <b style=""color: #2e6da4;"">【标准解析】</b><br/><li><strong>$u > 2f$</strong>：</li> <li>像的特点：<strong>倒立、缩小、实像</strong></li> <li>像的位置：<strong>异侧</strong>，像距 <strong>$f < v < 2f$</strong></li> <li>应用：<strong>照相机</strong>（监控摄像头）</li> <li><strong>$u = 2f$</strong>：</li> <li>像的特点：<strong>倒立、等大、实像</strong></li> <li>像的位置：<strong>异侧</strong>，像距 <strong>$v = 2f$</strong></li> <li>应用：<strong>测焦距</strong>（此时 $u = v = 2f$）</li> <li><strong>$f < u < 2f$</strong>：</li> <li>像的特点：<strong>倒立、放大、实像</strong></li> <li>像的位置：<strong>异侧</strong>，像距 <strong>$v > 2f$</strong></li> <li>应用：<strong>投影仪</strong>（幻灯机、电影放映机）</li> <li><strong>$u = f$</strong>：</li> <li>成像情况：<strong>不成像</strong>（折射光为平行光）</li> <li>应用：<strong>探照灯 / 平行光源</strong>（手电筒）</li> <li><strong>$u < f$</strong>：</li> <li>像的特点：<strong>正立、放大、虚像</strong></li> <li>像的位置：<strong>同侧</strong>，像距 <strong>$v > u$</strong>（像在物后方）</li> <li>应用：<strong>放大镜</strong></li>
+            </div>
+            <div style=""margin-bottom: 10px; border-left: 3px solid #f0ad4e; padding-left: 8px;"">
+                <b style=""color: #f0ad4e;"">【秒杀技巧/核心口诀】</b><br/><p>1. <strong>三句黄金口诀</strong>：</p> <li><strong>“一倍焦距分虚实（$u=f$ 不成像），二倍焦距分大小（$u=2f$ 成等大实像）”；</strong></li> <li><strong>“实像必倒立且异侧，虚像必正立且同侧”；</strong></li> <li><strong>“成实像时，物近像远像变大；成虚像时，物近像近像变小”。</strong></li> <p>2. <strong>光路可逆秒判</strong>：若题目给出物距 $u$ 和像距 $v$，比较两者大小即可直接判断缩放——<strong>物距大于像距成缩小像，物距小于像距成放大像</strong>！</p>
+            </div>",物理 凸透镜成像规律（物距、像距、像的性质与应用） 概念不清 2026-12-05

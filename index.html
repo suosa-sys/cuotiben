@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="错题本">
+    <link rel="manifest" href="manifest.json">
+    <title>初中错题本 · 无纸化刷题中心</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #f0f4f8;
+            color: #1e293b;
+            margin: 0;
+            padding: 20px;
+        }
+        .container { max-width: 780px; margin: 0 auto; }
+        h1 { text-align: center; color: #1e3a5f; font-size: 24px; margin-bottom: 6px; }
+        .subtitle { text-align: center; color: #64748b; font-size: 13.5px; margin-bottom: 20px; }
+        .tab-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 22px; }
+        .tab-btn {
+            padding: 7px 15px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+            background: #fff; color: #334155; font-size: 13.5px; font-weight: 600; cursor: pointer;
+        }
+        .tab-btn.active { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }
+        .section-title { font-size: 15px; font-weight: 700; color: #334155; margin: 18px 0 10px 4px; }
+        .exam-list { display: flex; flex-direction: column; gap: 12px; }
+        .subject-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+        .exam-item {
+            display: block; text-decoration: none; background: #fff; border: 1.5px solid #e2e8f0;
+            border-radius: 12px; padding: 16px 18px; color: inherit; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+        .item-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+        .item-title { font-size: 16px; font-weight: 700; color: #1e3a5f; }
+        .badge { font-size: 11.5px; padding: 3px 10px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+        .badge-subj { background: #dcfce7; color: #15803d; }
+        .badge-day { background: #dbeafe; color: #1d4ed8; }
+        .badge-sum { background: #ffedd5; color: #c2410c; }
+        .item-meta { display: flex; gap: 14px; font-size: 12.5px; color: #64748b; }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 无纸化错题刷题中心</h1>
+        <div class="subtitle">云端同步 · 支持离线手写 · 笔迹自动保存于本机</div>
+
+        <div class="tab-bar">
+            <button class="tab-btn active" onclick="filterTab('ALL', this)">🌟 全部展示</button>
+            <button class="tab-btn" onclick="filterTab('subj:物理', this)">⚡ 物理</button>
+            <button class="tab-btn" onclick="filterTab('daily', this)">📅 按日期刷题</button>
+        </div>
+
+        <div id="sec-subject">
+            <div class="section-title">📚 按科目专项突破</div>
+            <div class="subject-grid">
+        <a class="exam-item subject-card" data-subj="物理" data-exam="考前错题重做卷_科目_物理" data-total="1" href="03_Practice_HTML/%E8%80%83%E5%89%8D%E9%94%99%E9%A2%98%E9%87%8D%E5%81%9A%E5%8D%B7_%E7%A7%91%E7%9B%AE_%E7%89%A9%E7%90%86.html">
+            <div class="item-top">
+                <span class="item-title">⚡ 物理专项错题本</span>
+                <span class="badge badge-subj">1 题</span>
+            </div>
+            <div class="item-meta">
+                <span class="meta-stroke">✏️ 已写笔迹：0 题</span>
+                <span class="meta-mastery">✅ 已掌握：0 / 1</span>
+            </div>
+        </a>
+        </div>
+        </div>
+
+        <div id="sec-daily">
+            <div class="section-title">📅 按录入日期复习</div>
+            <div class="exam-list">
+        <a class="exam-item" data-exam="考前错题重做卷_20261205" data-total="1" href="03_Practice_HTML/%E8%80%83%E5%89%8D%E9%94%99%E9%A2%98%E9%87%8D%E5%81%9A%E5%8D%B7_20261205.html">
+            <div class="item-top">
+                <span class="item-title">📅 考前错题重做卷_20261205</span>
+                <span class="badge badge-day">每日专练 · 1 题</span>
+            </div>
+            <div class="item-meta">
+                <span class="meta-stroke">✏️ 已写笔迹：0 题</span>
+                <span class="meta-mastery">✅ 已掌握：0 / 1</span>
+            </div>
+        </a>
+        </div>
+        </div>
+
+        
+    </div>
+
+    <script>
+        function filterTab(mode, btn) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const secSubj = document.getElementById('sec-subject');
+            const secDaily = document.getElementById('sec-daily');
+            const secSum = document.getElementById('sec-summary');
+
+            if (mode === 'ALL') {
+                secSubj.classList.remove('hidden');
+                secDaily.classList.remove('hidden');
+                if (secSum) secSum.classList.remove('hidden');
+                document.querySelectorAll('.subject-card').forEach(c => c.classList.remove('hidden'));
+            } else if (mode === 'daily') {
+                secSubj.classList.add('hidden');
+                secDaily.classList.remove('hidden');
+                if (secSum) secSum.classList.remove('hidden');
+            } else if (mode.startsWith('subj:')) {
+                const target = mode.split(':')[1];
+                secSubj.classList.remove('hidden');
+                secDaily.classList.add('hidden');
+                if (secSum) secSum.classList.add('hidden');
+                document.querySelectorAll('.subject-card').forEach(c => {
+                    if (c.dataset.subj === target) c.classList.remove('hidden');
+                    else c.classList.add('hidden');
+                });
+            }
+        }
+
+        // 读取本机 localStorage 统计各卷笔迹与掌握进度
+        window.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.exam-item').forEach(card => {
+                const exam = card.dataset.exam;
+                const total = card.dataset.total;
+                const mRaw = localStorage.getItem('mistake_mastery_' + exam);
+                let mastered = 0;
+                if (mRaw) {
+                    try {
+                        const mObj = JSON.parse(mRaw);
+                        mastered = Object.values(mObj).filter(Boolean).length;
+                    } catch (e) {}
+                }
+                let strokes = 0;
+                const prefix = 'stroke_' + exam + '_';
+                for (let i = 0; i < localStorage.length; i++) {
+                    if (localStorage.key(i).startsWith(prefix)) strokes++;
+                }
+                card.querySelector('.meta-stroke').textContent = `✏️ 已写笔迹：${strokes} 题`;
+                card.querySelector('.meta-mastery').textContent = `✅ 已掌握：${mastered} / ${total}`;
+            });
+
+            if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+                navigator.serviceWorker.register('sw.js').catch(() => {});
+            }
+        });
+    </script>
+</body>
+</html>
+    

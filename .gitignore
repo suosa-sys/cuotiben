@@ -1,0 +1,8 @@
+# 忽略原始大体积手机拍照与临时缓存，只同步轻量级的错题库与刷题网页
+00_Inbox/
+01_Processed/
+03_Practice_HTML/.strokes/
+*.pyc
+__pycache__/
+.DS_Store
+Thumbs.db
