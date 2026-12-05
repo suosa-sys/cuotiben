@@ -275,7 +275,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <title>无纸化错题重做 · {date_label}</title>
@@ -743,7 +743,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                 btn.textContent = '🖐️ 防误触：关 (手/鼠可写)';
             }}
             document.querySelectorAll('.scratch-canvas').forEach(c => {{
-                c.style.touchAction = palmRejection ? 'pan-y' : 'none';
+                c.style.touchAction = palmRejection ? 'pan-x pan-y pinch-zoom' : 'pinch-zoom';
             }});
         }}
 
@@ -969,12 +969,22 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                 }}
 
                 canvas.addEventListener('touchstart', (e) => {{
+                    if (e.touches && e.touches.length > 1) {{
+                        // 双指缩放时取消未完成的笔画，防止留下杂点
+                        const st = canvasStates[idx];
+                        if (st && st.drawing) {{
+                            st.drawing = false;
+                            st.currentStroke = null;
+                        }}
+                        return;
+                    }}
                     if (palmRejection && e.touches && e.touches[0] && e.touches[0].touchType === 'stylus') {{
                         e.preventDefault();
                     }}
                 }}, {{ passive: false }});
 
                 canvas.addEventListener('touchmove', (e) => {{
+                    if (e.touches && e.touches.length > 1) return;
                     if (palmRejection && e.touches && e.touches[0] && e.touches[0].touchType === 'stylus') {{
                         e.preventDefault();
                     }}
@@ -986,14 +996,17 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                         updatePalmUI();
                     }}
                     if (palmRejection && e.pointerType === 'touch') return;
+                    if (!e.isPrimary) return;
 
                     e.preventDefault();
                     const st = canvasStates[idx];
                     st.drawing = true;
                     const rect = canvas.getBoundingClientRect();
+                    const scaleX = (canvas.width / st.dpr) / rect.width;
+                    const scaleY = (canvas.height / st.dpr) / rect.height;
                     const pt = {{
-                        x: e.clientX - rect.left,
-                        y: e.clientY - rect.top,
+                        x: (e.clientX - rect.left) * scaleX,
+                        y: (e.clientY - rect.top) * scaleY,
                         pressure: e.pressure || 0.5,
                         t: performance.now()
                     }};
@@ -1013,9 +1026,12 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                     const st = canvasStates[idx];
                     if (!st.drawing || !st.currentStroke) return;
                     if (palmRejection && e.pointerType === 'touch') return;
+                    if (!e.isPrimary) return;
                     e.preventDefault();
 
                     const rect = canvas.getBoundingClientRect();
+                    const scaleX = (canvas.width / st.dpr) / rect.width;
+                    const scaleY = (canvas.height / st.dpr) / rect.height;
                     const events = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
                     const stroke = st.currentStroke;
 
@@ -1023,8 +1039,8 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                         const pts = stroke.points;
                         const prevPt = pts[pts.length - 1];
                         const pt = {{
-                            x: ev.clientX - rect.left,
-                            y: ev.clientY - rect.top,
+                            x: (ev.clientX - rect.left) * scaleX,
+                            y: (ev.clientY - rect.top) * scaleY,
                             pressure: ev.pressure || 0.5,
                             t: performance.now()
                         }};
