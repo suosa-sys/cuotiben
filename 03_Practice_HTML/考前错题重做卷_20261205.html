@@ -404,7 +404,7 @@
             <div class="filter-group">
                 <select class="filter-select" id="filter-subject" onchange="applyFilters()">
                     <option value="ALL">全部科目</option>
-                    <option value="物理">物理</option>
+                    <option value="物理">物理</option><option value="英语">英语</option>
                 </select>
                 <select class="filter-select" id="filter-error" onchange="applyFilters()">
                     <option value="ALL">全部错因</option>
@@ -418,7 +418,7 @@
                 </button>
             </div>
             <div class="mode-group">
-                <span class="progress-pill" id="progress-text">已掌握 0 / 1</span>
+                <span class="progress-pill" id="progress-text">已掌握 0 / 3</span>
                 <button class="btn btn-secondary" style="padding:6px 12px; font-size:13px;" id="mode-btn" onclick="toggleFocusMode()">🎯 单题专注模式</button>
             </div>
         </div>
@@ -558,12 +558,282 @@
             
         </div>
         
+        <div class="problem-card" id="card-2" data-idx="2" data-id="2026-12-05_英语_2" data-subject="英语" data-error="概念不清">
+            <div class="problem-header">
+                <span class="q-num">第 2 题</span>
+                <span class="q-tag q-subj">英语</span>
+                <span class="q-tag q-topic">Unit 6 Section A 重点词汇拼写与 be going to 句型</span>
+                <span class="q-tag q-err">概念不清</span>
+                <span class="q-tag q-date">2026-12-05</span>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(2, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('2026-12-05_英语_2', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 画笔工具栏（控制整题批注画板） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 整题可手写批注（圈画重点 / 打草稿 / 写答案） <span class="save-badge" id="save-status-2"></span></span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn active" onclick="setPen(2, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn" onclick="setPen(2, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn" onclick="setPen(2, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setEraser(2, this)" title="橡皮擦">🧹 橡皮</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" onclick="setSize(2, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" onclick="setSize(2, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" onclick="setSize(2, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(2)" title="撤销上一笔">↩️ 撤销</button>
+                    <button class="tool-btn" onclick="clearCanvas(2)" title="清空画板">🗑️ 清空</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(2, this)" title="增高下方草稿区">↕️ 加高</button>
+                </div>
+            </div>
+
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板 -->
+            <div class="drawable-zone" id="zone-2">
+                <div class="problem-body">
+                    <p>请根据中文提示，默写下列 Unit 6 Section A 易错单词与重点句型：</p>
+<div class='spacer'></div>
+<p><strong>一、易错单词</strong></p>
+<p>1. 导演；主任；董事 *n.* `__________` $\to$ 指导；导演 *v.* `__________`</p>
+<p>2. 律师 *n.* `__________`</p>
+<div class='spacer'></div>
+<p><strong>二、重点句型</strong></p>
+<p>3. 我打算读更多经典作品。而且，我会继续写文章和故事。</p>
+<p>`____________________________________________________________`</p>
+<p>4. 不是每个人都知道自己想成为什么。</p>
+<p>`____________________________________________________________`</p>
+<p>5. 只要确保你在学校尽了最大的努力就行。</p>
+<p>`____________________________________________________________`</p>
+<p>6. — 你打算怎么做？ — 我打算努力学习数学。</p>
+<p>`____________________________________________________________`</p>
+<p>7. — 你还打算做什么？ — 我也打算了解人工智能。</p>
+<p>`____________________________________________________________`</p>
+                </div>
+                <div class="scratch-space" id="space-2"></div>
+                <canvas class="scratch-canvas no-print" id="canvas-2" data-id="2026-12-05_英语_2"></canvas>
+            </div>
+
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" onclick="toggleSolution(2, this)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(2, this)">🔥 做一道变式题</button>
+            </div>
+
+            <!-- 默认隐藏的解析与诊断区 -->
+            <div class="solution-panel hidden" id="sol-2">
+                <div class="solution-section">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>1. <strong>高频单词漏字母</strong>：把 `director` 拼错；把 `lawyer`（律师）漏写了 `y` 拼成 `lawer`。</p>
+<p>2. <strong>宾语从句缺谓语动词（时态混用）</strong>：第 5 句 `Just make sure you trying your best...` 中，`make sure` 后面接完整从句，误用了动名词 `trying`，应使用动词原形 `try`（一般现在时表将来）。</p>
+<p>3. <strong>固定搭配与细节遗漏</strong>：</p>
+<li>第 4 句“想<strong>成为</strong>什么”是 `what they want to be`，误写成了 `want to do`；</li>
+<li>第 6 句“努力学习……”课本固定短语为 `work hard at`；</li>
+<li>第 7 句问句漏掉了 `be` 动词 `are`（`What else are you going to do?`），答句“了解人工智能”固定搭配是 `learn about AI`，而不是 `study`。</li></div>
+                </div>
+                <div class="solution-section">
+                    <div class="sec-title sol-title">【标准解析】</div>
+                    <div class="sec-content"><p><strong>一、易错单词</strong></p>
+<p>1. <strong>director</strong> *n.* $\to$ <strong>direct</strong> *v.*</p>
+<p>2. <strong>lawyer</strong> *n.*（记忆：`law` 法律 + `-yer` 表示人）</p>
+<div class='spacer'></div>
+<p><strong>二、重点句型</strong></p>
+<p>3. <strong>I'm going to read more classics. Besides, I will continue to write articles and stories.</strong>（或 `I'm going to keep on writing articles and stories.`）</p>
+<p>4. <strong>Not everyone knows what they want to be.</strong></p>
+<p>5. <strong>Just make sure you try your best at school.</strong>（`make sure + (that) 从句`，“确保做到某事”）</p>
+<p>6. <strong>— How are you going to do that? — I'm going to work hard at math(s).</strong>（注：问“打算怎么做”用 `How`，问“打算做什么”用 `What`）</p>
+<p>7. <strong>— What else are you going to do? — I'm also going to learn about AI.</strong>（`learn about` 意为“了解；学习关于……的知识”）</p></div>
+                </div>
+                <div class="solution-section">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><p>1. <strong>“职业后缀”防漏</strong>：`law` + `yer` = `lawyer`（律师）；`direct` + `or` = `director`（导演）。</p>
+<p>2. <strong>句型防错三检查</strong>：① `be going to` 别漏 `be` 动词（`am/is/are`）；② `make sure` 后面从句必须有<strong>谓语动词</strong>；③ “成为”用 `be`，“了解”用 `learn about`。</p></div>
+                </div>
+            </div>
+
+            
+            <div class="var-panel hidden" id="var-2">
+                <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式题手写批注区 <span class="save-badge" id="save-status-var_2"></span></span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn active" onclick="setPen('var_2', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn" onclick="setPen('var_2', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn" onclick="setPen('var_2', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setEraser('var_2', this)" title="橡皮擦">🧹 橡皮</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" onclick="setSize('var_2', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" onclick="setSize('var_2', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" onclick="setSize('var_2', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('var_2')" title="撤销上一笔">↩️ 撤销</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_2')" title="清空画板">🗑️ 清空</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_2', this)" title="增高下方草稿区">↕️ 加高</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-var_2">
+                    <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
+<p>根据汉语意思完成句子（每空一词）：</p>
+<p>1. 确保你离开教室前关好门。</p>
+<p>Make sure you `________` `________` the door before leaving the classroom.</p>
+<p>2. 我姐姐打算下学期努力学习物理，并了解人工智能。</p>
+<p>My sister is going to `________` `________` `________` physics and `________` `________` AI next term.</p></div>
+                    <div class="scratch-space" id="space-var_2"></div>
+                    <canvas class="scratch-canvas no-print" id="canvas-var_2" data-id="2026-12-05_英语_2_var"></canvas>
+                </div>
+                
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(2, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-2"><p><strong>变式题解析</strong>：</p>
+<p>1. <strong>close / shut</strong>（或 `turn off` 若关灯，关门用 `close`；`make sure` 后接完整句子用动词原形）；</p>
+<p>2. <strong>work hard at</strong>；<strong>learn about</strong>。</p></div>
+                
+            </div>
+            
+        </div>
+        
+        <div class="problem-card" id="card-3" data-idx="3" data-id="2026-12-05_英语_3" data-subject="英语" data-error="概念不清">
+            <div class="problem-header">
+                <span class="q-num">第 3 题</span>
+                <span class="q-tag q-subj">英语</span>
+                <span class="q-tag q-topic">Unit 6 Section B 核心词汇拼写与名词所有格</span>
+                <span class="q-tag q-err">概念不清</span>
+                <span class="q-tag q-date">2026-12-05</span>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(3, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('2026-12-05_英语_3', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 画笔工具栏（控制整题批注画板） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 整题可手写批注（圈画重点 / 打草稿 / 写答案） <span class="save-badge" id="save-status-3"></span></span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn active" onclick="setPen(3, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn" onclick="setPen(3, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn" onclick="setPen(3, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setEraser(3, this)" title="橡皮擦">🧹 橡皮</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" onclick="setSize(3, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" onclick="setSize(3, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" onclick="setSize(3, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(3)" title="撤销上一笔">↩️ 撤销</button>
+                    <button class="tool-btn" onclick="clearCanvas(3)" title="清空画板">🗑️ 清空</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(3, this)" title="增高下方草稿区">↕️ 加高</button>
+                </div>
+            </div>
+
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板 -->
+            <div class="drawable-zone" id="zone-3">
+                <div class="problem-body">
+                    <p>请根据中文提示，默写下列 Unit 6 Section B 易错单词与重点句型：</p>
+<div class='spacer'></div>
+<p><strong>一、易错单词</strong></p>
+<p>1. 健康 *n.* `__________` $\to$ 健康的 *adj.* `__________` $\to$ 健康地 *adv.* `__________`</p>
+<p>2. 桥 *n.* `__________`</p>
+<p>3. 精力充沛的；充满活力的 *adj.* `__________`</p>
+<div class='spacer'></div>
+<p><strong>二、重点句型</strong></p>
+<p>4. 有些人可能承诺多锻炼或吃得更健康。</p>
+<p>`____________________________________________________________`</p>
+<p>5. 继续练习，对自己的能力要有信心。</p>
+<p>`____________________________________________________________`</p>
+<p>6. 我希望新的一年比今年更好，所以我打算制定三个新年计划（决心）。</p>
+<p>`____________________________________________________________`</p>
+                </div>
+                <div class="scratch-space" id="space-3"></div>
+                <canvas class="scratch-canvas no-print" id="canvas-3" data-id="2026-12-05_英语_3"></canvas>
+            </div>
+
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" onclick="toggleSolution(3, this)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(3, this)">🔥 做一道变式题</button>
+            </div>
+
+            <!-- 默认隐藏的解析与诊断区 -->
+            <div class="solution-panel hidden" id="sol-3">
+                <div class="solution-section">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>1. <strong>字母组合漏拼</strong>：</p>
+<li>`health`（健康）及其派生词 `healthy`、`healthily` 全部漏掉了字母 <strong>`l`</strong>（错写成了 `heath` / `heathy`）；</li>
+<li>`bridge`（桥）漏掉了字母 <strong>`d`</strong>（错写成了 `brige`）；</li>
+<li>`energetic`（精力充沛的）拼写混淆写成了 `enagent`。</li>
+<p>2. <strong>比较级与细节遗漏</strong>：</p>
+<li>第 4 句“吃得更健康”把比较级 `healthier` 拼错成了 `healthor`；</li>
+<li>第 5 句“自己的能力”漏掉了物主代词 `your`；</li>
+<li>第 6 句“新年决心”漏掉了名词所有格 <strong>`New Year's`</strong> 中的 `'s`。</li></div>
+                </div>
+                <div class="solution-section">
+                    <div class="sec-title sol-title">【标准解析】</div>
+                    <div class="sec-content"><p><strong>一、易错单词</strong></p>
+<p>1. <strong>health</strong> *n.* $\to$ <strong>healthy</strong> *adj.* $\to$ <strong>healthily</strong> *adv.*（注意 `ea` 后紧跟 <strong>`l`</strong>，且副词要把 `y` 变 `i` 加 `-ly`）</p>
+<p>2. <strong>bridge</strong> *n.*（`bri` + <strong>`dge`</strong>，类似 `fridge` 冰箱、`knowledge` 知识）</p>
+<p>3. <strong>energetic</strong> *adj.*（由名词 `energy` 去掉 `y` 加 `-etic` 变形而来）</p>
+<div class='spacer'></div>
+<p><strong>二、重点句型</strong></p>
+<p>4. <strong>Some people may promise to exercise more or eat healthier.</strong>（或 `eat more healthily`；`promise to do sth.` 承诺做某事）</p>
+<p>5. <strong>Keep practicing and be confident about your abilities.</strong>（`keep doing sth.` 坚持做某事；`be confident about` 对……有信心）</p>
+<p>6. <strong>I hope the new year will be better than this year, so I am going to make three New Year's resolutions.</strong>（`New Year's resolutions` 新年决心，注意大写与所有格 `'s`）</p></div>
+                </div>
+                <div class="solution-section">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><p>1. <strong>“dge” 家族拼写口诀</strong>：`bridge`（桥）、`fridge`（冰箱）结尾都是 <strong>`dge`</strong>，千万别把 `d` 吃掉！</p>
+<p>2. <strong>`health` 字母记忆</strong>：`heal`（治愈）+ `th` = `health`（健康），牢记中间有个 `l`！</p></div>
+                </div>
+            </div>
+
+            
+            <div class="var-panel hidden" id="var-3">
+                <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式题手写批注区 <span class="save-badge" id="save-status-var_3"></span></span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn active" onclick="setPen('var_3', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn" onclick="setPen('var_3', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn" onclick="setPen('var_3', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setEraser('var_3', this)" title="橡皮擦">🧹 橡皮</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" onclick="setSize('var_3', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" onclick="setSize('var_3', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" onclick="setSize('var_3', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('var_3')" title="撤销上一笔">↩️ 撤销</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_3')" title="清空画板">🗑️ 清空</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_3', this)" title="增高下方草稿区">↕️ 加高</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-var_3">
+                    <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
+<p>用所给词的适当形式填空：</p>
+<p>1. Eating more vegetables is good for your `__________` (healthy).</p>
+<p>2. Our English teacher is always `__________` (energy) in class.</p>
+<p>3. Let's make our `__________` (New Year) resolutions right now!</p></div>
+                    <div class="scratch-space" id="space-var_3"></div>
+                    <canvas class="scratch-canvas no-print" id="canvas-var_3" data-id="2026-12-05_英语_3_var"></canvas>
+                </div>
+                
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(3, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-3"><p><strong>变式题解析</strong>：</p>
+<p>1. <strong>health</strong>（形容词性物主代词 `your` 后接名词）；</p>
+<p>2. <strong>energetic</strong>（`be` 动词后接形容词作表语）；</p>
+<p>3. <strong>New Year's</strong>（“新年决心”固定用名词所有格 `New Year's resolutions`）。</p></div>
+                
+            </div>
+            
+        </div>
+        
         </div>
 
         <!-- 单题专注模式底部导航 -->
         <div class="single-nav hidden no-print" id="single-nav">
             <button class="btn btn-outline" onclick="prevCard()">⬅️ 上一题</button>
-            <span id="single-indicator" style="font-size:14px; font-weight:600; color:#334155;">1 / 1</span>
+            <span id="single-indicator" style="font-size:14px; font-weight:600; color:#334155;">1 / 3</span>
             <button class="btn btn-outline" onclick="nextCard()">下一题 ➡️</button>
             <button class="btn btn-accent" onclick="randomCard()">🎲 随机抽一题</button>
         </div>
