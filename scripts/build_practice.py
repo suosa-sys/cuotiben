@@ -169,20 +169,22 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             <div class="var-panel hidden" id="var-{idx}">
                 <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
                 <div class="scratchpad-toolbar no-print">
-                    <span class="toolbar-label">✏️ 变式题手写批注区 <span class="save-badge" id="save-status-{vkey}"></span></span>
+                    <span class="toolbar-label">✏️ 变式批注</span>
                     <div class="toolbar-tools">
                         <button class="tool-btn active" onclick="setPen('{vkey}', '#1e293b', this)" title="黑笔">⚫</button>
                         <button class="tool-btn" onclick="setPen('{vkey}', '#dc2626', this)" title="红笔">🔴</button>
                         <button class="tool-btn" onclick="setPen('{vkey}', '#2563eb', this)" title="蓝笔">🔵</button>
-                        <button class="tool-btn" onclick="setEraser('{vkey}', this)" title="橡皮擦">🧹 橡皮</button>
+                        <button class="tool-btn" onclick="setHighlighter('{vkey}', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('{vkey}', this)" title="橡皮擦">🧹</button>
                         <span class="tool-sep">|</span>
                         <button class="tool-btn size-btn active" onclick="setSize('{vkey}', 2.0, this)" title="细笔">细</button>
                         <button class="tool-btn size-btn" onclick="setSize('{vkey}', 3.2, this)" title="中笔">中</button>
                         <button class="tool-btn size-btn" onclick="setSize('{vkey}', 5.0, this)" title="粗笔">粗</button>
                         <span class="tool-sep">|</span>
-                        <button class="tool-btn" onclick="undoCanvas('{vkey}')" title="撤销上一笔">↩️ 撤销</button>
-                        <button class="tool-btn" onclick="clearCanvas('{vkey}')" title="清空画板">🗑️ 清空</button>
-                        <button class="tool-btn" onclick="toggleScratchSpace('{vkey}', this)" title="增高下方草稿区">↕️ 加高</button>
+                        <button class="tool-btn" onclick="undoCanvas('{vkey}')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('{vkey}')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('{vkey}')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('{vkey}', this)" title="加高草稿区">↕️</button>
                     </div>
                 </div>
                 <div class="drawable-zone" id="zone-{vkey}">
@@ -213,22 +215,24 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                 </button>
             </div>
 
-            <!-- 画笔工具栏（控制整题批注画板） -->
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
             <div class="scratchpad-toolbar no-print">
-                <span class="toolbar-label">✏️ 整题可手写批注（圈画重点 / 打草稿 / 写答案） <span class="save-badge" id="save-status-{idx}"></span></span>
+                <span class="toolbar-label">✏️ 批注</span>
                 <div class="toolbar-tools">
                     <button class="tool-btn active" onclick="setPen({idx}, '#1e293b', this)" title="黑笔">⚫</button>
                     <button class="tool-btn" onclick="setPen({idx}, '#dc2626', this)" title="红笔">🔴</button>
                     <button class="tool-btn" onclick="setPen({idx}, '#2563eb', this)" title="蓝笔">🔵</button>
-                    <button class="tool-btn" onclick="setEraser({idx}, this)" title="橡皮擦">🧹 橡皮</button>
+                    <button class="tool-btn" onclick="setHighlighter({idx}, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser({idx}, this)" title="橡皮擦">🧹</button>
                     <span class="tool-sep">|</span>
                     <button class="tool-btn size-btn active" onclick="setSize({idx}, 2.0, this)" title="细笔">细</button>
                     <button class="tool-btn size-btn" onclick="setSize({idx}, 3.2, this)" title="中笔">中</button>
                     <button class="tool-btn size-btn" onclick="setSize({idx}, 5.0, this)" title="粗笔">粗</button>
                     <span class="tool-sep">|</span>
-                    <button class="tool-btn" onclick="undoCanvas({idx})" title="撤销上一笔">↩️ 撤销</button>
-                    <button class="tool-btn" onclick="clearCanvas({idx})" title="清空画板">🗑️ 清空</button>
-                    <button class="tool-btn" onclick="toggleScratchSpace({idx}, this)" title="增高下方草稿区">↕️ 加高</button>
+                    <button class="tool-btn" onclick="undoCanvas({idx})" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas({idx})" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas({idx})" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace({idx}, this)" title="加高草稿区">↕️</button>
                 </div>
             </div>
 
@@ -501,10 +505,22 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             color: #475569;
             font-weight: 600;
         }}
-        .save-badge {{
-            font-weight: normal;
-            color: #16a34a;
-            margin-left: 6px;
+        .save-toast {{
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            background: rgba(15, 23, 42, 0.78);
+            color: #fff;
+            font-size: 12px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            z-index: 10000;
+        }}
+        .save-toast.show {{
+            opacity: 1;
         }}
         .toolbar-tools {{
             display: flex;
@@ -710,6 +726,9 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
         </div>
     </div>
 
+    <!-- 无感悬浮保存提示（绝不撑开或抖动页面） -->
+    <div class="save-toast no-print" id="save-toast">✓ 已保存</div>
+
     <script>
         const EXAM_NAME = "{exam_name}";
         const STORAGE_KEY = "{storage_key}";
@@ -776,6 +795,16 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             }}
         }}
 
+        let toastTimer = null;
+        function showSaveToast(msg) {{
+            const el = document.getElementById('save-toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 1100);
+        }}
+
         function scheduleSaveStroke(idx) {{
             const st = canvasStates[idx];
             if (!st) return;
@@ -784,7 +813,6 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                 const canvas = document.getElementById('canvas-' + idx);
                 const id = canvas.dataset.id;
                 const dataUrl = canvas.toDataURL('image/png');
-                const statusEl = document.getElementById('save-status-' + idx);
 
                 try {{
                     localStorage.setItem(getStrokeStorageKey(id), dataUrl);
@@ -796,14 +824,10 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                         headers: {{ 'Content-Type': 'application/json' }},
                         body: JSON.stringify({{ exam: EXAM_NAME, id, dataUrl }})
                     }}).then(r => {{
-                        if (r.ok && statusEl) {{
-                            statusEl.textContent = '✓ 已存电脑';
-                            setTimeout(() => {{ if (statusEl.textContent === '✓ 已存电脑') statusEl.textContent = ''; }}, 1800);
-                        }}
+                        if (r.ok) showSaveToast('✓ 笔迹已同步至电脑');
                     }}).catch(() => {{}});
-                }} else if (statusEl) {{
-                    statusEl.textContent = '✓ 已存本机';
-                    setTimeout(() => {{ if (statusEl.textContent === '✓ 已存本机') statusEl.textContent = ''; }}, 1500);
+                }} else {{
+                    showSaveToast('✓ 笔迹已保存');
                 }}
             }}, 1200);
         }}
@@ -818,6 +842,9 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             if (stroke.eraser) {{
                 ctx.globalCompositeOperation = 'destination-out';
                 ctx.strokeStyle = 'rgba(0,0,0,1)';
+            }} else if (stroke.highlighter) {{
+                ctx.globalCompositeOperation = 'multiply';
+                ctx.strokeStyle = 'rgba(253, 224, 71, 0.45)';
             }} else {{
                 ctx.globalCompositeOperation = 'source-over';
                 ctx.strokeStyle = stroke.color;
@@ -825,8 +852,8 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
 
             if (pts.length === 1) {{
                 ctx.beginPath();
-                ctx.arc(pts[0].x, pts[0].y, stroke.baseWidth * 0.5, 0, Math.PI * 2);
-                ctx.fillStyle = stroke.eraser ? 'rgba(0,0,0,1)' : stroke.color;
+                ctx.arc(pts[0].x, pts[0].y, (stroke.highlighter ? 14 : stroke.baseWidth) * 0.5, 0, Math.PI * 2);
+                ctx.fillStyle = stroke.eraser ? 'rgba(0,0,0,1)' : (stroke.highlighter ? 'rgba(253, 224, 71, 0.45)' : stroke.color);
                 ctx.fill();
                 ctx.restore();
                 return;
@@ -912,6 +939,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
 
         function calcPointWidth(stroke, p, prevPt) {{
             if (stroke.eraser) return 24;
+            if (stroke.highlighter) return 16;
             const base = stroke.baseWidth;
             if (p.pressure > 0 && p.pressure !== 0.5) {{
                 return base * (0.55 + p.pressure * 0.9);
@@ -943,7 +971,9 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                     color: '#1e293b',
                     baseWidth: 2.0,
                     eraser: false,
+                    highlighter: false,
                     strokes: [],
+                    redoStack: [],
                     currentStroke: null,
                     baseImg: null,
                     baseImgW: canvas.width,
@@ -1014,12 +1044,14 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                         color: st.color,
                         baseWidth: st.baseWidth,
                         eraser: st.eraser,
+                        highlighter: st.highlighter,
                         points: []
                     }};
                     pt.w = calcPointWidth(stroke, pt, null);
                     stroke.points.push(pt);
                     st.currentStroke = stroke;
                     st.strokes.push(stroke);
+                    st.redoStack = [];
                 }});
 
                 canvas.addEventListener('pointermove', (e) => {{
@@ -1064,6 +1096,9 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                             if (stroke.eraser) {{
                                 ctx.globalCompositeOperation = 'destination-out';
                                 ctx.strokeStyle = 'rgba(0,0,0,1)';
+                            }} else if (stroke.highlighter) {{
+                                ctx.globalCompositeOperation = 'multiply';
+                                ctx.strokeStyle = 'rgba(253, 224, 71, 0.45)';
                             }} else {{
                                 ctx.globalCompositeOperation = 'source-over';
                                 ctx.strokeStyle = stroke.color;
@@ -1108,6 +1143,16 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             const st = canvasStates[idx];
             st.color = color;
             st.eraser = false;
+            st.highlighter = false;
+            const bar = btn.parentElement;
+            bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }}
+
+        function setHighlighter(idx, btn) {{
+            const st = canvasStates[idx];
+            st.highlighter = true;
+            st.eraser = false;
             const bar = btn.parentElement;
             bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
@@ -1117,13 +1162,16 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             const st = canvasStates[idx];
             st.baseWidth = width;
             st.eraser = false;
+            st.highlighter = false;
             const bar = btn.parentElement;
             bar.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
         }}
 
         function setEraser(idx, btn) {{
-            canvasStates[idx].eraser = true;
+            const st = canvasStates[idx];
+            st.eraser = true;
+            st.highlighter = false;
             const bar = btn.parentElement;
             bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
@@ -1132,18 +1180,29 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
         function undoCanvas(idx) {{
             const st = canvasStates[idx];
             if (st.strokes.length > 0) {{
-                st.strokes.pop();
+                st.redoStack.push(st.strokes.pop());
+                redrawCanvas(idx);
+                scheduleSaveStroke(idx);
+            }}
+        }}
+
+        function redoCanvas(idx) {{
+            const st = canvasStates[idx];
+            if (st.redoStack && st.redoStack.length > 0) {{
+                st.strokes.push(st.redoStack.pop());
                 redrawCanvas(idx);
                 scheduleSaveStroke(idx);
             }}
         }}
 
         function clearCanvas(idx) {{
+            if (!confirm('确定要清空本题的所有手写笔迹吗？')) return;
             const canvas = document.getElementById('canvas-' + idx);
             const id = canvas.dataset.id;
             const st = canvasStates[idx];
             if (st.saveTimer) clearTimeout(st.saveTimer);
             st.strokes = [];
+            st.redoStack = [];
             st.baseImg = null;
             redrawCanvas(idx);
             localStorage.removeItem(getStrokeStorageKey(id));
@@ -1154,15 +1213,13 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                     body: JSON.stringify({{ exam: EXAM_NAME, id, dataUrl: '' }})
                 }}).catch(() => {{}});
             }}
-            const statusEl = document.getElementById('save-status-' + idx);
-            if (statusEl) statusEl.textContent = '';
+            showSaveToast('🗑️ 画板已清空');
         }}
 
         function toggleScratchSpace(idx, btn) {{
             const space = document.getElementById('space-' + idx);
             const isTall = space.style.height === '480px';
             space.style.height = isTall ? '260px' : '480px';
-            btn.textContent = isTall ? '↕️ 加高' : '↕️ 缩回';
             setTimeout(() => syncCanvasSize(idx), 220);
         }}
 
