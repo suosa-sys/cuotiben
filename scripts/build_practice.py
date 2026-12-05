@@ -176,6 +176,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                         <button class="tool-btn" onclick="setPen('{vkey}', '#2563eb', this)" title="蓝笔">🔵</button>
                         <button class="tool-btn" onclick="setHighlighter('{vkey}', this)" title="荧光笔划重点">🖍️</button>
                         <button class="tool-btn" onclick="setEraser('{vkey}', this)" title="橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('{vkey}', this)" title="圈选擦除：画圈消除圈内笔迹">⭕</button>
                         <span class="tool-sep">|</span>
                         <button class="tool-btn size-btn active" onclick="setSize('{vkey}', 2.0, this)" title="细笔">细</button>
                         <button class="tool-btn size-btn" onclick="setSize('{vkey}', 3.2, this)" title="中笔">中</button>
@@ -224,6 +225,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                     <button class="tool-btn" onclick="setPen({idx}, '#2563eb', this)" title="蓝笔">🔵</button>
                     <button class="tool-btn" onclick="setHighlighter({idx}, this)" title="荧光笔划重点">🖍️</button>
                     <button class="tool-btn" onclick="setEraser({idx}, this)" title="橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase({idx}, this)" title="圈选擦除：画圈消除圈内笔迹">⭕</button>
                     <span class="tool-sep">|</span>
                     <button class="tool-btn size-btn active" onclick="setSize({idx}, 2.0, this)" title="细笔">细</button>
                     <button class="tool-btn size-btn" onclick="setSize({idx}, 3.2, this)" title="中笔">中</button>
@@ -836,6 +838,22 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             const pts = stroke.points;
             if (!pts || pts.length === 0) return;
 
+            if (stroke.lassoClip) {{
+                if (pts.length < 3) return;
+                ctx.save();
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.fillStyle = 'rgba(0,0,0,1)';
+                ctx.beginPath();
+                ctx.moveTo(pts[0].x, pts[0].y);
+                for (let i = 1; i < pts.length; i++) {{
+                    ctx.lineTo(pts[i].x, pts[i].y);
+                }}
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+                return;
+            }}
+
             ctx.save();
             ctx.lineCap = 'round';
             ctx.lineJoin = 'round';
@@ -972,6 +990,8 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                     baseWidth: 2.0,
                     eraser: false,
                     highlighter: false,
+                    lassoErase: false,
+                    lassoPoints: [],
                     strokes: [],
                     redoStack: [],
                     currentStroke: null,
@@ -1040,6 +1060,10 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                         pressure: e.pressure || 0.5,
                         t: performance.now()
                     }};
+                    if (st.lassoErase) {{
+                        st.lassoPoints = [pt];
+                        return;
+                    }}
                     const stroke = {{
                         color: st.color,
                         baseWidth: st.baseWidth,
@@ -1056,7 +1080,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
 
                 canvas.addEventListener('pointermove', (e) => {{
                     const st = canvasStates[idx];
-                    if (!st.drawing || !st.currentStroke) return;
+                    if (!st.drawing) return;
                     if (palmRejection && e.pointerType === 'touch') return;
                     if (!e.isPrimary) return;
                     e.preventDefault();
@@ -1064,6 +1088,31 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                     const rect = canvas.getBoundingClientRect();
                     const scaleX = (canvas.width / st.dpr) / rect.width;
                     const scaleY = (canvas.height / st.dpr) / rect.height;
+
+                    if (st.lassoErase) {{
+                        const lp = st.lassoPoints;
+                        const prev = lp[lp.length - 1];
+                        const nx = (e.clientX - rect.left) * scaleX;
+                        const ny = (e.clientY - rect.top) * scaleY;
+                        if (prev && Math.hypot(nx - prev.x, ny - prev.y) < 2.5) return;
+                        lp.push({{ x: nx, y: ny }});
+                        redrawCanvas(idx);
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.moveTo(lp[0].x, lp[0].y);
+                        for (let i = 1; i < lp.length; i++) ctx.lineTo(lp[i].x, lp[i].y);
+                        ctx.closePath();
+                        ctx.fillStyle = 'rgba(239, 68, 68, 0.12)';
+                        ctx.fill();
+                        ctx.setLineDash([6, 4]);
+                        ctx.strokeStyle = '#ef4444';
+                        ctx.lineWidth = 1.8;
+                        ctx.stroke();
+                        ctx.restore();
+                        return;
+                    }}
+
+                    if (!st.currentStroke) return;
                     const events = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
                     const stroke = st.currentStroke;
 
@@ -1117,6 +1166,19 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                     const st = canvasStates[idx];
                     if (!st.drawing) return;
                     st.drawing = false;
+                    if (st.lassoErase) {{
+                        if (st.lassoPoints && st.lassoPoints.length >= 3) {{
+                            st.strokes.push({{ lassoClip: true, points: st.lassoPoints.slice() }});
+                            st.redoStack = [];
+                            st.lassoPoints = [];
+                            redrawCanvas(idx);
+                            scheduleSaveStroke(idx);
+                        }} else {{
+                            st.lassoPoints = [];
+                            redrawCanvas(idx);
+                        }}
+                        return;
+                    }}
                     if (st.currentStroke && st.currentStroke.points.length === 1) {{
                         drawSmoothStroke(ctx, st.currentStroke);
                     }}
@@ -1144,6 +1206,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             st.color = color;
             st.eraser = false;
             st.highlighter = false;
+            st.lassoErase = false;
             const bar = btn.parentElement;
             bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
@@ -1153,6 +1216,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             const st = canvasStates[idx];
             st.highlighter = true;
             st.eraser = false;
+            st.lassoErase = false;
             const bar = btn.parentElement;
             bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
@@ -1163,6 +1227,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             st.baseWidth = width;
             st.eraser = false;
             st.highlighter = false;
+            st.lassoErase = false;
             const bar = btn.parentElement;
             bar.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
@@ -1171,6 +1236,17 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
         function setEraser(idx, btn) {{
             const st = canvasStates[idx];
             st.eraser = true;
+            st.highlighter = false;
+            st.lassoErase = false;
+            const bar = btn.parentElement;
+            bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }}
+
+        function setLassoErase(idx, btn) {{
+            const st = canvasStates[idx];
+            st.lassoErase = true;
+            st.eraser = false;
             st.highlighter = false;
             const bar = btn.parentElement;
             bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => b.classList.remove('active'));
