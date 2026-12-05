@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mistake-book-20261205102302';
+const CACHE_NAME = 'mistake-book-20261205110125';
 const URLS_TO_CACHE = ["./", "./index.html", "./manifest.json", "./03_Practice_HTML/%E8%80%83%E5%89%8D%E9%94%99%E9%A2%98%E9%87%8D%E5%81%9A%E5%8D%B7_20261205.html", "./03_Practice_HTML/%E8%80%83%E5%89%8D%E9%94%99%E9%A2%98%E9%87%8D%E5%81%9A%E5%8D%B7_%E7%A7%91%E7%9B%AE_%E7%89%A9%E7%90%86.html", "./assets/20261205_physics_convex_lens_table.png"];
 
 self.addEventListener('install', event => {

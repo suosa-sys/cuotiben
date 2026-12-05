@@ -164,10 +164,32 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
 
         var_block = ""
         if var_q_html:
+            vkey = f"var_{idx}"
             var_block = f"""
             <div class="var-panel hidden" id="var-{idx}">
                 <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
-                <div class="var-body">{var_q_html}</div>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式题手写批注区 <span class="save-badge" id="save-status-{vkey}"></span></span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn active" onclick="setPen('{vkey}', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn" onclick="setPen('{vkey}', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn" onclick="setPen('{vkey}', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setEraser('{vkey}', this)" title="橡皮擦">🧹 橡皮</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" onclick="setSize('{vkey}', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" onclick="setSize('{vkey}', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" onclick="setSize('{vkey}', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('{vkey}')" title="撤销上一笔">↩️ 撤销</button>
+                        <button class="tool-btn" onclick="clearCanvas('{vkey}')" title="清空画板">🗑️ 清空</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('{vkey}', this)" title="增高下方草稿区">↕️ 加高</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-{vkey}">
+                    <div class="problem-body var-body">{var_q_html}</div>
+                    <div class="scratch-space" id="space-{vkey}"></div>
+                    <canvas class="scratch-canvas no-print" id="canvas-{vkey}" data-id="{m['id']}_var"></canvas>
+                </div>
                 {f'''
                 <button class="btn btn-sm btn-outline" onclick="toggleVarAns({idx}, this)">查看变式题解析</button>
                 <div class="var-ans hidden" id="var-ans-{idx}">{var_a_html}</div>
@@ -904,7 +926,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
 
         function initCanvases() {{
             document.querySelectorAll('.scratch-canvas').forEach(canvas => {{
-                const idx = canvas.id.split('-')[1];
+                const idx = canvas.id.replace('canvas-', '');
                 const id = canvas.dataset.id;
                 const zone = document.getElementById('zone-' + idx);
                 const ctx = canvas.getContext('2d');
@@ -1140,6 +1162,9 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             const isHidden = el.classList.contains('hidden');
             el.classList.toggle('hidden');
             btn.textContent = isHidden ? '收起变式题' : '🔥 做一道变式题';
+            if (isHidden) {{
+                setTimeout(() => syncCanvasSize('var_' + idx), 30);
+            }}
         }}
 
         function toggleVarAns(idx, btn) {{

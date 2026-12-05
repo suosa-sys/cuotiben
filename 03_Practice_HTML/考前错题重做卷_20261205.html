@@ -520,12 +520,33 @@
             
             <div class="var-panel hidden" id="var-1">
                 <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
-                <div class="var-body"><p><strong>变式题</strong>：</p>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式题手写批注区 <span class="save-badge" id="save-status-var_1"></span></span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn active" onclick="setPen('var_1', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn" onclick="setPen('var_1', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn" onclick="setPen('var_1', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setEraser('var_1', this)" title="橡皮擦">🧹 橡皮</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" onclick="setSize('var_1', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" onclick="setSize('var_1', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" onclick="setSize('var_1', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('var_1')" title="撤销上一笔">↩️ 撤销</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_1')" title="清空画板">🗑️ 清空</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_1', this)" title="增高下方草稿区">↕️ 加高</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-var_1">
+                    <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
 <p>小明用焦距为 $10\text{ cm}$ 的凸透镜做成像实验，当蜡烛距离凸透镜 $15\text{ cm}$ 时，移动光屏可在光屏上得到一个清晰的像，下列说法正确的是 ( )</p>
 <p>A. 所成的像是倒立、缩小的实像，应用是照相机</p>
 <p>B. 所成的像是倒立、放大的实像，应用是投影仪</p>
 <p>C. 所成的像是正立、放大的虚像，应用是放大镜</p>
 <p>D. 若将蜡烛再靠近凸透镜 $2\text{ cm}$，光屏应向靠近凸透镜的方向移动才能再次成清晰的像</p></div>
+                    <div class="scratch-space" id="space-var_1"></div>
+                    <canvas class="scratch-canvas no-print" id="canvas-var_1" data-id="2026-12-05_物理_1_var"></canvas>
+                </div>
                 
                 <button class="btn btn-sm btn-outline" onclick="toggleVarAns(1, this)">查看变式题解析</button>
                 <div class="var-ans hidden" id="var-ans-1"><p><strong>变式题解析</strong>：</p>
@@ -764,7 +785,7 @@
 
         function initCanvases() {
             document.querySelectorAll('.scratch-canvas').forEach(canvas => {
-                const idx = canvas.id.split('-')[1];
+                const idx = canvas.id.replace('canvas-', '');
                 const id = canvas.dataset.id;
                 const zone = document.getElementById('zone-' + idx);
                 const ctx = canvas.getContext('2d');
@@ -1000,6 +1021,9 @@
             const isHidden = el.classList.contains('hidden');
             el.classList.toggle('hidden');
             btn.textContent = isHidden ? '收起变式题' : '🔥 做一道变式题';
+            if (isHidden) {
+                setTimeout(() => syncCanvasSize('var_' + idx), 30);
+            }
         }
 
         function toggleVarAns(idx, btn) {
