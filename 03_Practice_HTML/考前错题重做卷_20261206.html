@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>无纸化错题重做 · 2026年12月06日</title>
+    <script>
+    window.MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        },
+        svg: { fontCache: 'global' }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        @page { size: A4; margin: 15mm; }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            color: #1f2937;
+            line-height: 1.65;
+            margin: 0;
+            padding: 12px;
+            background-color: #f0f4f8;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .page-container {
+            max-width: 920px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 20px 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+        .home-link {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 6px;
+            background: #eff6ff;
+            display: none;
+        }
+        .sync-badge {
+            font-size: 12px;
+            color: #64748b;
+        }
+        .exam-title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e3a5f;
+            margin-bottom: 4px;
+        }
+        .exam-subtitle {
+            text-align: center;
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        /* 顶部交互控制栏 */
+        .control-bar {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .filter-group, .mode-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .filter-select {
+            padding: 6px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 13px;
+            background: #fff;
+            color: #334155;
+        }
+        .palm-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #475569;
+        }
+        .palm-btn.active {
+            background: #0f766e;
+            color: #fff;
+            border-color: #0f766e;
+        }
+        .progress-pill {
+            font-size: 12.5px;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+
+        /* 卡片样式 */
+        .problem-card {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 22px;
+            background: #fff;
+            transition: border-color 0.2s;
+            page-break-inside: avoid;
+        }
+        .problem-card.mastered {
+            border-color: #86efac;
+            background: #f0fdf4;
+        }
+        /* 单题全屏沉浸模式 */
+        .problem-card.fullscreen-mode {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            margin: 0;
+            border-radius: 0;
+            border: none;
+            overflow-y: auto;
+            padding: 16px 24px 40px 24px;
+            background: #ffffff;
+        }
+        .problem-header {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #e5e7eb;
+        }
+        .q-num {
+            font-weight: 700;
+            font-size: 16px;
+            color: #1e3a5f;
+        }
+        .q-tag {
+            font-size: 11.5px;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        .q-subj { background: #dbeafe; color: #1d4ed8; font-weight: 600; }
+        .q-topic { background: #dcfce7; color: #15803d; }
+        .q-err { background: #fee2e2; color: #b91c1c; }
+        .q-date { background: #f1f5f9; color: #64748b; }
+
+        .btn-fullscreen {
+            margin-left: auto;
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            font-size: 12.5px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #334155;
+        }
+        .btn-fullscreen.is-fs {
+            background: #1e3a5f;
+            color: #fff;
+            border-color: #1e3a5f;
+        }
+        .btn-mastery {
+            padding: 5px 12px;
+            border-radius: 999px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            font-size: 12.5px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #475569;
+        }
+        .btn-mastery.is-done {
+            background: #16a34a;
+            color: #fff;
+            border-color: #16a34a;
+        }
+
+        /* 顶部吸顶画笔工具栏 */
+        .scratchpad-toolbar {
+            background: #f1f5f9;
+            padding: 7px 10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid #cbd5e1;
+            border-bottom: none;
+            border-radius: 8px 8px 0 0;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+        .toolbar-label {
+            font-size: 12px;
+            color: #475569;
+            font-weight: 600;
+        }
+        .save-toast {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            background: rgba(15, 23, 42, 0.78);
+            color: #fff;
+            font-size: 12px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            z-index: 10000;
+        }
+        .save-toast.show {
+            opacity: 1;
+        }
+        .toolbar-tools {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px;
+        }
+        .tool-sep {
+            color: #cbd5e1;
+            margin: 0 2px;
+            font-size: 12px;
+        }
+        .tool-btn {
+            padding: 5px 9px;
+            font-size: 12.5px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            background: #fff;
+            cursor: pointer;
+            color: #334155;
+        }
+        .tool-btn:hover { background: #e2e8f0; }
+        .tool-btn.active {
+            background: #1e3a5f;
+            color: #fff;
+            border-color: #1e3a5f;
+        }
+
+        /* 整题可手写区域：支持 4 种纸张底纹模板 */
+        .drawable-zone {
+            position: relative;
+            border: 1px solid #cbd5e1;
+            border-radius: 0 0 8px 8px;
+            padding: 16px 16px 0 16px;
+            margin-bottom: 14px;
+            background-color: #fffdf9;
+            background-image: radial-gradient(#d8dee9 1px, transparent 1px);
+            background-size: 20px 20px;
+            overflow: hidden;
+        }
+        .drawable-zone.paper-lined {
+            background-color: #fffdf9;
+            background-image: linear-gradient(to bottom, transparent 31px, #e2e8f0 32px);
+            background-size: 100% 32px;
+        }
+        .drawable-zone.paper-grid {
+            background-color: #fffdf9;
+            background-image:
+                linear-gradient(to right, #e5e7eb 1px, transparent 1px),
+                linear-gradient(to bottom, #e5e7eb 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+        .drawable-zone.paper-plain {
+            background-color: #ffffff;
+            background-image: none;
+        }
+        .problem-body {
+            position: relative;
+            z-index: 1;
+            font-size: 15.5px;
+            pointer-events: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .img-container {
+            text-align: center;
+            margin: 12px 0;
+        }
+        .img-container img {
+            max-width: 92%;
+            max-height: 300px;
+            height: auto;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            background: #fff;
+        }
+        .scratch-space {
+            height: 260px;
+            transition: height 0.2s;
+        }
+        .scratch-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            cursor: crosshair;
+            touch-action: none;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            background: transparent;
+        }
+
+        /* 按钮区 */
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn:hover { opacity: 0.92; }
+        .btn-primary { background: #2563eb; color: #fff; }
+        .btn-accent { background: #ea580c; color: #fff; }
+        .btn-secondary { background: #475569; color: #fff; }
+        .btn-outline { background: #fff; color: #2563eb; border: 1px solid #2563eb; }
+        .btn-sm { padding: 5px 12px; font-size: 13px; margin-top: 8px; }
+
+        /* 答案与变式题折叠区 */
+        .hidden { display: none !important; }
+        .solution-panel, .var-panel {
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: 8px;
+        }
+        .solution-panel {
+            background: #f8fafc;
+            border-left: 4px solid #2563eb;
+        }
+        .var-panel {
+            background: #fff7ed;
+            border-left: 4px solid #ea580c;
+        }
+        .var-header {
+            font-weight: 700;
+            color: #c2410c;
+            margin-bottom: 8px;
+        }
+        .var-ans {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #fdba74;
+            font-size: 14px;
+        }
+        .solution-section { margin-bottom: 10px; font-size: 14.5px; }
+        .sec-title { font-weight: 700; margin-bottom: 4px; }
+        .error-title { color: #dc2626; }
+        .sol-title { color: #1d4ed8; }
+        .tip-title { color: #d97706; }
+        .sec-content { padding-left: 6px; }
+        p { margin: 4px 0; }
+        li { margin-left: 18px; }
+
+        .single-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        @media print {
+            body { background: #fff; padding: 0; }
+            .page-container { box-shadow: none; padding: 0; max-width: 100%; }
+            .no-print { display: none !important; }
+            .solution-panel { display: block !important; }
+            .drawable-zone { border: none; background: #fff; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="top-nav no-print">
+            <a href="../index.html" class="home-link" id="home-link">⬅️ 返回错题本目录</a>
+            <span class="sync-badge" id="sync-mode-badge"></span>
+        </div>
+
+        <div class="exam-title">无纸化错题重做本 · 2026年12月06日</div>
+        <div class="exam-subtitle">录入批次：2026年12月06日 当日专属交互重做本  |  支持全屏作答 & 直接在题干/配图上画辅助线</div>
+
+        <!-- 顶部交互控制栏 -->
+        <div class="control-bar no-print">
+            <div class="filter-group">
+                <select class="filter-select" id="filter-subject" onchange="applyFilters()">
+                    <option value="ALL">全部科目</option>
+                    <option value="数学">数学</option>
+                </select>
+                <select class="filter-select" id="filter-error" onchange="applyFilters()">
+                    <option value="ALL">全部错因</option>
+                    <option value="思路卡壳">思路卡壳</option><option value="思路卡壳 / 审题遗漏">思路卡壳 / 审题遗漏</option><option value="思路卡壳 / 计算失误">思路卡壳 / 计算失误</option>
+                </select>
+                <label style="font-size:13px; color:#475569; cursor:pointer; display:flex; align-items:center; gap:4px;">
+                    <input type="checkbox" id="hide-mastered" onchange="applyFilters()"> 隐藏已掌握
+                </label>
+                <button class="palm-btn" id="palm-btn" onclick="togglePalmRejection()" title="开启后仅 Apple Pencil 可写字，手掌/手指防误触且可滑屏">
+                    🖐️ 防误触：关
+                </button>
+                <button class="palm-btn" id="paper-btn" onclick="cyclePaperTemplate()" title="切换纸张底纹：点阵 / 横线 / 方格 / 纯白">
+                    📄 纸张：点阵
+                </button>
+            </div>
+            <div class="mode-group">
+                <span class="progress-pill" id="progress-text">已掌握 0 / 3</span>
+                <button class="btn btn-secondary" style="padding:6px 12px; font-size:13px;" id="mode-btn" onclick="toggleFocusMode()">🎯 单题专注模式</button>
+            </div>
+        </div>
+
+        <!-- 试题列表 -->
+        <div id="problems-container">
+            
+        <div class="problem-card" id="card-1" data-idx="1" data-id="2026-12-06_数学_1" data-subject="数学" data-error="思路卡壳">
+            <div class="problem-header">
+                <span class="q-num">第 1 题</span>
+                <span class="q-tag q-subj">数学</span>
+                <span class="q-tag q-topic">等边三角形“手拉手”全等模型与“8字形”导角</span>
+                <span class="q-tag q-err">思路卡壳</span>
+                <span class="q-tag q-date">2026-12-06</span>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(1, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('2026-12-06_数学_1', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn active" onclick="setPen(1, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn" onclick="setPen(1, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn" onclick="setPen(1, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(1, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(1, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(1, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(1, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" onclick="setSize(1, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" onclick="setSize(1, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" onclick="setSize(1, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(1)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(1)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(1)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(1, this)" title="加高草稿区">↕️</button>
+                </div>
+            </div>
+
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-1">
+                <div class="problem-body">
+                    <p>如图，点 $A, B, C$ 在一条直线上，$\triangle ABD$ 和 $\triangle BCE$ 是等边三角形，连接 $AE$，交 $BD$ 于点 $P$，连接 $CD$，分别交 $BE, AE$ 于点 $Q, M$，连接 $BM, PQ$，则 $\angle AMD$ 的度数为（  ）</p>
+<div class='spacer'></div>
+<p>A. $45^\circ$　　B. $60^\circ$　　C. $75^\circ$　　D. $90^\circ$</p>
+<div class='spacer'></div>
+<p><div class="img-container"><img src="../assets/20261206_math_q10_equilateral_handinhand.png" /></div></p>
+                </div>
+                <div class="scratch-space" id="space-1"></div>
+                <svg class="scratch-canvas no-print" id="canvas-1" data-id="2026-12-06_数学_1"></svg>
+            </div>
+
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" onclick="toggleSolution(1, this)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(1, this)">🔥 做一道变式题</button>
+            </div>
+
+            <!-- 默认隐藏的解析与诊断区 -->
+            <div class="solution-panel hidden" id="sol-1">
+                <div class="solution-section">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>从原图痕迹来看，题号被重点圈出，但图形上没有任何角标或辅助全等标记，说明未能快速建立<strong>“手拉手”全等模型（$\triangle ABE \cong \triangle DBC$）</strong>与<strong>“8字形”导角</strong>的反射弧，面对多条交线（$BM, PQ$ 等干扰线段）容易被图形复杂度吓住。</p></div>
+                </div>
+                <div class="solution-section">
+                    <div class="sec-title sol-title">【标准解析】</div>
+                    <div class="sec-content"><p>1. <strong>利用等边三角形性质证“手拉手”全等</strong>：</p>
+<li>$\because \triangle ABD$ 和 $\triangle BCE$ 是等边三角形，</li>
+<li>$\therefore AB = DB$，$BE = BC$，$\angle ABD = \angle CBE = 60^\circ$。</li>
+<li>又 $\because$ 点 $A, B, C$ 共线，$\therefore \angle DBE = 180^\circ - 60^\circ - 60^\circ = 60^\circ$。</li>
+<li>$\therefore \angle ABE = \angle ABD + \angle DBE = 120^\circ$，$\angle DBC = \angle DBE + \angle CBE = 120^\circ$，即 <strong>$\angle ABE = \angle DBC$</strong>。</li>
+<li>在 $\triangle ABE$ 和 $\triangle DBC$ 中：</li>
+<p>$$AB = DB, \quad \angle ABE = \angle DBC, \quad BE = BC$$</p>
+<li>$\therefore$ <strong>$\triangle ABE \cong \triangle DBC \ (\text{SAS})$</strong>。</li>
+<p>2. <strong>利用“8字形”导角求 $\angle AMD$</strong>：</p>
+<li>由全等得对应角相等：<strong>$\angle BAE = \angle BDC$</strong>（即 $\angle BAP = \angle MDP$）。</li>
+<li>在 $\triangle ABP$ 和 $\triangle DMP$ 中，对顶角 <strong>$\angle APB = \angle DPM$</strong>，</li>
+<li>根据三角形内角和定理（“8字形”结论）：</li>
+<p>$$\angle PMD = \angle PBA = \angle ABD = 60^\circ$$</p>
+<li>即 <strong>$\angle AMD = 60^\circ$</strong>。</li>
+<div class='spacer'></div>
+<p><strong>答案</strong>：<strong>B</strong></p></div>
+                </div>
+                <div class="solution-section">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><li><strong>共顶点等边“手拉手”必出四大结论</strong>：① 拉手线相等（$AE = CD$）；② <strong>拉手线夹角等于旋转角 $60^\circ$</strong>（$\angle AMD = 60^\circ$，$\angle AMC = 120^\circ$）；③ 交点连线平分夹角（$BM$ 平分 $\angle AMC$）；④ $\triangle BPQ$ 是等边三角形且 $PQ \parallel AC$。</li>
+<li><strong>破题信号</strong>：看到“共顶点、双等边”直接忽略多余干扰线，秒杀拉手线夹角 $= 60^\circ$（或 $120^\circ$，视锐角/钝角位置而定）。</li></div>
+                </div>
+            </div>
+
+            
+            <div class="var-panel hidden" id="var-1">
+                <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式批注</span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn active" onclick="setPen('var_1', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn" onclick="setPen('var_1', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn" onclick="setPen('var_1', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter('var_1', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('var_1', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('var_1', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('var_1', this)" title="套索拖动挪位置">🧲</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" onclick="setSize('var_1', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" onclick="setSize('var_1', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" onclick="setSize('var_1', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('var_1')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('var_1')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_1')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_1', this)" title="加高草稿区">↕️</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-var_1">
+                    <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
+<p>如图，点 $A, B, C$ 在同一直线上，$\triangle ABD$ 和 $\triangle BCE$ 均为等边三角形，连接 $AE$ 交 $BD$ 于 $P$，连接 $CD$ 交 $BE$ 于 $Q$，交 $AE$ 于 $M$。下列结论中<strong>不一定</strong>成立的是（  ）</p>
+<p>A. $AE = CD$　　B. $\triangle PBQ$ 是等边三角形　　C. $PQ \parallel AC$　　D. $BM \perp AE$</p></div>
+                    <div class="scratch-space" id="space-var_1"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-var_1" data-id="2026-12-06_数学_1_var"></svg>
+                </div>
+                
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(1, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-1"><p><strong>变式题解析</strong>：</p>
+<li>由 $\triangle ABE \cong \triangle DBC \ (\text{SAS})$ 可得 $AE = CD$（A 正确），且 $\angle BAP = \angle BDQ$。</li>
+<li>再证 $\triangle ABP \cong \triangle DBQ \ (\text{ASA})$，得 $BP = BQ$；又 $\angle PBQ = 60^\circ$，故 $\triangle PBQ$ 是等边三角形（B 正确）。</li>
+<li>由 $\angle BPQ = 60^\circ = \angle ABD$（内错角相等），得 $PQ \parallel AC$（C 正确）。</li>
+<li>$BM$ 平分 $\angle AMC$（$\angle AMB = \angle CMB = 60^\circ$），因此 $\angle AMB = 60^\circ \neq 90^\circ$，故 $BM$ 不垂直于 $AE$（D 错误）。</li>
+<div class='spacer'></div>
+<p><strong>答案</strong>：<strong>D</strong></p></div>
+                
+            </div>
+            
+        </div>
+        
+        <div class="problem-card" id="card-2" data-idx="2" data-id="2026-12-06_数学_2" data-subject="数学" data-error="思路卡壳 / 计算失误">
+            <div class="problem-header">
+                <span class="q-num">第 2 题</span>
+                <span class="q-tag q-subj">数学</span>
+                <span class="q-tag q-topic">等腰三角形（30°-30°-120°）与平面直角坐标系规律探究</span>
+                <span class="q-tag q-err">思路卡壳 / 计算失误</span>
+                <span class="q-tag q-date">2026-12-06</span>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(2, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('2026-12-06_数学_2', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn active" onclick="setPen(2, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn" onclick="setPen(2, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn" onclick="setPen(2, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(2, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(2, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(2, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(2, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" onclick="setSize(2, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" onclick="setSize(2, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" onclick="setSize(2, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(2)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(2)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(2)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(2, this)" title="加高草稿区">↕️</button>
+                </div>
+            </div>
+
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-2">
+                <div class="problem-body">
+                    <p>数学活动课上，同学们把底角为 $30^\circ$ 的等腰三角形称为“友好三角形”，并利用“友好三角形”进行规律探究。如图，在平面直角坐标系中，点 $A_1$ 在经过原点的直线 $l$ 上，$OA_1 = 1$，点 $B_1$ 在 $x$ 轴正半轴上，$\triangle A_1OB_1$ 是以 $OB_1$ 为底边的“友好三角形”，以 $A_1B_1$ 为底边向右作“友好三角形” $\triangle A_1B_1C_1$；过点 $C_1$ 作 $A_1B_1$ 的平行线，分别交直线 $l$ 和 $x$ 轴正半轴于点 $A_2, B_2$，以 $A_2B_2$ 为底边向右作“友好三角形” $\triangle A_2B_2C_2$；过点 $C_2$ 作 $A_2B_2$ 的平行线，分别交直线 $l$ 和 $x$ 轴正半轴于点 $A_3, B_3$，以 $A_3B_3$ 为底边向右作“友好三角形” $\triangle A_3B_3C_3$……按此规律，点 $C_{2026}$ 的纵坐标为________。</p>
+<div class='spacer'></div>
+<p><div class="img-container"><img src="../assets/20261206_math_q15_friendly_triangle.png" /></div></p>
+                </div>
+                <div class="scratch-space" id="space-2"></div>
+                <svg class="scratch-canvas no-print" id="canvas-2" data-id="2026-12-06_数学_2"></svg>
+            </div>
+
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" onclick="toggleSolution(2, this)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(2, this)">🔥 做一道变式题</button>
+            </div>
+
+            <!-- 默认隐藏的解析与诊断区 -->
+            <div class="solution-panel hidden" id="sol-2">
+                <div class="solution-section">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>1. <strong>未发现关键平行关系</strong>：没有通过角度计算推出 <strong>$A_1C_1 \parallel x$ 轴</strong>，导致求 $C_1$ 纵坐标和后续递推时绕远路；</p>
+<p>2. <strong>公比与指数易出错</strong>：在构造相似或平行四边形求相邻两级缩放比 $\frac{4}{3}$ 时容易算错，且容易把第 $n$ 项的指数写成 $n$ 而不是 $n - 1$（第 $2026$ 项对应指数 $2025$）。</p></div>
+                </div>
+                <div class="solution-section">
+                    <div class="sec-title sol-title">【标准解析】</div>
+                    <div class="sec-content"><p>1. <strong>求第 1 级点 $A_1, B_1, C_1$ 的坐标与关键平行关系</strong>：</p>
+<li>在“友好三角形” $\triangle A_1OB_1$ 中，$OA_1 = A_1B_1 = 1$，$\angle A_1OB_1 = \angle A_1B_1O = 30^\circ$。</li>
+<li>过 $A_1$ 作 $x$ 轴垂线，在含 $30^\circ$ 的直角三角形中，得 $A_1$ 的纵坐标 <strong>$y_{A_1} = OA_1 \cdot \sin 30^\circ = \frac{1}{2}$</strong>，底边 <strong>$OB_1 = 2 \times \frac{\sqrt{3}}{2} = \sqrt{3}$</strong>。</li>
+<li>在“友好三角形” $\triangle A_1B_1C_1$ 中，底角 $\angle C_1B_1A_1 = \angle C_1A_1B_1 = 30^\circ$。</li>
+<li>$\because \angle C_1A_1B_1 = \angle A_1B_1O = 30^\circ$（内错角相等），$\therefore$ <strong>$A_1C_1 \parallel x$ 轴</strong>！</li>
+<li>由此立刻得出：<strong>$y_{C_1} = y_{A_1} = \frac{1}{2}$</strong>；且底边 $A_1B_1 = 1$，由 $30^\circ\text{-}30^\circ\text{-}120^\circ$ 三边比 $1 : 1 : \sqrt{3}$ 得腰长 <strong>$A_1C_1 = \frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3}$</strong>。</li>
+<p>2. <strong>利用平行四边形求相邻两级的缩放比（公比）</strong>：</p>
+<li>过 $C_1$ 作 $A_2B_2 \parallel A_1B_1$，又 $A_1C_1 \parallel B_1B_2$，</li>
+<li>$\therefore$ 四边形 $A_1B_1B_2C_1$ 是<strong>平行四边形</strong>，故 <strong>$B_1B_2 = A_1C_1 = \frac{\sqrt{3}}{3}$</strong>。</li>
+<li>$\therefore OB_2 = OB_1 + B_1B_2 = \sqrt{3} + \frac{\sqrt{3}}{3} = \frac{4\sqrt{3}}{3} = \frac{4}{3} OB_1$。</li>
+<li>$\because A_2B_2 \parallel A_1B_1$，$\therefore \triangle OA_2B_2 \sim \triangle OA_1B_1$，相似比（公比）为 <strong>$k = \frac{4}{3}$</strong>。</li>
+<p>3. <strong>归纳通项并求 $C_{2026}$ 的纵坐标</strong>：</p>
+<li>同理可得，每一级的图形都是前一级按比例 $\frac{4}{3}$ 放大的相似图形，且始终有 $A_nC_n \parallel x$ 轴，故：</li>
+<p>$$y_{C_1} = \frac{1}{2}, \quad y_{C_2} = \frac{1}{2} \times \frac{4}{3}, \quad y_{C_3} = \frac{1}{2} \times \left(\frac{4}{3}\right)^2, \quad \cdots, \quad y_{C_n} = \frac{1}{2} \times \left(\frac{4}{3}\right)^{n-1}$$</p>
+<li>当 $n = 2026$ 时：</li>
+<p>$$y_{C_{2026}} = \frac{1}{2} \times \left(\frac{4}{3}\right)^{2025} \quad \left(\text{或写成 } \frac{2^{4049}}{3^{2025}}\right)$$</p>
+<div class='spacer'></div>
+<p><strong>答案</strong>：<strong>$\frac{1}{2} \times \left(\frac{4}{3}\right)^{2025}$</strong>（或 $\frac{2^{4049}}{3^{2025}}$）</p></div>
+                </div>
+                <div class="solution-section">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><li><strong>几何规律探究三步法</strong>：① <strong>算首项</strong>（标出第 1 级坐标与隐藏平行/垂直关系）；② <strong>求公比</strong>（用相似或平行四边形算出第 2 级与第 1 级的比例 $k$）；③ <strong>验指数</strong>（代入 $n=1, 2$ 验证 $n-1$ 还是 $n$，绝不写偏 1 位）。</li>
+<li><strong>$30^\circ\text{-}30^\circ\text{-}120^\circ$ 黄金比例</strong>：腰 : 腰 : 底 $= 1 : 1 : \sqrt{3}$，高 $= \frac{1}{2}\text{腰}$。</li></div>
+                </div>
+            </div>
+
+            
+            <div class="var-panel hidden" id="var-2">
+                <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式批注</span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn active" onclick="setPen('var_2', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn" onclick="setPen('var_2', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn" onclick="setPen('var_2', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter('var_2', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('var_2', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('var_2', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('var_2', this)" title="套索拖动挪位置">🧲</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" onclick="setSize('var_2', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" onclick="setSize('var_2', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" onclick="setSize('var_2', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('var_2')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('var_2')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_2')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_2', this)" title="加高草稿区">↕️</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-var_2">
+                    <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
+<p>在原题条件不变的情况下，若将初始条件改为 $OA_1 = 2$，则点 $B_{10}$ 的横坐标为________。</p></div>
+                    <div class="scratch-space" id="space-var_2"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-var_2" data-id="2026-12-06_数学_2_var"></svg>
+                </div>
+                
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(2, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-2"><p><strong>变式题解析</strong>：</p>
+<li>当 $OA_1 = 2$ 时，由 $30^\circ\text{-}30^\circ\text{-}120^\circ$ 三边比 $1 : 1 : \sqrt{3}$，得 $OB_1 = 2\sqrt{3}$。</li>
+<li>相邻两级相似比仍为 $\frac{4}{3}$（与初始边长无关，只与图形形状有关）。</li>
+<li>故 $OB_n = OB_1 \times \left(\frac{4}{3}\right)^{n-1} = 2\sqrt{3} \times \left(\frac{4}{3}\right)^{n-1}$。</li>
+<li>当 $n = 10$ 时，点 $B_{10}$ 的横坐标为 <strong>$2\sqrt{3} \times \left(\frac{4}{3}\right)^9$</strong>。</li></div>
+                
+            </div>
+            
+        </div>
+        
+        <div class="problem-card" id="card-3" data-idx="3" data-id="2026-12-06_数学_3" data-subject="数学" data-error="思路卡壳 / 审题遗漏">
+            <div class="problem-header">
+                <span class="q-num">第 3 题</span>
+                <span class="q-tag q-subj">数学</span>
+                <span class="q-tag q-topic">一次函数解析式、面积比动点与等腰三角形存在性（两圆一线）</span>
+                <span class="q-tag q-err">思路卡壳 / 审题遗漏</span>
+                <span class="q-tag q-date">2026-12-06</span>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(3, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('2026-12-06_数学_3', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn active" onclick="setPen(3, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn" onclick="setPen(3, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn" onclick="setPen(3, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(3, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(3, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(3, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(3, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" onclick="setSize(3, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" onclick="setSize(3, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" onclick="setSize(3, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(3)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(3)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(3)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(3, this)" title="加高草稿区">↕️</button>
+                </div>
+            </div>
+
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-3">
+                <div class="problem-body">
+                    <p>如图，在平面直角坐标系中，过点 $A(0, 6)$ 的直线 $AB$ 与直线 $OC$ 相交于点 $C(2, 4)$，动点 $P$ 沿路线 $O \to C \to B$ 运动。</p>
+<div class='spacer'></div>
+<p>（1）求直线 $AB$ 的解析式；</p>
+<div class='spacer'></div>
+<p>（2）当 $\triangle OPB$ 的面积是 $\triangle OBC$ 的面积的 $\frac{1}{4}$ 时，求出这时点 $P$ 的坐标；</p>
+<div class='spacer'></div>
+<p>（3）是否存在点 $P$，使 $\triangle OBP$ 是等腰三角形？若存在，直接写出点 $P$ 的坐标，若不存在，请说明理由。</p>
+<div class='spacer'></div>
+<p><div class="img-container"><img src="../assets/20261206_math_q21_linear_func_iso.png" /></div></p>
+                </div>
+                <div class="scratch-space" id="space-3"></div>
+                <svg class="scratch-canvas no-print" id="canvas-3" data-id="2026-12-06_数学_3"></svg>
+            </div>
+
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" onclick="toggleSolution(3, this)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(3, this)">🔥 做一道变式题</button>
+            </div>
+
+            <!-- 默认隐藏的解析与诊断区 -->
+            <div class="solution-panel hidden" id="sol-3">
+                <div class="solution-section">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>从原图作答痕迹来看，学生第（1）（2）问思路清晰、计算完全正确，准确求出了 $y = -x + 6$ 及 $P\left(\frac{1}{2}, 1\right)$、$P(5, 1)$；但<strong>第（3）问完全空白</strong>，说明面对“折线动点上的等腰三角形存在性”问题时，缺乏系统的<strong>“两圆一线”分类讨论</strong>工具，且容易漏掉<strong>检验动点是否落在线段范围内（防增根）</strong>这一关键步骤。</p></div>
+                </div>
+                <div class="solution-section">
+                    <div class="sec-title sol-title">【标准解析】</div>
+                    <div class="sec-content"><p>#### （1）求直线 $AB$ 的解析式</p>
+<li>设直线 $AB$ 的解析式为 $y = kx + b \ (k \neq 0)$。</li>
+<li>将 $A(0, 6)$、$C(2, 4)$ 代入得：</li>
+<p>$$\begin{cases} b = 6 \\ 2k + b = 4 \end{cases} \implies \begin{cases} k = -1 \\ b = 6 \end{cases}$$</p>
+<li>$\therefore$ 直线 $AB$ 的解析式为 <strong>$y = -x + 6$</strong>。</li>
+<div class='spacer'></div>
+<p>#### （2）求面积为 $\frac{1}{4}$ 时的点 $P$ 坐标</p>
+<li>令 $y = -x + 6 = 0$，得 $x = 6$，故 <strong>$B(6, 0)$</strong>，$OB = 6$。</li>
+<li>设直线 $OC$ 为 $y = mx$，代入 $C(2, 4)$ 得 $m = 2$，故直线 $OC$ 为 <strong>$y = 2x$</strong>。</li>
+<li>$\because \triangle OPB$ 与 $\triangle OBC$ 共底边 $OB$，且 $S_{\triangle OPB} = \frac{1}{4} S_{\triangle OBC}$，</li>
+<li>$\therefore$ 点 $P$ 的纵坐标 <strong>$y_P = \frac{1}{4} y_C = \frac{1}{4} \times 4 = 1$</strong>。</li>
+<li>① 当点 $P$ 在线段 $OC$（$y = 2x$）上时：$2x = 1 \implies x = \frac{1}{2}$，得 <strong>$P\left(\frac{1}{2}, 1\right)$</strong>；</li>
+<li>② 当点 $P$ 在线段 $CB$（$y = -x + 6$）上时：$-x + 6 = 1 \implies x = 5$，得 <strong>$P(5, 1)$</strong>。</li>
+<li>综上，点 $P$ 的坐标为 <strong>$\left(\frac{1}{2}, 1\right)$ 或 $(5, 1)$</strong>。</li>
+<div class='spacer'></div>
+<p>#### （3）$\triangle OBP$ 为等腰三角形的存在性（“两圆一线”分类讨论）</p>
+<p>先算各边长与范围：$OB = 6$，$OC = \sqrt{2^2 + 4^2} = 2\sqrt{5} < 6$，$CB = \sqrt{(6-2)^2 + (0-4)^2} = 4\sqrt{2} < 6$。点 $P$ 不与 $O, B$ 重合。</p>
+<div class='spacer'></div>
+<li><strong>情况 ①：$PO = PB$（作 $OB$ 的垂直平分线 $x = 3$）</strong></li>
+<li>直线 $x = 3$ 与线段 $OC$（$0 < x \le 2$）无交点；</li>
+<li>直线 $x = 3$ 与线段 $CB$（$y = -x + 6,\ 2 \le x < 6$）相交于 $y = -3 + 6 = 3$，得 <strong>$P(3, 3)$</strong>（符合范围！）。</li>
+<li><strong>情况 ②：$OP = OB = 6$（以 $O$ 为圆心、$6$ 为半径画圆 $x^2 + y^2 = 36$）</strong></li>
+<li>线段 $OC$ 上任意点到 $O$ 距离 $\le OC = 2\sqrt{5} < 6$，无解；</li>
+<li>线段 $CB$ 上代入 $y = -x + 6$：$x^2 + (-x + 6)^2 = 36 \implies 2x(x - 6) = 0$，解得 $x = 0$（不在 $CB$ 上）或 $x = 6$（与 $B$ 重合，构不成三角形），均<strong>舍去</strong>。</li>
+<li><strong>情况 ③：$BP = BO = 6$（以 $B$ 为圆心、$6$ 为半径画圆 $(x - 6)^2 + y^2 = 36$）</strong></li>
+<li>线段 $CB$ 上任意点到 $B$ 距离 $\le CB = 4\sqrt{2} < 6$，无解；</li>
+<li>线段 $OC$ 上代入 $y = 2x$：$(x - 6)^2 + (2x)^2 = 36 \implies 5x^2 - 12x = 0$，解得 $x = 0$（与 $O$ 重合，舍去）或 <strong>$x = \frac{12}{5} = 2.4$</strong>。</li>
+<li><strong>【易错检验】</strong> 线段 $OC$ 的横坐标范围为 $0 < x \le 2$，而 $2.4 > 2$，点在 $OC$ 延长线上，<strong>必须舍去</strong>！</li>
+<div class='spacer'></div>
+<p><strong>答案</strong>：存在，点 $P$ 的坐标为 <strong>$(3, 3)$</strong>（唯一解）。</p></div>
+                </div>
+                <div class="solution-section">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><li><strong>等腰三角形存在性铁律——“两圆一线 + 范围验根”</strong>：</li>
+<p>1. 以已知线段 $OB$ 为底：画<strong>中垂线</strong>（$PO = PB$）；</p>
+<p>2. 以已知线段 $OB$ 为腰：分别以 $O, B$ 为圆心、$OB$ 长为半径画<strong>两圆</strong>（$OP = OB$ 或 $BP = BO$）；</p>
+<p>3. <strong>最后必查三件事</strong>：是否<strong>三点共线</strong>（与端点重合）、是否<strong>超出动点线段范围</strong>（如本题 $x = 2.4 > 2$ 被舍去）。</p></div>
+                </div>
+            </div>
+
+            
+            <div class="var-panel hidden" id="var-3">
+                <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式批注</span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn active" onclick="setPen('var_3', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn" onclick="setPen('var_3', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn" onclick="setPen('var_3', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter('var_3', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('var_3', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('var_3', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('var_3', this)" title="套索拖动挪位置">🧲</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" onclick="setSize('var_3', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" onclick="setSize('var_3', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" onclick="setSize('var_3', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('var_3')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('var_3')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_3')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_3', this)" title="加高草稿区">↕️</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-var_3">
+                    <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
+<p>若将原题（3）中动点 $P$ 的运动路径改为“点 $P$ 在<strong>射线 $OC$</strong>（不含原点 $O$）上运动”，是否存在点 $P$ 使 $\triangle OBP$ 是等腰三角形？若存在，直接写出所有点 $P$ 的坐标。</p></div>
+                    <div class="scratch-space" id="space-var_3"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-var_3" data-id="2026-12-06_数学_3_var"></svg>
+                </div>
+                
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(3, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-3"><p><strong>变式题解析</strong>：</p>
+<p>射线 $OC$ 为 $y = 2x \ (x > 0)$，此时不再受 $x \le 2$ 限制，三种情况均有解：</p>
+<p>1. <strong>$PO = PB$</strong>（$x = 3$）：代入 $y = 2x$ 得 <strong>$P_1(3, 6)$</strong>；</p>
+<p>2. <strong>$OP = OB = 6$</strong>：$x^2 + (2x)^2 = 36 \implies 5x^2 = 36 \implies x = \frac{6\sqrt{5}}{5}$（$x > 0$），得 <strong>$P_2\left(\frac{6\sqrt{5}}{5}, \frac{12\sqrt{5}}{5}\right)$</strong>；</p>
+<p>3. <strong>$BP = BO = 6$</strong>：$(x - 6)^2 + (2x)^2 = 36 \implies x = \frac{12}{5}$，得 <strong>$P_3\left(\frac{12}{5}, \frac{24}{5}\right)$</strong>。</p>
+<div class='spacer'></div>
+<p><strong>答案</strong>：$(3, 6)$、$\left(\frac{6\sqrt{5}}{5}, \frac{12\sqrt{5}}{5}\right)$ 或 $\left(\frac{12}{5}, \frac{24}{5}\right)$。</p></div>
+                
+            </div>
+            
+        </div>
+        
+        </div>
+
+        <!-- 单题专注模式底部导航 -->
+        <div class="single-nav hidden no-print" id="single-nav">
+            <button class="btn btn-outline" onclick="prevCard()">⬅️ 上一题</button>
+            <span id="single-indicator" style="font-size:14px; font-weight:600; color:#334155;">1 / 3</span>
+            <button class="btn btn-outline" onclick="nextCard()">下一题 ➡️</button>
+            <button class="btn btn-accent" onclick="randomCard()">🎲 随机抽一题</button>
+        </div>
+    </div>
+
+    <!-- 无感悬浮保存提示（绝不撑开或抖动页面） -->
+    <div class="save-toast no-print" id="save-toast">✓ 已保存</div>
+
+    <script>
+        const EXAM_NAME = "考前错题重做卷_20261206";
+        const STORAGE_KEY = "mistake_mastery_考前错题重做卷_20261206";
+        const IS_HTTP_SERVER = window.location.protocol.startsWith('http');
+        const IS_LAN_SERVER = IS_HTTP_SERVER && window.location.port === '8080';
+        const IS_IPAD = /iPad|Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
+        let palmRejection = IS_IPAD;
+        let masteryMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        let serverStrokes = {};
+        let focusMode = false;
+        let currentVisibleIdx = 0;
+        const canvasStates = {};
+
+        if (IS_LAN_SERVER) {
+            document.getElementById('home-link').style.display = 'inline-block';
+            document.getElementById('sync-mode-badge').textContent = '🟢 局域网同步已连接（整题批注自动保存至电脑）';
+        } else if (IS_HTTP_SERVER) {
+            document.getElementById('home-link').style.display = 'inline-block';
+            document.getElementById('sync-mode-badge').textContent = '☁️ 云端离线模式（笔迹自动保存于本机 iPad）';
+        } else {
+            document.getElementById('sync-mode-badge').textContent = '💾 本地浏览器存储模式';
+        }
+
+        function updatePalmUI() {
+            const btn = document.getElementById('palm-btn');
+            if (palmRejection) {
+                btn.classList.add('active');
+                btn.textContent = '🖊️ 防误触：开 (仅笔书写)';
+            } else {
+                btn.classList.remove('active');
+                btn.textContent = '🖐️ 防误触：关 (手/鼠可写)';
+            }
+            document.querySelectorAll('.scratch-canvas').forEach(c => {
+                c.style.touchAction = palmRejection ? 'pan-x pan-y pinch-zoom' : 'pinch-zoom';
+            });
+        }
+
+        const PAPER_TEMPLATES = [
+            { cls: '', label: '📄 纸张：点阵' },
+            { cls: 'paper-lined', label: '📄 纸张：横线' },
+            { cls: 'paper-grid', label: '📄 纸张：方格' },
+            { cls: 'paper-plain', label: '📄 纸张：纯白' }
+        ];
+        let paperIdx = parseInt(localStorage.getItem('paper_template_idx') || '0', 10) % PAPER_TEMPLATES.length;
+
+        function applyPaperTemplate() {
+            const tpl = PAPER_TEMPLATES[paperIdx];
+            const btn = document.getElementById('paper-btn');
+            if (btn) btn.textContent = tpl.label;
+            document.querySelectorAll('.drawable-zone').forEach(z => {
+                z.classList.remove('paper-lined', 'paper-grid', 'paper-plain');
+                if (tpl.cls) z.classList.add(tpl.cls);
+            });
+        }
+
+        function cyclePaperTemplate() {
+            paperIdx = (paperIdx + 1) % PAPER_TEMPLATES.length;
+            localStorage.setItem('paper_template_idx', String(paperIdx));
+            applyPaperTemplate();
+        }
+
+        function togglePalmRejection() {
+            palmRejection = !palmRejection;
+            updatePalmUI();
+        }
+
+        function getStrokeStorageKey(id) {
+            return `stroke_${EXAM_NAME}_${id}`;
+        }
+
+        async function loadServerData() {
+            if (!IS_LAN_SERVER) return;
+            try {
+                const [sRes, mRes] = await Promise.all([
+                    fetch(`/api/strokes?exam=${encodeURIComponent(EXAM_NAME)}`),
+                    fetch(`/api/mastery?exam=${encodeURIComponent(EXAM_NAME)}`)
+                ]);
+                if (sRes.ok) serverStrokes = await sRes.json();
+                if (mRes.ok) {
+                    const mData = await mRes.json();
+                    if (Object.keys(mData).length > 0) {
+                        masteryMap = mData;
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(masteryMap));
+                    }
+                }
+            } catch (e) {
+                console.warn('Server sync load failed, fallback to localStorage', e);
+            }
+        }
+
+        let toastTimer = null;
+        function showSaveToast(msg) {
+            const el = document.getElementById('save-toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 1100);
+        }
+
+        function scheduleSaveStroke(idx) {
+            const st = canvasStates[idx];
+            if (!st) return;
+            if (st.saveTimer) clearTimeout(st.saveTimer);
+            st.saveTimer = setTimeout(() => {
+                const svg = document.getElementById('canvas-' + idx);
+                const id = svg.dataset.id;
+                const payload = JSON.stringify({ v: 2, strokes: st.strokes });
+
+                try {
+                    if (st.strokes.length > 0) {
+                        localStorage.setItem(getStrokeStorageKey(id), payload);
+                    } else {
+                        localStorage.removeItem(getStrokeStorageKey(id));
+                    }
+                } catch (e) {}
+
+                if (IS_LAN_SERVER) {
+                    fetch('/api/save_stroke', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ exam: EXAM_NAME, id, dataUrl: st.strokes.length > 0 ? payload : '' })
+                    }).then(r => {
+                        if (r.ok) showSaveToast('✓ 矢量笔迹已同步电脑');
+                    }).catch(() => {});
+                } else {
+                    showSaveToast('✓ 矢量笔迹已保存');
+                }
+            }, 900);
+        }
+
+        const SVG_NS = 'http://www.w3.org/2000/svg';
+
+        function buildSmoothPathD(pts) {
+            if (!pts || pts.length === 0) return '';
+            if (pts.length === 1) {
+                const p = pts[0];
+                return `M ${p.x.toFixed(1)} ${p.y.toFixed(1)} L ${(p.x + 0.1).toFixed(1)} ${(p.y + 0.1).toFixed(1)}`;
+            }
+            let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+            for (let i = 1; i < pts.length - 1; i++) {
+                const midX = (pts[i].x + pts[i + 1].x) * 0.5;
+                const midY = (pts[i].y + pts[i + 1].y) * 0.5;
+                d += ` Q ${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)} ${midX.toFixed(1)} ${midY.toFixed(1)}`;
+            }
+            const last = pts[pts.length - 1];
+            d += ` L ${last.x.toFixed(1)} ${last.y.toFixed(1)}`;
+            return d;
+        }
+
+        function createStrokePathEl(stroke) {
+            const path = document.createElementNS(SVG_NS, 'path');
+            path.setAttribute('d', buildSmoothPathD(stroke.points));
+            path.setAttribute('fill', 'none');
+            path.setAttribute('stroke-linecap', 'round');
+            path.setAttribute('stroke-linejoin', 'round');
+            if (stroke.highlighter) {
+                path.setAttribute('stroke', 'rgba(253, 224, 71, 0.48)');
+                path.setAttribute('stroke-width', '16');
+                path.style.mixBlendMode = 'multiply';
+            } else {
+                path.setAttribute('stroke', stroke.color || '#1e293b');
+                path.setAttribute('stroke-width', String(stroke.width || 2.0));
+            }
+            return path;
+        }
+
+        function pointInPolygon(pt, poly) {
+            let inside = false;
+            for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+                const xi = poly[i].x, yi = poly[i].y;
+                const xj = poly[j].x, yj = poly[j].y;
+                const intersect = ((yi > pt.y) !== (yj > pt.y)) &&
+                    (pt.x < (xj - xi) * (pt.y - yi) / ((yj - yi) || 1e-6) + xi);
+                if (intersect) inside = !inside;
+            }
+            return inside;
+        }
+
+        function strokeIntersectsPoint(stroke, x, y, radius) {
+            const pts = stroke.points;
+            if (!pts) return false;
+            const r2 = radius * radius;
+            for (let i = 0; i < pts.length; i++) {
+                const dx = pts[i].x - x;
+                const dy = pts[i].y - y;
+                if (dx * dx + dy * dy <= r2) return true;
+            }
+            return false;
+        }
+
+        function getStrokesBBox(strokes, indices) {
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            for (const i of indices) {
+                const pts = strokes[i] && strokes[i].points;
+                if (!pts) continue;
+                for (const p of pts) {
+                    if (p.x < minX) minX = p.x;
+                    if (p.y < minY) minY = p.y;
+                    if (p.x > maxX) maxX = p.x;
+                    if (p.y > maxY) maxY = p.y;
+                }
+            }
+            if (minX === Infinity) return null;
+            return { minX: minX - 8, minY: minY - 8, maxX: maxX + 8, maxY: maxY + 8 };
+        }
+
+        function isScribbleGesture(pts) {
+            if (!pts || pts.length < 10) return false;
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            let totalLen = 0, reversals = 0;
+            let prevVec = null;
+            let anchor = pts[0];
+            for (let i = 1; i < pts.length; i++) {
+                const p = pts[i];
+                if (p.x < minX) minX = p.x;
+                if (p.y < minY) minY = p.y;
+                if (p.x > maxX) maxX = p.x;
+                if (p.y > maxY) maxY = p.y;
+                totalLen += Math.hypot(p.x - pts[i - 1].x, p.y - pts[i - 1].y);
+
+                const dx = p.x - anchor.x, dy = p.y - anchor.y;
+                const segLen = Math.hypot(dx, dy);
+                if (segLen >= 7) {
+                    const vx = dx / segLen, vy = dy / segLen;
+                    if (prevVec && (vx * prevVec.x + vy * prevVec.y) < -0.35) {
+                        reversals++;
+                    }
+                    prevVec = { x: vx, y: vy };
+                    anchor = p;
+                }
+            }
+            const diag = Math.hypot(maxX - minX, maxY - minY);
+            return reversals >= 4 && diag >= 16 && totalLen > diag * 2.5;
+        }
+
+        function strokesOverlapScribble(targetStroke, scribblePts) {
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            for (const p of scribblePts) {
+                if (p.x < minX) minX = p.x;
+                if (p.y < minY) minY = p.y;
+                if (p.x > maxX) maxX = p.x;
+                if (p.y > maxY) maxY = p.y;
+            }
+            minX -= 8; minY -= 8; maxX += 8; maxY += 8;
+            for (const tp of targetStroke.points) {
+                if (tp.x >= minX && tp.x <= maxX && tp.y >= minY && tp.y <= maxY) {
+                    for (let j = 0; j < scribblePts.length; j += 2) {
+                        if (Math.hypot(tp.x - scribblePts[j].x, tp.y - scribblePts[j].y) <= 12) return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        function snapEndpoint(startPt, endPt) {
+            const dx = endPt.x - startPt.x;
+            const dy = endPt.y - startPt.y;
+            const angle = Math.atan2(Math.abs(dy), Math.abs(dx)) * 180 / Math.PI;
+            if (angle < 7) return { x: endPt.x, y: startPt.y };
+            if (angle > 83) return { x: startPt.x, y: endPt.y };
+            return { x: endPt.x, y: endPt.y };
+        }
+
+        function redrawCanvas(idx) {
+            const svg = document.getElementById('canvas-' + idx);
+            const st = canvasStates[idx];
+            if (!svg || !st) return;
+
+            while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+            // 向后兼容旧版位图笔迹
+            if (st.legacyImgUrl) {
+                const imgEl = document.createElementNS(SVG_NS, 'image');
+                imgEl.setAttribute('href', st.legacyImgUrl);
+                imgEl.setAttribute('x', '0');
+                imgEl.setAttribute('y', '0');
+                imgEl.setAttribute('width', '100%');
+                imgEl.setAttribute('height', '100%');
+                imgEl.setAttribute('preserveAspectRatio', 'none');
+                svg.appendChild(imgEl);
+            }
+
+            const hlGroup = document.createElementNS(SVG_NS, 'g');
+            const inkGroup = document.createElementNS(SVG_NS, 'g');
+            for (const stroke of st.strokes) {
+                const el = createStrokePathEl(stroke);
+                if (stroke.highlighter) hlGroup.appendChild(el);
+                else inkGroup.appendChild(el);
+            }
+            svg.appendChild(hlGroup);
+            svg.appendChild(inkGroup);
+            st.hlGroup = hlGroup;
+            st.inkGroup = inkGroup;
+
+            // 若当前有套索选中的笔迹，绘制蓝色虚线选框
+            if (st.selectedIndices && st.selectedIndices.length > 0) {
+                const box = getStrokesBBox(st.strokes, st.selectedIndices);
+                if (box) {
+                    const rectEl = document.createElementNS(SVG_NS, 'rect');
+                    rectEl.setAttribute('x', box.minX.toFixed(1));
+                    rectEl.setAttribute('y', box.minY.toFixed(1));
+                    rectEl.setAttribute('width', (box.maxX - box.minX).toFixed(1));
+                    rectEl.setAttribute('height', (box.maxY - box.minY).toFixed(1));
+                    rectEl.setAttribute('rx', '6');
+                    rectEl.setAttribute('fill', 'rgba(37, 99, 235, 0.08)');
+                    rectEl.setAttribute('stroke', '#2563eb');
+                    rectEl.setAttribute('stroke-width', '1.6');
+                    rectEl.setAttribute('stroke-dasharray', '6 4');
+                    svg.appendChild(rectEl);
+                    st.moveBox = box;
+                }
+            } else {
+                st.moveBox = null;
+            }
+        }
+
+        function syncCanvasSize(idx) {
+            const zone = document.getElementById('zone-' + idx);
+            const svg = document.getElementById('canvas-' + idx);
+            if (!zone || !svg) return;
+            const rect = zone.getBoundingClientRect();
+            if (rect.width <= 0 || rect.height <= 0) return;
+            svg.setAttribute('viewBox', `0 0 ${rect.width.toFixed(1)} ${rect.height.toFixed(1)}`);
+        }
+
+        function initCanvases() {
+            document.querySelectorAll('.scratch-canvas').forEach(svg => {
+                const idx = svg.id.replace('canvas-', '');
+                const id = svg.dataset.id;
+                const zone = document.getElementById('zone-' + idx);
+
+                canvasStates[idx] = {
+                    drawing: false,
+                    color: '#1e293b',
+                    baseWidth: 2.0,
+                    eraser: false,
+                    highlighter: false,
+                    lassoErase: false,
+                    lassoMove: false,
+                    lassoPoints: [],
+                    lassoEl: null,
+                    selectedIndices: [],
+                    moveBox: null,
+                    draggingSelection: false,
+                    dragLastPt: null,
+                    erasedInDrag: false,
+                    holdTimer: null,
+                    isSnappedLine: false,
+                    strokes: [],
+                    undoStack: [],
+                    redoStack: [],
+                    currentStroke: null,
+                    activePathEl: null,
+                    legacyImgUrl: null,
+                    hlGroup: null,
+                    inkGroup: null,
+                    saveTimer: null
+                };
+
+                syncCanvasSize(idx);
+
+                const savedRaw = (IS_LAN_SERVER && serverStrokes[id]) ? serverStrokes[id] : localStorage.getItem(getStrokeStorageKey(id));
+                if (savedRaw) {
+                    if (savedRaw.startsWith('data:image/')) {
+                        canvasStates[idx].legacyImgUrl = savedRaw;
+                    } else {
+                        try {
+                            const parsed = JSON.parse(savedRaw);
+                            if (parsed && Array.isArray(parsed.strokes)) {
+                                canvasStates[idx].strokes = parsed.strokes;
+                            }
+                        } catch (e) {}
+                    }
+                }
+                redrawCanvas(idx);
+
+                if (window.ResizeObserver) {
+                    new ResizeObserver(() => syncCanvasSize(idx)).observe(zone);
+                }
+
+                // 双指轻点撤销 / 三指轻点重做 + 防双指缩放误画
+                let tapFingers = 0, tapTime = 0, tapMoved = false, tapStartPts = [];
+
+                svg.addEventListener('touchstart', (e) => {
+                    if (e.touches && e.touches.length >= 2) {
+                        const st = canvasStates[idx];
+                        if (st && st.drawing) {
+                            if (st.holdTimer) clearTimeout(st.holdTimer);
+                            st.drawing = false;
+                            st.currentStroke = null;
+                            st.activePathEl = null;
+                            if (st.lassoEl) { st.lassoEl.remove(); st.lassoEl = null; }
+                        }
+                        tapFingers = Math.max(tapFingers, e.touches.length);
+                        tapTime = performance.now();
+                        tapMoved = false;
+                        tapStartPts = Array.from(e.touches).map(t => ({ x: t.clientX, y: t.clientY }));
+                        return;
+                    }
+                    if (palmRejection && e.touches && e.touches[0] && e.touches[0].touchType === 'stylus') {
+                        e.preventDefault();
+                    }
+                }, { passive: false });
+
+                svg.addEventListener('touchmove', (e) => {
+                    if (e.touches && e.touches.length >= 2) {
+                        for (let i = 0; i < Math.min(e.touches.length, tapStartPts.length); i++) {
+                            if (Math.hypot(e.touches[i].clientX - tapStartPts[i].x, e.touches[i].clientY - tapStartPts[i].y) > 12) {
+                                tapMoved = true;
+                            }
+                        }
+                        return;
+                    }
+                    if (palmRejection && e.touches && e.touches[0] && e.touches[0].touchType === 'stylus') {
+                        e.preventDefault();
+                    }
+                }, { passive: false });
+
+                svg.addEventListener('touchend', (e) => {
+                    if (tapFingers >= 2 && (!e.touches || e.touches.length === 0)) {
+                        const dt = performance.now() - tapTime;
+                        if (!tapMoved && dt < 280) {
+                            if (tapFingers === 2) {
+                                undoCanvas(idx);
+                                showSaveToast('↩️ 双指撤销');
+                            } else if (tapFingers >= 3) {
+                                redoCanvas(idx);
+                                showSaveToast('↪️ 三指重做');
+                            }
+                        }
+                        tapFingers = 0;
+                        tapMoved = false;
+                    }
+                });
+
+                function getSvgPoint(ev) {
+                    const rect = svg.getBoundingClientRect();
+                    const vb = svg.viewBox.baseVal;
+                    const scaleX = (vb && vb.width > 0) ? (vb.width / rect.width) : 1;
+                    const scaleY = (vb && vb.height > 0) ? (vb.height / rect.height) : 1;
+                    return {
+                        x: (ev.clientX - rect.left) * scaleX,
+                        y: (ev.clientY - rect.top) * scaleY
+                    };
+                }
+
+                svg.addEventListener('pointerdown', (e) => {
+                    if (e.pointerType === 'pen' && !palmRejection) {
+                        palmRejection = true;
+                        updatePalmUI();
+                    }
+                    if (palmRejection && e.pointerType === 'touch') return;
+                    if (!e.isPrimary) return;
+
+                    e.preventDefault();
+                    const st = canvasStates[idx];
+                    st.drawing = true;
+                    const pt = getSvgPoint(e);
+
+                    if (st.lassoMove) {
+                        // 若点在已选中的蓝色虚线框内，则进入拖动搬移模式
+                        if (st.moveBox && pt.x >= st.moveBox.minX && pt.x <= st.moveBox.maxX && pt.y >= st.moveBox.minY && pt.y <= st.moveBox.maxY) {
+                            st.draggingSelection = true;
+                            st.dragLastPt = pt;
+                            // 深拷贝一次待撤销快照
+                            st.undoStack.push(st.strokes.map(s => ({ ...s, points: s.points.map(p => ({ ...p })) })));
+                            st.redoStack = [];
+                            return;
+                        }
+                        // 否则重新开始圈选
+                        st.selectedIndices = [];
+                        st.moveBox = null;
+                        redrawCanvas(idx);
+                        st.lassoPoints = [pt];
+                        const poly = document.createElementNS(SVG_NS, 'polygon');
+                        poly.setAttribute('fill', 'rgba(37, 99, 235, 0.10)');
+                        poly.setAttribute('stroke', '#2563eb');
+                        poly.setAttribute('stroke-width', '1.8');
+                        poly.setAttribute('stroke-dasharray', '6 4');
+                        svg.appendChild(poly);
+                        st.lassoEl = poly;
+                        return;
+                    }
+
+                    if (st.lassoErase) {
+                        st.lassoPoints = [pt];
+                        const poly = document.createElementNS(SVG_NS, 'polygon');
+                        poly.setAttribute('fill', 'rgba(239, 68, 68, 0.12)');
+                        poly.setAttribute('stroke', '#ef4444');
+                        poly.setAttribute('stroke-width', '1.8');
+                        poly.setAttribute('stroke-dasharray', '6 4');
+                        svg.appendChild(poly);
+                        st.lassoEl = poly;
+                        return;
+                    }
+
+                    if (st.eraser) {
+                        st.erasedInDrag = false;
+                        const beforeLen = st.strokes.length;
+                        const remaining = st.strokes.filter(s => !strokeIntersectsPoint(s, pt.x, pt.y, 14));
+                        if (remaining.length !== beforeLen) {
+                            st.undoStack.push(st.strokes.slice());
+                            st.redoStack = [];
+                            st.strokes = remaining;
+                            st.erasedInDrag = true;
+                            redrawCanvas(idx);
+                        }
+                        return;
+                    }
+
+                    st.undoStack.push(st.strokes.slice());
+                    if (st.undoStack.length > 40) st.undoStack.shift();
+                    st.redoStack = [];
+
+                    const pWidth = (e.pressure > 0 && e.pressure !== 0.5)
+                        ? +(st.baseWidth * (0.7 + e.pressure * 0.65)).toFixed(2)
+                        : st.baseWidth;
+                    const stroke = {
+                        color: st.color,
+                        width: pWidth,
+                        highlighter: st.highlighter,
+                        points: [pt]
+                    };
+                    st.isSnappedLine = false;
+                    if (st.holdTimer) clearTimeout(st.holdTimer);
+                    st.currentStroke = stroke;
+                    st.strokes.push(stroke);
+
+                    const pathEl = createStrokePathEl(stroke);
+                    if (stroke.highlighter) st.hlGroup.appendChild(pathEl);
+                    else st.inkGroup.appendChild(pathEl);
+                    st.activePathEl = pathEl;
+                });
+
+                svg.addEventListener('pointermove', (e) => {
+                    const st = canvasStates[idx];
+                    if (!st.drawing) return;
+                    if (palmRejection && e.pointerType === 'touch') return;
+                    if (!e.isPrimary) return;
+                    e.preventDefault();
+
+                    const events = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+
+                    if (st.lassoMove) {
+                        const pt = getSvgPoint(e);
+                        if (st.draggingSelection && st.dragLastPt) {
+                            const dx = pt.x - st.dragLastPt.x;
+                            const dy = pt.y - st.dragLastPt.y;
+                            st.dragLastPt = pt;
+                            for (const si of st.selectedIndices) {
+                                for (const p of st.strokes[si].points) {
+                                    p.x += dx;
+                                    p.y += dy;
+                                }
+                            }
+                            redrawCanvas(idx);
+                            return;
+                        }
+                        const lp = st.lassoPoints;
+                        const prev = lp[lp.length - 1];
+                        if (prev && Math.hypot(pt.x - prev.x, pt.y - prev.y) < 2.5) return;
+                        lp.push(pt);
+                        if (st.lassoEl) {
+                            st.lassoEl.setAttribute('points', lp.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '));
+                        }
+                        return;
+                    }
+
+                    if (st.lassoErase) {
+                        const pt = getSvgPoint(e);
+                        const lp = st.lassoPoints;
+                        const prev = lp[lp.length - 1];
+                        if (prev && Math.hypot(pt.x - prev.x, pt.y - prev.y) < 2.5) return;
+                        lp.push(pt);
+                        if (st.lassoEl) {
+                            st.lassoEl.setAttribute('points', lp.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '));
+                        }
+                        return;
+                    }
+
+                    if (st.eraser) {
+                        for (const ev of events) {
+                            const pt = getSvgPoint(ev);
+                            const beforeLen = st.strokes.length;
+                            const remaining = st.strokes.filter(s => !strokeIntersectsPoint(s, pt.x, pt.y, 14));
+                            if (remaining.length !== beforeLen) {
+                                if (!st.erasedInDrag) {
+                                    st.undoStack.push(st.strokes.slice());
+                                    st.redoStack = [];
+                                    st.erasedInDrag = true;
+                                }
+                                st.strokes = remaining;
+                                redrawCanvas(idx);
+                            }
+                        }
+                        return;
+                    }
+
+                    if (!st.currentStroke || !st.activePathEl) return;
+                    const pts = st.currentStroke.points;
+
+                    // 若已触发“停顿拉直”，继续移动则实时调整直线终点
+                    if (st.isSnappedLine) {
+                        const pt = getSvgPoint(e);
+                        const endSnapped = snapEndpoint(pts[0], pt);
+                        st.currentStroke.points = [pts[0], endSnapped];
+                        st.activePathEl.setAttribute('d', buildSmoothPathD(st.currentStroke.points));
+                        return;
+                    }
+
+                    let added = false;
+                    let movedDist = 0;
+                    for (const ev of events) {
+                        const pt = getSvgPoint(ev);
+                        const prev = pts[pts.length - 1];
+                        const d = Math.hypot(pt.x - prev.x, pt.y - prev.y);
+                        if (d < 1.0) continue;
+                        movedDist += d;
+                        pts.push(pt);
+                        added = true;
+                    }
+                    if (added) {
+                        st.activePathEl.setAttribute('d', buildSmoothPathD(pts));
+                        // 重置“画线停顿 420ms 自动拉直”定时器
+                        if (movedDist > 2.5) {
+                            if (st.holdTimer) clearTimeout(st.holdTimer);
+                            st.holdTimer = setTimeout(() => {
+                                if (!st.drawing || !st.currentStroke || st.isSnappedLine) return;
+                                const curPts = st.currentStroke.points;
+                                if (curPts.length < 4) return;
+                                const startP = curPts[0];
+                                const endP = curPts[curPts.length - 1];
+                                const direct = Math.hypot(endP.x - startP.x, endP.y - startP.y);
+                                if (direct < 28) return;
+                                let pathLen = 0;
+                                for (let k = 1; k < curPts.length; k++) {
+                                    pathLen += Math.hypot(curPts[k].x - curPts[k - 1].x, curPts[k].y - curPts[k - 1].y);
+                                }
+                                if (pathLen / direct < 1.32) {
+                                    st.isSnappedLine = true;
+                                    const snappedEnd = snapEndpoint(startP, endP);
+                                    st.currentStroke.points = [startP, snappedEnd];
+                                    st.activePathEl.setAttribute('d', buildSmoothPathD(st.currentStroke.points));
+                                    showSaveToast('📏 已自动拉直');
+                                }
+                            }, 420);
+                        }
+                    }
+                });
+
+                const stopDraw = () => {
+                    const st = canvasStates[idx];
+                    if (!st.drawing) return;
+                    st.drawing = false;
+                    if (st.holdTimer) { clearTimeout(st.holdTimer); st.holdTimer = null; }
+
+                    if (st.lassoMove) {
+                        if (st.draggingSelection) {
+                            st.draggingSelection = false;
+                            st.dragLastPt = null;
+                            scheduleSaveStroke(idx);
+                            return;
+                        }
+                        if (st.lassoEl) { st.lassoEl.remove(); st.lassoEl = null; }
+                        if (st.lassoPoints && st.lassoPoints.length >= 3) {
+                            const poly = st.lassoPoints;
+                            const hit = [];
+                            st.strokes.forEach((s, i) => {
+                                if (s.points && s.points.some(p => pointInPolygon(p, poly))) hit.push(i);
+                            });
+                            st.selectedIndices = hit;
+                            redrawCanvas(idx);
+                            if (hit.length > 0) showSaveToast(`🧲 已选中 ${hit.length} 笔，拖动蓝框即可移动`);
+                        }
+                        st.lassoPoints = [];
+                        return;
+                    }
+
+                    if (st.lassoErase) {
+                        if (st.lassoEl) { st.lassoEl.remove(); st.lassoEl = null; }
+                        if (st.lassoPoints && st.lassoPoints.length >= 3) {
+                            const poly = st.lassoPoints;
+                            const remaining = st.strokes.filter(s => !s.points.some(p => pointInPolygon(p, poly)));
+                            if (remaining.length !== st.strokes.length) {
+                                st.undoStack.push(st.strokes.slice());
+                                st.redoStack = [];
+                                st.strokes = remaining;
+                                redrawCanvas(idx);
+                                scheduleSaveStroke(idx);
+                            }
+                        }
+                        st.lassoPoints = [];
+                        return;
+                    }
+
+                    if (st.eraser) {
+                        if (st.erasedInDrag) scheduleSaveStroke(idx);
+                        st.erasedInDrag = false;
+                        return;
+                    }
+
+                    // 涂抹擦除识别（Scribble to Erase）：仅针对普通笔迹且未拉直
+                    if (st.currentStroke && !st.currentStroke.highlighter && !st.isSnappedLine) {
+                        const curPts = st.currentStroke.points;
+                        if (isScribbleGesture(curPts) && st.strokes.length > 1) {
+                            const prevStrokes = st.strokes.slice(0, -1);
+                            const remaining = prevStrokes.filter(s => !strokesOverlapScribble(s, curPts));
+                            if (remaining.length < prevStrokes.length) {
+                                st.strokes = remaining;
+                                st.currentStroke = null;
+                                st.activePathEl = null;
+                                redrawCanvas(idx);
+                                scheduleSaveStroke(idx);
+                                showSaveToast('✨ 涂抹擦除');
+                                return;
+                            }
+                        }
+                    }
+
+                    st.currentStroke = null;
+                    st.activePathEl = null;
+                    st.isSnappedLine = false;
+                    scheduleSaveStroke(idx);
+                };
+                svg.addEventListener('pointerup', stopDraw);
+                svg.addEventListener('pointercancel', stopDraw);
+                svg.addEventListener('pointerleave', stopDraw);
+            });
+            updatePalmUI();
+        }
+
+        function toggleFullscreenCard(idx, btn) {
+            const card = document.getElementById('card-' + idx);
+            const isFs = card.classList.toggle('fullscreen-mode');
+            btn.classList.toggle('is-fs', isFs);
+            btn.textContent = isFs ? '✖️ 退出全屏' : '🖥️ 全屏';
+            document.body.style.overflow = isFs ? 'hidden' : '';
+            setTimeout(() => syncCanvasSize(idx), 50);
+        }
+
+        function clearSelection(idx) {
+            const st = canvasStates[idx];
+            if (st && st.selectedIndices && st.selectedIndices.length > 0) {
+                st.selectedIndices = [];
+                st.moveBox = null;
+                redrawCanvas(idx);
+            }
+        }
+
+        function setPen(idx, color, btn) {
+            const st = canvasStates[idx];
+            st.color = color;
+            st.eraser = false;
+            st.highlighter = false;
+            st.lassoErase = false;
+            st.lassoMove = false;
+            clearSelection(idx);
+            const bar = btn.parentElement;
+            bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function setHighlighter(idx, btn) {
+            const st = canvasStates[idx];
+            st.highlighter = true;
+            st.eraser = false;
+            st.lassoErase = false;
+            st.lassoMove = false;
+            clearSelection(idx);
+            const bar = btn.parentElement;
+            bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function setSize(idx, width, btn) {
+            const st = canvasStates[idx];
+            st.baseWidth = width;
+            st.eraser = false;
+            st.highlighter = false;
+            st.lassoErase = false;
+            st.lassoMove = false;
+            clearSelection(idx);
+            const bar = btn.parentElement;
+            bar.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function setEraser(idx, btn) {
+            const st = canvasStates[idx];
+            st.eraser = true;
+            st.highlighter = false;
+            st.lassoErase = false;
+            st.lassoMove = false;
+            clearSelection(idx);
+            const bar = btn.parentElement;
+            bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function setLassoErase(idx, btn) {
+            const st = canvasStates[idx];
+            st.lassoErase = true;
+            st.lassoMove = false;
+            st.eraser = false;
+            st.highlighter = false;
+            clearSelection(idx);
+            const bar = btn.parentElement;
+            bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function setLassoMove(idx, btn) {
+            const st = canvasStates[idx];
+            st.lassoMove = true;
+            st.lassoErase = false;
+            st.eraser = false;
+            st.highlighter = false;
+            const bar = btn.parentElement;
+            bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function undoCanvas(idx) {
+            const st = canvasStates[idx];
+            if (st.undoStack && st.undoStack.length > 0) {
+                st.redoStack.push(st.strokes.slice());
+                st.strokes = st.undoStack.pop();
+                redrawCanvas(idx);
+                scheduleSaveStroke(idx);
+            }
+        }
+
+        function redoCanvas(idx) {
+            const st = canvasStates[idx];
+            if (st.redoStack && st.redoStack.length > 0) {
+                st.undoStack.push(st.strokes.slice());
+                st.strokes = st.redoStack.pop();
+                redrawCanvas(idx);
+                scheduleSaveStroke(idx);
+            }
+        }
+
+        function clearCanvas(idx) {
+            if (!confirm('确定要清空本题的所有手写笔迹吗？')) return;
+            const svg = document.getElementById('canvas-' + idx);
+            const id = svg.dataset.id;
+            const st = canvasStates[idx];
+            if (st.saveTimer) clearTimeout(st.saveTimer);
+            st.undoStack.push(st.strokes.slice());
+            st.strokes = [];
+            st.redoStack = [];
+            st.legacyImgUrl = null;
+            redrawCanvas(idx);
+            localStorage.removeItem(getStrokeStorageKey(id));
+            if (IS_LAN_SERVER) {
+                fetch('/api/save_stroke', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ exam: EXAM_NAME, id, dataUrl: '' })
+                }).catch(() => {});
+            }
+            showSaveToast('🗑️ 画板已清空');
+        }
+
+        function toggleScratchSpace(idx, btn) {
+            const space = document.getElementById('space-' + idx);
+            const isTall = space.style.height === '480px';
+            space.style.height = isTall ? '260px' : '480px';
+            setTimeout(() => syncCanvasSize(idx), 220);
+        }
+
+        function toggleSolution(idx, btn) {
+            const el = document.getElementById('sol-' + idx);
+            const isHidden = el.classList.contains('hidden');
+            el.classList.toggle('hidden');
+            btn.textContent = isHidden ? '🙈 收起解析' : '👁️ 查看错因与解析';
+        }
+
+        function toggleVariation(idx, btn) {
+            const el = document.getElementById('var-' + idx);
+            const isHidden = el.classList.contains('hidden');
+            el.classList.toggle('hidden');
+            btn.textContent = isHidden ? '收起变式题' : '🔥 做一道变式题';
+            if (isHidden) {
+                setTimeout(() => syncCanvasSize('var_' + idx), 30);
+            }
+        }
+
+        function toggleVarAns(idx, btn) {
+            const el = document.getElementById('var-ans-' + idx);
+            const isHidden = el.classList.contains('hidden');
+            el.classList.toggle('hidden');
+            btn.textContent = isHidden ? '隐藏变式解析' : '查看变式题解析';
+        }
+
+        function toggleMastery(id, btn) {
+            masteryMap[id] = !masteryMap[id];
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(masteryMap));
+            if (IS_LAN_SERVER) {
+                fetch('/api/mastery', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ exam: EXAM_NAME, mastery: masteryMap })
+                }).catch(() => {});
+            }
+            renderMasteryUI();
+            if (document.getElementById('hide-mastered').checked) applyFilters();
+        }
+
+        function renderMasteryUI() {
+            const cards = document.querySelectorAll('.problem-card');
+            let doneCount = 0;
+            cards.forEach(card => {
+                const id = card.dataset.id;
+                const btn = card.querySelector('.btn-mastery');
+                if (masteryMap[id]) {
+                    doneCount++;
+                    card.classList.add('mastered');
+                    btn.classList.add('is-done');
+                    btn.textContent = '✅ 已掌握';
+                } else {
+                    card.classList.remove('mastered');
+                    btn.classList.remove('is-done');
+                    btn.textContent = '⬜ 待复习';
+                }
+            });
+            document.getElementById('progress-text').textContent = `已掌握 ${doneCount} / ${cards.length}`;
+        }
+
+        function getFilteredCards() {
+            const subj = document.getElementById('filter-subject').value;
+            const err = document.getElementById('filter-error').value;
+            const hideDone = document.getElementById('hide-mastered').checked;
+            return Array.from(document.querySelectorAll('.problem-card')).filter(card => {
+                if (subj !== 'ALL' && card.dataset.subject !== subj) return false;
+                if (err !== 'ALL' && card.dataset.error !== err) return false;
+                if (hideDone && masteryMap[card.dataset.id]) return false;
+                return true;
+            });
+        }
+
+        function applyFilters() {
+            const all = document.querySelectorAll('.problem-card');
+            const visible = getFilteredCards();
+            all.forEach(c => c.classList.add('hidden'));
+
+            if (!focusMode) {
+                visible.forEach(c => {
+                    c.classList.remove('hidden');
+                    syncCanvasSize(c.dataset.idx);
+                });
+                document.getElementById('single-nav').classList.add('hidden');
+            } else {
+                if (visible.length > 0) {
+                    if (currentVisibleIdx >= visible.length) currentVisibleIdx = 0;
+                    const activeCard = visible[currentVisibleIdx];
+                    activeCard.classList.remove('hidden');
+                    syncCanvasSize(activeCard.dataset.idx);
+                    document.getElementById('single-indicator').textContent = `${currentVisibleIdx + 1} / ${visible.length}`;
+                } else {
+                    document.getElementById('single-indicator').textContent = '0 / 0';
+                }
+                document.getElementById('single-nav').classList.remove('hidden');
+            }
+        }
+
+        function toggleFocusMode() {
+            focusMode = !focusMode;
+            currentVisibleIdx = 0;
+            const btn = document.getElementById('mode-btn');
+            btn.textContent = focusMode ? '📋 全部列表模式' : '🎯 单题专注模式';
+            applyFilters();
+        }
+
+        function prevCard() {
+            const visible = getFilteredCards();
+            if (visible.length === 0) return;
+            currentVisibleIdx = (currentVisibleIdx - 1 + visible.length) % visible.length;
+            applyFilters();
+        }
+
+        function nextCard() {
+            const visible = getFilteredCards();
+            if (visible.length === 0) return;
+            currentVisibleIdx = (currentVisibleIdx + 1) % visible.length;
+            applyFilters();
+        }
+
+        function randomCard() {
+            const visible = getFilteredCards();
+            if (visible.length <= 1) return;
+            let next;
+            do {
+                next = Math.floor(Math.random() * visible.length);
+            } while (next === currentVisibleIdx);
+            currentVisibleIdx = next;
+            applyFilters();
+        }
+
+        window.addEventListener('load', async () => {
+            await loadServerData();
+            if (window.MathJax && MathJax.startup) {
+                try { await MathJax.startup.promise; } catch (e) {}
+            }
+            initCanvases();
+            applyPaperTemplate();
+            renderMasteryUI();
+        });
+    </script>
+</body>
+</html>
+    

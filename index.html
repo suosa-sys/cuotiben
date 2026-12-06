@@ -50,13 +50,24 @@
 
         <div class="tab-bar">
             <button class="tab-btn active" onclick="filterTab('ALL', this)">🌟 全部展示</button>
-            <button class="tab-btn" onclick="filterTab('subj:物理', this)">⚡ 物理</button><button class="tab-btn" onclick="filterTab('subj:英语', this)">🔤 英语</button>
+            <button class="tab-btn" onclick="filterTab('subj:数学', this)">📐 数学</button><button class="tab-btn" onclick="filterTab('subj:物理', this)">⚡ 物理</button><button class="tab-btn" onclick="filterTab('subj:英语', this)">🔤 英语</button>
             <button class="tab-btn" onclick="filterTab('daily', this)">📅 按日期刷题</button>
         </div>
 
         <div id="sec-subject">
             <div class="section-title">📚 按科目专项突破</div>
             <div class="subject-grid">
+        <a class="exam-item subject-card" data-subj="数学" data-exam="考前错题重做卷_科目_数学" data-total="3" href="03_Practice_HTML/%E8%80%83%E5%89%8D%E9%94%99%E9%A2%98%E9%87%8D%E5%81%9A%E5%8D%B7_%E7%A7%91%E7%9B%AE_%E6%95%B0%E5%AD%A6.html">
+            <div class="item-top">
+                <span class="item-title">📐 数学专项错题本</span>
+                <span class="badge badge-subj">3 题</span>
+            </div>
+            <div class="item-meta">
+                <span class="meta-stroke">✏️ 已写笔迹：0 题</span>
+                <span class="meta-mastery">✅ 已掌握：0 / 3</span>
+            </div>
+        </a>
+        
         <a class="exam-item subject-card" data-subj="物理" data-exam="考前错题重做卷_科目_物理" data-total="1" href="03_Practice_HTML/%E8%80%83%E5%89%8D%E9%94%99%E9%A2%98%E9%87%8D%E5%81%9A%E5%8D%B7_%E7%A7%91%E7%9B%AE_%E7%89%A9%E7%90%86.html">
             <div class="item-top">
                 <span class="item-title">⚡ 物理专项错题本</span>
@@ -84,6 +95,17 @@
         <div id="sec-daily">
             <div class="section-title">📅 按录入日期复习</div>
             <div class="exam-list">
+        <a class="exam-item" data-exam="考前错题重做卷_20261206" data-total="3" href="03_Practice_HTML/%E8%80%83%E5%89%8D%E9%94%99%E9%A2%98%E9%87%8D%E5%81%9A%E5%8D%B7_20261206.html">
+            <div class="item-top">
+                <span class="item-title">📅 考前错题重做卷_20261206</span>
+                <span class="badge badge-day">每日专练 · 3 题</span>
+            </div>
+            <div class="item-meta">
+                <span class="meta-stroke">✏️ 已写笔迹：0 题</span>
+                <span class="meta-mastery">✅ 已掌握：0 / 3</span>
+            </div>
+        </a>
+        
         <a class="exam-item" data-exam="考前错题重做卷_20261205" data-total="3" href="03_Practice_HTML/%E8%80%83%E5%89%8D%E9%94%99%E9%A2%98%E9%87%8D%E5%81%9A%E5%8D%B7_20261205.html">
             <div class="item-top">
                 <span class="item-title">📅 考前错题重做卷_20261205</span>
@@ -97,6 +119,22 @@
         </div>
         </div>
 
+        
+        <div id="sec-summary">
+            <div class="section-title">🎯 考前全科汇总</div>
+            <div class="exam-list">
+                <a class="exam-item" data-exam="考前错题重做卷_全部待复习汇总" data-total="6" href="03_Practice_HTML/%E8%80%83%E5%89%8D%E9%94%99%E9%A2%98%E9%87%8D%E5%81%9A%E5%8D%B7_%E5%85%A8%E9%83%A8%E5%BE%85%E5%A4%8D%E4%B9%A0%E6%B1%87%E6%80%BB.html">
+                    <div class="item-top">
+                        <span class="item-title">🎯 考前错题重做卷_全部待复习汇总</span>
+                        <span class="badge badge-sum">全科汇总 · 6 题</span>
+                    </div>
+                    <div class="item-meta">
+                        <span class="meta-stroke">✏️ 已写笔迹：0 题</span>
+                        <span class="meta-mastery">✅ 已掌握：0 / 6</span>
+                    </div>
+                </a>
+            </div>
+        </div>
         
     </div>
 
