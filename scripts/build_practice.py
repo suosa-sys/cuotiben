@@ -175,8 +175,9 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                         <button class="tool-btn" onclick="setPen('{vkey}', '#dc2626', this)" title="红笔">🔴</button>
                         <button class="tool-btn" onclick="setPen('{vkey}', '#2563eb', this)" title="蓝笔">🔵</button>
                         <button class="tool-btn" onclick="setHighlighter('{vkey}', this)" title="荧光笔划重点">🖍️</button>
-                        <button class="tool-btn" onclick="setEraser('{vkey}', this)" title="橡皮擦">🧹</button>
-                        <button class="tool-btn" onclick="setLassoErase('{vkey}', this)" title="圈选擦除：画圈消除圈内笔迹">⭕</button>
+                        <button class="tool-btn" onclick="setEraser('{vkey}', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('{vkey}', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('{vkey}', this)" title="套索拖动挪位置">🧲</button>
                         <span class="tool-sep">|</span>
                         <button class="tool-btn size-btn active" onclick="setSize('{vkey}', 2.0, this)" title="细笔">细</button>
                         <button class="tool-btn size-btn" onclick="setSize('{vkey}', 3.2, this)" title="中笔">中</button>
@@ -224,8 +225,9 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                     <button class="tool-btn" onclick="setPen({idx}, '#dc2626', this)" title="红笔">🔴</button>
                     <button class="tool-btn" onclick="setPen({idx}, '#2563eb', this)" title="蓝笔">🔵</button>
                     <button class="tool-btn" onclick="setHighlighter({idx}, this)" title="荧光笔划重点">🖍️</button>
-                    <button class="tool-btn" onclick="setEraser({idx}, this)" title="橡皮擦">🧹</button>
-                    <button class="tool-btn" onclick="setLassoErase({idx}, this)" title="圈选擦除：画圈消除圈内笔迹">⭕</button>
+                    <button class="tool-btn" onclick="setEraser({idx}, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase({idx}, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove({idx}, this)" title="套索拖动挪位置">🧲</button>
                     <span class="tool-sep">|</span>
                     <button class="tool-btn size-btn active" onclick="setSize({idx}, 2.0, this)" title="细笔">细</button>
                     <button class="tool-btn size-btn" onclick="setSize({idx}, 3.2, this)" title="中笔">中</button>
@@ -551,7 +553,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             border-color: #1e3a5f;
         }}
 
-        /* 整题可手写区域：包含题干 + 配图 + 下方草稿区 */
+        /* 整题可手写区域：支持 4 种纸张底纹模板 */
         .drawable-zone {{
             position: relative;
             border: 1px solid #cbd5e1;
@@ -562,6 +564,22 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             background-image: radial-gradient(#d8dee9 1px, transparent 1px);
             background-size: 20px 20px;
             overflow: hidden;
+        }}
+        .drawable-zone.paper-lined {{
+            background-color: #fffdf9;
+            background-image: linear-gradient(to bottom, transparent 31px, #e2e8f0 32px);
+            background-size: 100% 32px;
+        }}
+        .drawable-zone.paper-grid {{
+            background-color: #fffdf9;
+            background-image:
+                linear-gradient(to right, #e5e7eb 1px, transparent 1px),
+                linear-gradient(to bottom, #e5e7eb 1px, transparent 1px);
+            background-size: 22px 22px;
+        }}
+        .drawable-zone.paper-plain {{
+            background-color: #ffffff;
+            background-image: none;
         }}
         .problem-body {{
             position: relative;
@@ -707,6 +725,9 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                 <button class="palm-btn" id="palm-btn" onclick="togglePalmRejection()" title="开启后仅 Apple Pencil 可写字，手掌/手指防误触且可滑屏">
                     🖐️ 防误触：关
                 </button>
+                <button class="palm-btn" id="paper-btn" onclick="cyclePaperTemplate()" title="切换纸张底纹：点阵 / 横线 / 方格 / 纯白">
+                    📄 纸张：点阵
+                </button>
             </div>
             <div class="mode-group">
                 <span class="progress-pill" id="progress-text">已掌握 0 / {len(mistakes)}</span>
@@ -766,6 +787,30 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             document.querySelectorAll('.scratch-canvas').forEach(c => {{
                 c.style.touchAction = palmRejection ? 'pan-x pan-y pinch-zoom' : 'pinch-zoom';
             }});
+        }}
+
+        const PAPER_TEMPLATES = [
+            {{ cls: '', label: '📄 纸张：点阵' }},
+            {{ cls: 'paper-lined', label: '📄 纸张：横线' }},
+            {{ cls: 'paper-grid', label: '📄 纸张：方格' }},
+            {{ cls: 'paper-plain', label: '📄 纸张：纯白' }}
+        ];
+        let paperIdx = parseInt(localStorage.getItem('paper_template_idx') || '0', 10) % PAPER_TEMPLATES.length;
+
+        function applyPaperTemplate() {{
+            const tpl = PAPER_TEMPLATES[paperIdx];
+            const btn = document.getElementById('paper-btn');
+            if (btn) btn.textContent = tpl.label;
+            document.querySelectorAll('.drawable-zone').forEach(z => {{
+                z.classList.remove('paper-lined', 'paper-grid', 'paper-plain');
+                if (tpl.cls) z.classList.add(tpl.cls);
+            }});
+        }}
+
+        function cyclePaperTemplate() {{
+            paperIdx = (paperIdx + 1) % PAPER_TEMPLATES.length;
+            localStorage.setItem('paper_template_idx', String(paperIdx));
+            applyPaperTemplate();
         }}
 
         function togglePalmRejection() {{
@@ -898,6 +943,79 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             return false;
         }}
 
+        function getStrokesBBox(strokes, indices) {{
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            for (const i of indices) {{
+                const pts = strokes[i] && strokes[i].points;
+                if (!pts) continue;
+                for (const p of pts) {{
+                    if (p.x < minX) minX = p.x;
+                    if (p.y < minY) minY = p.y;
+                    if (p.x > maxX) maxX = p.x;
+                    if (p.y > maxY) maxY = p.y;
+                }}
+            }}
+            if (minX === Infinity) return null;
+            return {{ minX: minX - 8, minY: minY - 8, maxX: maxX + 8, maxY: maxY + 8 }};
+        }}
+
+        function isScribbleGesture(pts) {{
+            if (!pts || pts.length < 10) return false;
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            let totalLen = 0, reversals = 0;
+            let prevVec = null;
+            let anchor = pts[0];
+            for (let i = 1; i < pts.length; i++) {{
+                const p = pts[i];
+                if (p.x < minX) minX = p.x;
+                if (p.y < minY) minY = p.y;
+                if (p.x > maxX) maxX = p.x;
+                if (p.y > maxY) maxY = p.y;
+                totalLen += Math.hypot(p.x - pts[i - 1].x, p.y - pts[i - 1].y);
+
+                const dx = p.x - anchor.x, dy = p.y - anchor.y;
+                const segLen = Math.hypot(dx, dy);
+                if (segLen >= 7) {{
+                    const vx = dx / segLen, vy = dy / segLen;
+                    if (prevVec && (vx * prevVec.x + vy * prevVec.y) < -0.35) {{
+                        reversals++;
+                    }}
+                    prevVec = {{ x: vx, y: vy }};
+                    anchor = p;
+                }}
+            }}
+            const diag = Math.hypot(maxX - minX, maxY - minY);
+            return reversals >= 4 && diag >= 16 && totalLen > diag * 2.5;
+        }}
+
+        function strokesOverlapScribble(targetStroke, scribblePts) {{
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            for (const p of scribblePts) {{
+                if (p.x < minX) minX = p.x;
+                if (p.y < minY) minY = p.y;
+                if (p.x > maxX) maxX = p.x;
+                if (p.y > maxY) maxY = p.y;
+            }}
+            minX -= 8; minY -= 8; maxX += 8; maxY += 8;
+            for (const tp of targetStroke.points) {{
+                if (tp.x >= minX && tp.x <= maxX && tp.y >= minY && tp.y <= maxY) {{
+                    for (let j = 0; j < scribblePts.length; j += 2) {{
+                        if (Math.hypot(tp.x - scribblePts[j].x, tp.y - scribblePts[j].y) <= 12) return true;
+                    }}
+                }}
+            }}
+            return false;
+        }}
+
+        function snapEndpoint(startPt, endPt) {{
+            const dx = endPt.x - startPt.x;
+            const dy = endPt.y - startPt.y;
+            const angle = Math.atan2(Math.abs(dy), Math.abs(dx)) * 180 / Math.PI;
+            if (angle < 7) return {{ x: endPt.x, y: startPt.y }};
+            if (angle > 83) return {{ x: startPt.x, y: endPt.y }};
+            return {{ x: endPt.x, y: endPt.y }};
+        }}
+
         function redrawCanvas(idx) {{
             const svg = document.getElementById('canvas-' + idx);
             const st = canvasStates[idx];
@@ -928,6 +1046,27 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             svg.appendChild(inkGroup);
             st.hlGroup = hlGroup;
             st.inkGroup = inkGroup;
+
+            // 若当前有套索选中的笔迹，绘制蓝色虚线选框
+            if (st.selectedIndices && st.selectedIndices.length > 0) {{
+                const box = getStrokesBBox(st.strokes, st.selectedIndices);
+                if (box) {{
+                    const rectEl = document.createElementNS(SVG_NS, 'rect');
+                    rectEl.setAttribute('x', box.minX.toFixed(1));
+                    rectEl.setAttribute('y', box.minY.toFixed(1));
+                    rectEl.setAttribute('width', (box.maxX - box.minX).toFixed(1));
+                    rectEl.setAttribute('height', (box.maxY - box.minY).toFixed(1));
+                    rectEl.setAttribute('rx', '6');
+                    rectEl.setAttribute('fill', 'rgba(37, 99, 235, 0.08)');
+                    rectEl.setAttribute('stroke', '#2563eb');
+                    rectEl.setAttribute('stroke-width', '1.6');
+                    rectEl.setAttribute('stroke-dasharray', '6 4');
+                    svg.appendChild(rectEl);
+                    st.moveBox = box;
+                }}
+            }} else {{
+                st.moveBox = null;
+            }}
         }}
 
         function syncCanvasSize(idx) {{
@@ -952,9 +1091,16 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                     eraser: false,
                     highlighter: false,
                     lassoErase: false,
+                    lassoMove: false,
                     lassoPoints: [],
                     lassoEl: null,
+                    selectedIndices: [],
+                    moveBox: null,
+                    draggingSelection: false,
+                    dragLastPt: null,
                     erasedInDrag: false,
+                    holdTimer: null,
+                    isSnappedLine: false,
                     strokes: [],
                     undoStack: [],
                     redoStack: [],
@@ -987,15 +1133,23 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                     new ResizeObserver(() => syncCanvasSize(idx)).observe(zone);
                 }}
 
+                // 双指轻点撤销 / 三指轻点重做 + 防双指缩放误画
+                let tapFingers = 0, tapTime = 0, tapMoved = false, tapStartPts = [];
+
                 svg.addEventListener('touchstart', (e) => {{
-                    if (e.touches && e.touches.length > 1) {{
+                    if (e.touches && e.touches.length >= 2) {{
                         const st = canvasStates[idx];
                         if (st && st.drawing) {{
+                            if (st.holdTimer) clearTimeout(st.holdTimer);
                             st.drawing = false;
                             st.currentStroke = null;
                             st.activePathEl = null;
                             if (st.lassoEl) {{ st.lassoEl.remove(); st.lassoEl = null; }}
                         }}
+                        tapFingers = Math.max(tapFingers, e.touches.length);
+                        tapTime = performance.now();
+                        tapMoved = false;
+                        tapStartPts = Array.from(e.touches).map(t => ({{ x: t.clientX, y: t.clientY }}));
                         return;
                     }}
                     if (palmRejection && e.touches && e.touches[0] && e.touches[0].touchType === 'stylus') {{
@@ -1004,11 +1158,35 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                 }}, {{ passive: false }});
 
                 svg.addEventListener('touchmove', (e) => {{
-                    if (e.touches && e.touches.length > 1) return;
+                    if (e.touches && e.touches.length >= 2) {{
+                        for (let i = 0; i < Math.min(e.touches.length, tapStartPts.length); i++) {{
+                            if (Math.hypot(e.touches[i].clientX - tapStartPts[i].x, e.touches[i].clientY - tapStartPts[i].y) > 12) {{
+                                tapMoved = true;
+                            }}
+                        }}
+                        return;
+                    }}
                     if (palmRejection && e.touches && e.touches[0] && e.touches[0].touchType === 'stylus') {{
                         e.preventDefault();
                     }}
                 }}, {{ passive: false }});
+
+                svg.addEventListener('touchend', (e) => {{
+                    if (tapFingers >= 2 && (!e.touches || e.touches.length === 0)) {{
+                        const dt = performance.now() - tapTime;
+                        if (!tapMoved && dt < 280) {{
+                            if (tapFingers === 2) {{
+                                undoCanvas(idx);
+                                showSaveToast('↩️ 双指撤销');
+                            }} else if (tapFingers >= 3) {{
+                                redoCanvas(idx);
+                                showSaveToast('↪️ 三指重做');
+                            }}
+                        }}
+                        tapFingers = 0;
+                        tapMoved = false;
+                    }}
+                }});
 
                 function getSvgPoint(ev) {{
                     const rect = svg.getBoundingClientRect();
@@ -1033,6 +1211,31 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                     const st = canvasStates[idx];
                     st.drawing = true;
                     const pt = getSvgPoint(e);
+
+                    if (st.lassoMove) {{
+                        // 若点在已选中的蓝色虚线框内，则进入拖动搬移模式
+                        if (st.moveBox && pt.x >= st.moveBox.minX && pt.x <= st.moveBox.maxX && pt.y >= st.moveBox.minY && pt.y <= st.moveBox.maxY) {{
+                            st.draggingSelection = true;
+                            st.dragLastPt = pt;
+                            // 深拷贝一次待撤销快照
+                            st.undoStack.push(st.strokes.map(s => ({{ ...s, points: s.points.map(p => ({{ ...p }})) }})));
+                            st.redoStack = [];
+                            return;
+                        }}
+                        // 否则重新开始圈选
+                        st.selectedIndices = [];
+                        st.moveBox = null;
+                        redrawCanvas(idx);
+                        st.lassoPoints = [pt];
+                        const poly = document.createElementNS(SVG_NS, 'polygon');
+                        poly.setAttribute('fill', 'rgba(37, 99, 235, 0.10)');
+                        poly.setAttribute('stroke', '#2563eb');
+                        poly.setAttribute('stroke-width', '1.8');
+                        poly.setAttribute('stroke-dasharray', '6 4');
+                        svg.appendChild(poly);
+                        st.lassoEl = poly;
+                        return;
+                    }}
 
                     if (st.lassoErase) {{
                         st.lassoPoints = [pt];
@@ -1073,6 +1276,8 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                         highlighter: st.highlighter,
                         points: [pt]
                     }};
+                    st.isSnappedLine = false;
+                    if (st.holdTimer) clearTimeout(st.holdTimer);
                     st.currentStroke = stroke;
                     st.strokes.push(stroke);
 
@@ -1090,6 +1295,31 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                     e.preventDefault();
 
                     const events = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+
+                    if (st.lassoMove) {{
+                        const pt = getSvgPoint(e);
+                        if (st.draggingSelection && st.dragLastPt) {{
+                            const dx = pt.x - st.dragLastPt.x;
+                            const dy = pt.y - st.dragLastPt.y;
+                            st.dragLastPt = pt;
+                            for (const si of st.selectedIndices) {{
+                                for (const p of st.strokes[si].points) {{
+                                    p.x += dx;
+                                    p.y += dy;
+                                }}
+                            }}
+                            redrawCanvas(idx);
+                            return;
+                        }}
+                        const lp = st.lassoPoints;
+                        const prev = lp[lp.length - 1];
+                        if (prev && Math.hypot(pt.x - prev.x, pt.y - prev.y) < 2.5) return;
+                        lp.push(pt);
+                        if (st.lassoEl) {{
+                            st.lassoEl.setAttribute('points', lp.map(p => `${{p.x.toFixed(1)}},${{p.y.toFixed(1)}}`).join(' '));
+                        }}
+                        return;
+                    }}
 
                     if (st.lassoErase) {{
                         const pt = getSvgPoint(e);
@@ -1123,16 +1353,53 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
 
                     if (!st.currentStroke || !st.activePathEl) return;
                     const pts = st.currentStroke.points;
+
+                    // 若已触发“停顿拉直”，继续移动则实时调整直线终点
+                    if (st.isSnappedLine) {{
+                        const pt = getSvgPoint(e);
+                        const endSnapped = snapEndpoint(pts[0], pt);
+                        st.currentStroke.points = [pts[0], endSnapped];
+                        st.activePathEl.setAttribute('d', buildSmoothPathD(st.currentStroke.points));
+                        return;
+                    }}
+
                     let added = false;
+                    let movedDist = 0;
                     for (const ev of events) {{
                         const pt = getSvgPoint(ev);
                         const prev = pts[pts.length - 1];
-                        if (Math.hypot(pt.x - prev.x, pt.y - prev.y) < 1.0) continue;
+                        const d = Math.hypot(pt.x - prev.x, pt.y - prev.y);
+                        if (d < 1.0) continue;
+                        movedDist += d;
                         pts.push(pt);
                         added = true;
                     }}
                     if (added) {{
                         st.activePathEl.setAttribute('d', buildSmoothPathD(pts));
+                        // 重置“画线停顿 420ms 自动拉直”定时器
+                        if (movedDist > 2.5) {{
+                            if (st.holdTimer) clearTimeout(st.holdTimer);
+                            st.holdTimer = setTimeout(() => {{
+                                if (!st.drawing || !st.currentStroke || st.isSnappedLine) return;
+                                const curPts = st.currentStroke.points;
+                                if (curPts.length < 4) return;
+                                const startP = curPts[0];
+                                const endP = curPts[curPts.length - 1];
+                                const direct = Math.hypot(endP.x - startP.x, endP.y - startP.y);
+                                if (direct < 28) return;
+                                let pathLen = 0;
+                                for (let k = 1; k < curPts.length; k++) {{
+                                    pathLen += Math.hypot(curPts[k].x - curPts[k - 1].x, curPts[k].y - curPts[k - 1].y);
+                                }}
+                                if (pathLen / direct < 1.32) {{
+                                    st.isSnappedLine = true;
+                                    const snappedEnd = snapEndpoint(startP, endP);
+                                    st.currentStroke.points = [startP, snappedEnd];
+                                    st.activePathEl.setAttribute('d', buildSmoothPathD(st.currentStroke.points));
+                                    showSaveToast('📏 已自动拉直');
+                                }}
+                            }}, 420);
+                        }}
                     }}
                 }});
 
@@ -1140,6 +1407,29 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                     const st = canvasStates[idx];
                     if (!st.drawing) return;
                     st.drawing = false;
+                    if (st.holdTimer) {{ clearTimeout(st.holdTimer); st.holdTimer = null; }}
+
+                    if (st.lassoMove) {{
+                        if (st.draggingSelection) {{
+                            st.draggingSelection = false;
+                            st.dragLastPt = null;
+                            scheduleSaveStroke(idx);
+                            return;
+                        }}
+                        if (st.lassoEl) {{ st.lassoEl.remove(); st.lassoEl = null; }}
+                        if (st.lassoPoints && st.lassoPoints.length >= 3) {{
+                            const poly = st.lassoPoints;
+                            const hit = [];
+                            st.strokes.forEach((s, i) => {{
+                                if (s.points && s.points.some(p => pointInPolygon(p, poly))) hit.push(i);
+                            }});
+                            st.selectedIndices = hit;
+                            redrawCanvas(idx);
+                            if (hit.length > 0) showSaveToast(`🧲 已选中 ${{hit.length}} 笔，拖动蓝框即可移动`);
+                        }}
+                        st.lassoPoints = [];
+                        return;
+                    }}
 
                     if (st.lassoErase) {{
                         if (st.lassoEl) {{ st.lassoEl.remove(); st.lassoEl = null; }}
@@ -1164,8 +1454,27 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                         return;
                     }}
 
+                    // 涂抹擦除识别（Scribble to Erase）：仅针对普通笔迹且未拉直
+                    if (st.currentStroke && !st.currentStroke.highlighter && !st.isSnappedLine) {{
+                        const curPts = st.currentStroke.points;
+                        if (isScribbleGesture(curPts) && st.strokes.length > 1) {{
+                            const prevStrokes = st.strokes.slice(0, -1);
+                            const remaining = prevStrokes.filter(s => !strokesOverlapScribble(s, curPts));
+                            if (remaining.length < prevStrokes.length) {{
+                                st.strokes = remaining;
+                                st.currentStroke = null;
+                                st.activePathEl = null;
+                                redrawCanvas(idx);
+                                scheduleSaveStroke(idx);
+                                showSaveToast('✨ 涂抹擦除');
+                                return;
+                            }}
+                        }}
+                    }}
+
                     st.currentStroke = null;
                     st.activePathEl = null;
+                    st.isSnappedLine = false;
                     scheduleSaveStroke(idx);
                 }};
                 svg.addEventListener('pointerup', stopDraw);
@@ -1184,12 +1493,23 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             setTimeout(() => syncCanvasSize(idx), 50);
         }}
 
+        function clearSelection(idx) {{
+            const st = canvasStates[idx];
+            if (st && st.selectedIndices && st.selectedIndices.length > 0) {{
+                st.selectedIndices = [];
+                st.moveBox = null;
+                redrawCanvas(idx);
+            }}
+        }}
+
         function setPen(idx, color, btn) {{
             const st = canvasStates[idx];
             st.color = color;
             st.eraser = false;
             st.highlighter = false;
             st.lassoErase = false;
+            st.lassoMove = false;
+            clearSelection(idx);
             const bar = btn.parentElement;
             bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
@@ -1200,6 +1520,8 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             st.highlighter = true;
             st.eraser = false;
             st.lassoErase = false;
+            st.lassoMove = false;
+            clearSelection(idx);
             const bar = btn.parentElement;
             bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
@@ -1211,6 +1533,8 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             st.eraser = false;
             st.highlighter = false;
             st.lassoErase = false;
+            st.lassoMove = false;
+            clearSelection(idx);
             const bar = btn.parentElement;
             bar.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
@@ -1221,6 +1545,8 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             st.eraser = true;
             st.highlighter = false;
             st.lassoErase = false;
+            st.lassoMove = false;
+            clearSelection(idx);
             const bar = btn.parentElement;
             bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
@@ -1229,6 +1555,19 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
         function setLassoErase(idx, btn) {{
             const st = canvasStates[idx];
             st.lassoErase = true;
+            st.lassoMove = false;
+            st.eraser = false;
+            st.highlighter = false;
+            clearSelection(idx);
+            const bar = btn.parentElement;
+            bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }}
+
+        function setLassoMove(idx, btn) {{
+            const st = canvasStates[idx];
+            st.lassoMove = true;
+            st.lassoErase = false;
             st.eraser = false;
             st.highlighter = false;
             const bar = btn.parentElement;
@@ -1419,6 +1758,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                 try {{ await MathJax.startup.promise; }} catch (e) {{}}
             }}
             initCanvases();
+            applyPaperTemplate();
             renderMasteryUI();
         }});
     </script>
