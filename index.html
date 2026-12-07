@@ -182,7 +182,14 @@
                 let strokes = 0;
                 ids.forEach(qid => {
                     if (globalMastery[qid]) mastered++;
-                    if (localStorage.getItem('stroke_v2_' + qid)) strokes++;
+                    if (
+                        localStorage.getItem('stroke_v2_' + qid) ||
+                        localStorage.getItem('stroke_v2_' + qid + '_splitpad') ||
+                        localStorage.getItem('stroke_v2_' + qid + '_splitfig') ||
+                        localStorage.getItem('stroke_v2_' + qid + '_var')
+                    ) {
+                        strokes++;
+                    }
                 });
                 card.querySelector('.meta-stroke').textContent = `✏️ 已写笔迹：${strokes} 题`;
                 card.querySelector('.meta-mastery').textContent = `✅ 已掌握：${mastered} / ${total}`;

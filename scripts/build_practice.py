@@ -21,6 +21,11 @@ import datetime
 from pathlib import Path
 from collections import defaultdict
 
+try:
+    from PIL import Image
+except ImportError:
+    Image = None
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 MISTAKES_DIR = BASE_DIR / "02_Mistakes_MD"
 OUTPUT_DIR = BASE_DIR / "03_Practice_HTML"
@@ -116,6 +121,40 @@ def md_to_html_basic(text):
     return "\n".join(html_lines)
 
 
+def analyze_question_layout(q_text):
+    """智能判断原题排版：标准配图且题干较长时启用“左文右图”并排，宽表格保持通栏居中；同时提取首图路径"""
+    if not q_text:
+        return "", False, ""
+
+    imgs = re.findall(r"!\[.*?\]\((.*?)\)", q_text)
+    first_img_src = imgs[0].strip() if imgs else ""
+
+    if len(imgs) == 1 and first_img_src:
+        aspect_ratio = 1.2
+        img_path = (OUTPUT_DIR / first_img_src).resolve()
+        if Image is not None and img_path.is_file():
+            try:
+                with Image.open(img_path) as im:
+                    w, h = im.size
+                    if h > 0:
+                        aspect_ratio = w / h
+            except Exception:
+                pass
+
+        text_only = re.sub(r"!\[.*?\]\(.*?\)", "", q_text).strip()
+        plain_len = len(re.sub(r"\s+", "", text_only))
+
+        if aspect_ratio < 1.75 and plain_len > 35:
+            text_html = md_to_html_basic(text_only)
+            side_html = (
+                f'<div class="q-text-col">{text_html}</div>'
+                f'<div class="q-fig-col"><div class="img-container"><img src="{first_img_src}" /></div></div>'
+            )
+            return side_html, True, first_img_src
+
+    return md_to_html_basic(q_text), False, first_img_src
+
+
 def split_variation(var_text):
     """拆分变式题的题干与 <details> 解析"""
     if not var_text:
@@ -187,12 +226,16 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
 
     cards_html = []
     for idx, m in enumerate(mistakes, 1):
-        q_html = md_to_html_basic(m["question"])
+        q_html_main, has_side_fig, first_img_src = analyze_question_layout(m["question"])
+        q_html_stacked = md_to_html_basic(m["question"])
         sol_html = md_to_html_basic(m["solution"])
         diag_html = md_to_html_basic(m["diagnosis"])
         tip_html = md_to_html_basic(m["tips"])
         var_q_html = md_to_html_basic(m["variation_q"])
         var_a_html = md_to_html_basic(m["variation_a"])
+        safe_img = first_img_src.replace("'", "\\'")
+        sfkey = f"splitfig_{idx}"
+        spkey = f"splitpad_{idx}"
 
         var_block = ""
         if var_q_html:
@@ -241,69 +284,136 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                 <span class="q-tag q-topic">{m['meta']['topic']}</span>
                 <span class="q-tag q-err">{m['meta']['error_type']}</span>
                 <span class="q-tag q-date">{m['date']}</span>
-                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard({idx}, this)" title="全屏沉浸作答">
-                    🖥️ 全屏
-                </button>
-                <button class="btn-mastery no-print" onclick="toggleMastery('{m['id']}', this)" title="点击标记掌握状态">
-                    ⬜ 待复习
-                </button>
-            </div>
-
-            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
-            <div class="scratchpad-toolbar no-print">
-                <span class="toolbar-label">✏️ 批注</span>
-                <div class="toolbar-tools">
-                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen({idx}, '#1e293b', this)" title="黑笔">⚫</button>
-                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen({idx}, '#dc2626', this)" title="红笔">🔴</button>
-                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen({idx}, '#2563eb', this)" title="蓝笔">🔵</button>
-                    <button class="tool-btn" onclick="setHighlighter({idx}, this)" title="荧光笔划重点">🖍️</button>
-                    <button class="tool-btn" onclick="setEraser({idx}, this)" title="整笔橡皮擦">🧹</button>
-                    <button class="tool-btn" onclick="setLassoErase({idx}, this)" title="画圈擦除">⭕</button>
-                    <button class="tool-btn" onclick="setLassoMove({idx}, this)" title="套索拖动挪位置">🧲</button>
-                    <span class="tool-sep">|</span>
-                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize({idx}, 2.0, this)" title="细笔">细</button>
-                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize({idx}, 3.2, this)" title="中笔">中</button>
-                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize({idx}, 5.0, this)" title="粗笔">粗</button>
-                    <span class="tool-sep">|</span>
-                    <button class="tool-btn" onclick="undoCanvas({idx})" title="撤销">↩️</button>
-                    <button class="tool-btn" onclick="redoCanvas({idx})" title="重做">↪️</button>
-                    <button class="tool-btn" onclick="clearCanvas({idx})" title="清空">🗑️</button>
-                    <button class="tool-btn" onclick="toggleScratchSpace({idx}, this)" title="加高草稿区">↕️</button>
+                <div class="header-actions no-print">
+                    <button class="btn-split hidden" id="split-btn-{idx}" onclick="toggleSplitMode({idx}, this)" title="左题图 + 右草稿双栏分屏">
+                        📖 左右分屏
+                    </button>
+                    <button class="btn-fullscreen" id="fs-btn-{idx}" onclick="toggleFullscreenCard({idx}, this)" title="全屏沉浸作答">
+                        🖥️ 全屏
+                    </button>
+                    <button class="btn-mastery" onclick="toggleMastery('{m['id']}', this)" title="点击标记掌握状态">
+                        ⬜ 待复习
+                    </button>
                 </div>
             </div>
 
-            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
-            <div class="drawable-zone" id="zone-{idx}">
-                <div class="problem-body">
-                    {q_html}
+            <!-- 普通/单栏手写工作区 -->
+            <div class="normal-work-area" id="normal-area-{idx}">
+                <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 批注</span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen({idx}, '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen({idx}, '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen({idx}, '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter({idx}, this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser({idx}, this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase({idx}, this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove({idx}, this)" title="套索拖动挪位置">🧲</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize({idx}, 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize({idx}, 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize({idx}, 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas({idx})" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas({idx})" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas({idx})" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace({idx}, this)" title="加高草稿区">↕️</button>
+                        {f'<span class="tool-sep">|</span><button class="tool-btn pin-fig-btn" onclick="openPinFigure(\'{safe_img}\', \'第 {idx} 题配图\')" title="悬浮画中画看图（写步骤/看解析不丢图）">📌 浮窗</button>' if first_img_src else ''}
+                    </div>
                 </div>
-                <div class="scratch-space" id="space-{idx}"></div>
-                <svg class="scratch-canvas no-print" id="canvas-{idx}" data-id="{m['id']}"></svg>
+
+                <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+                <div class="drawable-zone" id="zone-{idx}">
+                    <div class="problem-body{' has-side-fig' if has_side_fig else ''}">
+                        {q_html_main}
+                    </div>
+                    <div class="scratch-space" id="space-{idx}"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-{idx}" data-id="{m['id']}"></svg>
+                </div>
             </div>
 
-            <!-- 交互操作按钮 -->
-            <div class="action-bar no-print">
-                <button class="btn btn-primary" onclick="toggleSolution({idx}, this)">👁️ 查看错因与解析</button>
-                {f'<button class="btn btn-accent" onclick="toggleVariation({idx}, this)">🔥 做一道变式题</button>' if var_q_html else ''}
+            <!-- 全屏双栏分屏工作区（左题图 + 右草稿与解析） -->
+            <div class="split-work-area hidden" id="split-area-{idx}">
+                <div class="split-pane split-left">
+                    <div class="scratchpad-toolbar no-print">
+                        <span class="toolbar-label">📐 原题与配图</span>
+                        <div class="toolbar-tools">
+                            <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('{sfkey}', '#1e293b', this)" title="黑笔">⚫</button>
+                            <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('{sfkey}', '#dc2626', this)" title="红笔">🔴</button>
+                            <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('{sfkey}', '#2563eb', this)" title="蓝笔">🔵</button>
+                            <button class="tool-btn" onclick="setHighlighter('{sfkey}', this)" title="荧光笔">🖍️</button>
+                            <button class="tool-btn" onclick="setEraser('{sfkey}', this)" title="橡皮擦">🧹</button>
+                            <button class="tool-btn" onclick="setLassoErase('{sfkey}', this)" title="画圈擦除">⭕</button>
+                            <button class="tool-btn" onclick="undoCanvas('{sfkey}')" title="撤销">↩️</button>
+                            <button class="tool-btn" onclick="clearCanvas('{sfkey}')" title="清空">🗑️</button>
+                        </div>
+                    </div>
+                    <div class="drawable-zone split-fig-zone" id="zone-{sfkey}">
+                        <div class="problem-body">
+                            {q_html_stacked}
+                        </div>
+                        <div class="scratch-space split-fig-space" id="space-{sfkey}" data-base="40" data-tall="160"></div>
+                        <svg class="scratch-canvas no-print" id="canvas-{sfkey}" data-id="{m['id']}_splitfig"></svg>
+                    </div>
+                </div>
+                <div class="split-pane split-right" id="split-right-{idx}">
+                    <div class="scratchpad-toolbar no-print">
+                        <span class="toolbar-label">📝 独立草稿纸</span>
+                        <div class="toolbar-tools">
+                            <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('{spkey}', '#1e293b', this)" title="黑笔">⚫</button>
+                            <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('{spkey}', '#dc2626', this)" title="红笔">🔴</button>
+                            <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('{spkey}', '#2563eb', this)" title="蓝笔">🔵</button>
+                            <button class="tool-btn" onclick="setHighlighter('{spkey}', this)" title="荧光笔">🖍️</button>
+                            <button class="tool-btn" onclick="setEraser('{spkey}', this)" title="整笔橡皮擦">🧹</button>
+                            <button class="tool-btn" onclick="setLassoErase('{spkey}', this)" title="画圈擦除">⭕</button>
+                            <button class="tool-btn" onclick="setLassoMove('{spkey}', this)" title="套索拖动挪位置">🧲</button>
+                            <span class="tool-sep">|</span>
+                            <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('{spkey}', 2.0, this)" title="细笔">细</button>
+                            <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('{spkey}', 3.2, this)" title="中笔">中</button>
+                            <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('{spkey}', 5.0, this)" title="粗笔">粗</button>
+                            <span class="tool-sep">|</span>
+                            <button class="tool-btn" onclick="undoCanvas('{spkey}')" title="撤销">↩️</button>
+                            <button class="tool-btn" onclick="redoCanvas('{spkey}')" title="重做">↪️</button>
+                            <button class="tool-btn" onclick="clearCanvas('{spkey}')" title="清空">🗑️</button>
+                            <button class="tool-btn" onclick="toggleScratchSpace('{spkey}', this)" title="加高草稿纸">↕️</button>
+                        </div>
+                    </div>
+                    <div class="drawable-zone split-pad-zone" id="zone-{spkey}">
+                        <div class="scratch-space split-pad-space" id="space-{spkey}" data-base="480" data-tall="920"></div>
+                        <svg class="scratch-canvas no-print" id="canvas-{spkey}" data-id="{m['id']}_splitpad"></svg>
+                    </div>
+                </div>
             </div>
 
-            <!-- 默认隐藏的解析与诊断区 -->
-            <div class="solution-panel hidden" id="sol-{idx}">
-                <div class="solution-section">
-                    <div class="sec-title error-title">【错因复盘】</div>
-                    <div class="sec-content">{diag_html}</div>
+            <div class="card-extras" id="extras-{idx}">
+                <!-- 交互操作按钮 -->
+                <div class="action-bar no-print">
+                    <button class="btn btn-primary" onclick="toggleSolution({idx}, this)">👁️ 查看错因与解析</button>
+                    {f'<button class="btn btn-accent" onclick="toggleVariation({idx}, this)">🔥 做一道变式题</button>' if var_q_html else ''}
                 </div>
-                <div class="solution-section">
-                    <div class="sec-title sol-title">【标准解析】</div>
-                    <div class="sec-content">{sol_html}</div>
-                </div>
-                {f'''<div class="solution-section">
-                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
-                    <div class="sec-content">{tip_html}</div>
-                </div>''' if tip_html else ''}
-            </div>
 
-            {var_block}
+                <!-- 默认隐藏的解析与诊断区 -->
+                <div class="solution-panel hidden" id="sol-{idx}">
+                    <div class="solution-section">
+                        <div class="sec-title error-title">【错因复盘】</div>
+                        <div class="sec-content">{diag_html}</div>
+                    </div>
+                    <div class="solution-section">
+                        <div class="sec-title sol-title">
+                            <span>【标准解析】</span>
+                            {f'<button class="btn-mini-pin no-print" onclick="openPinFigure(\'{safe_img}\', \'第 {idx} 题配图\')">📌 浮窗对照原图</button>' if first_img_src else ''}
+                        </div>
+                        <div class="sec-content">{sol_html}</div>
+                    </div>
+                    {f'''<div class="solution-section">
+                        <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                        <div class="sec-content">{tip_html}</div>
+                    </div>''' if tip_html else ''}
+                </div>
+
+                {var_block}
+            </div>
         </div>
         """
         cards_html.append(card)
@@ -489,8 +599,14 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
         .q-err {{ background: #fee2e2; color: #b91c1c; }}
         .q-date {{ background: #f1f5f9; color: #64748b; }}
 
-        .btn-fullscreen {{
+        .header-actions {{
             margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }}
+        .btn-fullscreen, .btn-split {{
             padding: 5px 10px;
             border-radius: 6px;
             border: 1px solid #cbd5e1;
@@ -504,6 +620,47 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             background: #1e3a5f;
             color: #fff;
             border-color: #1e3a5f;
+        }}
+        .btn-split.is-split {{
+            background: #0f766e;
+            color: #fff;
+            border-color: #0f766e;
+        }}
+        /* 全屏双栏分屏（左题图 + 右草稿） */
+        .problem-card.fullscreen-mode.split-mode {{
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            padding: 12px 18px 14px 18px;
+        }}
+        .problem-card.fullscreen-mode.split-mode .problem-header {{
+            flex: 0 0 auto;
+        }}
+        .split-work-area {{
+            display: grid;
+            grid-template-columns: 44% 56%;
+            gap: 16px;
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow: hidden;
+        }}
+        .split-pane {{
+            overflow-y: auto;
+            min-height: 0;
+            height: 100%;
+            padding-right: 4px;
+            -webkit-overflow-scrolling: touch;
+        }}
+        .split-fig-space {{ height: 40px; }}
+        .split-pad-space {{ height: 480px; }}
+        @media (max-width: 767px) {{
+            .split-work-area {{
+                grid-template-columns: 1fr;
+                grid-template-rows: 42% 58%;
+                gap: 10px;
+            }}
         }}
         .btn-mastery {{
             padding: 5px 12px;
@@ -656,6 +813,37 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
             font-size: 0.92em;
         }}
+        .problem-body.has-side-fig {{
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+        }}
+        .problem-body.has-side-fig .q-text-col {{
+            flex: 1 1 56%;
+            min-width: 0;
+        }}
+        .problem-body.has-side-fig .q-fig-col {{
+            flex: 0 0 40%;
+            max-width: 340px;
+        }}
+        .problem-body.has-side-fig .q-fig-col .img-container {{
+            margin: 4px 0;
+        }}
+        .problem-body.has-side-fig .q-fig-col .img-container img {{
+            max-width: 100%;
+            max-height: 290px;
+        }}
+        @media (max-width: 680px) {{
+            .problem-body.has-side-fig {{
+                flex-direction: column;
+                gap: 8px;
+            }}
+            .problem-body.has-side-fig .q-fig-col {{
+                flex: none;
+                width: 100%;
+                max-width: 100%;
+            }}
+        }}
         .img-container {{
             text-align: center;
             margin: 12px 0;
@@ -738,8 +926,113 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
         .solution-section {{ margin-bottom: 10px; font-size: 14.5px; }}
         .sec-title {{ font-weight: 700; margin-bottom: 4px; }}
         .error-title {{ color: #dc2626; }}
-        .sol-title {{ color: #1d4ed8; }}
+        .sol-title {{
+            color: #1d4ed8;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }}
+        .btn-mini-pin {{
+            padding: 3px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #1e3a5f;
+            background: #e0f2fe;
+            border: 1px solid #7dd3fc;
+            border-radius: 999px;
+            cursor: pointer;
+        }}
+        .btn-mini-pin:hover {{ background: #bae6fd; }}
         .tip-title {{ color: #d97706; }}
+
+        /* 悬浮画中画看图窗 */
+        .pin-modal {{
+            position: fixed;
+            top: 72px;
+            right: 20px;
+            width: 320px;
+            max-width: calc(100vw - 24px);
+            background: #ffffff;
+            border: 1.5px solid #94a3b8;
+            border-radius: 10px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.24);
+            z-index: 10005;
+            overflow: hidden;
+        }}
+        .pin-modal-header {{
+            background: #1e3a5f;
+            color: #ffffff;
+            padding: 7px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }}
+        .pin-modal-header:active {{ cursor: grabbing; }}
+        .pin-modal-title {{
+            font-size: 12.5px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }}
+        .pin-modal-actions {{
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }}
+        .pin-btn {{
+            padding: 2px 7px;
+            font-size: 12px;
+            border: 1px solid rgba(255,255,255,0.28);
+            border-radius: 4px;
+            background: rgba(255,255,255,0.14);
+            color: #fff;
+            cursor: pointer;
+        }}
+        .pin-btn:hover {{ background: rgba(255,255,255,0.28); }}
+        .pin-btn.active {{
+            background: #ef4444;
+            border-color: #ef4444;
+        }}
+        .pin-modal-body {{
+            padding: 8px;
+            max-height: 62vh;
+            overflow: auto;
+            background: #fff;
+        }}
+        .pin-img-wrap {{
+            position: relative;
+            display: block;
+            width: 100%;
+        }}
+        .pin-img-wrap img {{
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            user-select: none;
+            -webkit-user-drag: none;
+        }}
+        .pin-svg-layer {{
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            touch-action: none;
+        }}
+        .pin-svg-layer.drawing-enabled {{
+            pointer-events: auto;
+            cursor: crosshair;
+        }}
         .sec-content {{ padding-left: 6px; }}
         p {{ margin: 4px 0; }}
         li {{ margin-left: 18px; }}
@@ -818,6 +1111,26 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
 
     <!-- 无感悬浮保存提示（绝不撑开或抖动页面） -->
     <div class="save-toast no-print" id="save-toast">✓ 已保存</div>
+
+    <!-- 悬浮“画中画”看图模态框（可拖动、缩放、临时画辅助线） -->
+    <div class="pin-modal hidden no-print" id="pin-figure-modal">
+        <div class="pin-modal-header" id="pin-modal-header">
+            <span class="pin-modal-title" id="pin-modal-title">📌 悬浮配图</span>
+            <div class="pin-modal-actions">
+                <button class="pin-btn" onclick="resizePinFigure(-50)" title="缩小配图">➖</button>
+                <button class="pin-btn" onclick="resizePinFigure(50)" title="放大配图">➕</button>
+                <button class="pin-btn" id="pin-draw-btn" onclick="togglePinDraw()" title="在浮窗图上临时标辅助线">✏️</button>
+                <button class="pin-btn" onclick="clearPinDraw()" title="清空临时标注">🗑️</button>
+                <button class="pin-btn" onclick="closePinFigure()" title="关闭浮窗">✖️</button>
+            </div>
+        </div>
+        <div class="pin-modal-body" id="pin-modal-body">
+            <div class="pin-img-wrap" id="pin-img-wrap">
+                <img id="pin-modal-img" src="" alt="悬浮配图" draggable="false" />
+                <svg class="pin-svg-layer" id="pin-fig-svg"></svg>
+            </div>
+        </div>
+    </div>
 
     <script>
         const EXAM_NAME = "{exam_name}";
@@ -1587,11 +1900,220 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
 
         function toggleFullscreenCard(idx, btn) {{
             const card = document.getElementById('card-' + idx);
+            const splitBtn = document.getElementById('split-btn-' + idx);
             const isFs = card.classList.toggle('fullscreen-mode');
             btn.classList.toggle('is-fs', isFs);
             btn.textContent = isFs ? '✖️ 退出全屏' : '🖥️ 全屏';
+            if (isFs) {{
+                if (splitBtn) splitBtn.classList.remove('hidden');
+            }} else {{
+                if (card.classList.contains('split-mode')) {{
+                    setSplitMode(idx, splitBtn, false);
+                }}
+                if (splitBtn) splitBtn.classList.add('hidden');
+            }}
             document.body.style.overflow = isFs ? 'hidden' : '';
-            setTimeout(() => syncCanvasSize(idx), 50);
+            setTimeout(() => syncCanvasSize(idx), 60);
+        }}
+
+        function setSplitMode(idx, btn, enable) {{
+            const card = document.getElementById('card-' + idx);
+            if (!card) return;
+            if (enable && !card.classList.contains('fullscreen-mode')) return;
+            const normalArea = document.getElementById('normal-area-' + idx);
+            const splitArea = document.getElementById('split-area-' + idx);
+            const splitRight = document.getElementById('split-right-' + idx);
+            const extras = document.getElementById('extras-' + idx);
+            card.classList.toggle('split-mode', enable);
+            if (btn) {{
+                btn.classList.toggle('is-split', enable);
+                btn.textContent = enable ? '📄 返回单栏' : '📖 左右分屏';
+            }}
+
+            if (enable) {{
+                if (normalArea) normalArea.classList.add('hidden');
+                if (splitArea) splitArea.classList.remove('hidden');
+                if (splitRight && extras) splitRight.appendChild(extras);
+                if (window.MathJax && MathJax.typesetPromise && splitArea) {{
+                    MathJax.typesetPromise([splitArea]).catch(() => {{}});
+                }}
+                setTimeout(() => {{
+                    syncCanvasSize('splitfig_' + idx);
+                    syncCanvasSize('splitpad_' + idx);
+                }}, 60);
+            }} else {{
+                if (extras && card) card.appendChild(extras);
+                if (splitArea) splitArea.classList.add('hidden');
+                if (normalArea) normalArea.classList.remove('hidden');
+                setTimeout(() => syncCanvasSize(idx), 60);
+            }}
+        }}
+
+        function toggleSplitMode(idx, btn) {{
+            const card = document.getElementById('card-' + idx);
+            if (!card) return;
+            setSplitMode(idx, btn, !card.classList.contains('split-mode'));
+        }}
+
+        // === 悬浮“画中画”看图逻辑 ===
+        let pinCurrentSrc = '';
+        let pinDrawEnabled = false;
+        let pinDrawing = false;
+        let pinCurPts = [];
+        let pinCurPath = null;
+
+        function syncPinSvgViewBox() {{
+            const img = document.getElementById('pin-modal-img');
+            const svg = document.getElementById('pin-fig-svg');
+            if (!img || !svg) return;
+            if (img.naturalWidth > 0 && img.naturalHeight > 0) {{
+                const vbH = (400 * img.naturalHeight / img.naturalWidth).toFixed(1);
+                svg.setAttribute('viewBox', `0 0 400 ${{vbH}}`);
+            }}
+        }}
+
+        function clampPinModal() {{
+            const modal = document.getElementById('pin-figure-modal');
+            if (!modal || modal.classList.contains('hidden')) return;
+            const rect = modal.getBoundingClientRect();
+            const maxLeft = Math.max(8, window.innerWidth - rect.width - 8);
+            const maxTop = Math.max(8, window.innerHeight - 44);
+            if (modal.style.left) {{
+                const curLeft = parseFloat(modal.style.left) || 8;
+                const curTop = parseFloat(modal.style.top) || 72;
+                modal.style.left = Math.min(Math.max(8, curLeft), maxLeft) + 'px';
+                modal.style.top = Math.min(Math.max(8, curTop), maxTop) + 'px';
+            }}
+        }}
+
+        function openPinFigure(src, title) {{
+            const modal = document.getElementById('pin-figure-modal');
+            const img = document.getElementById('pin-modal-img');
+            const titleEl = document.getElementById('pin-modal-title');
+            if (!modal || !img) return;
+            if (src !== pinCurrentSrc) {{
+                clearPinDraw();
+                pinCurrentSrc = src;
+                img.onload = syncPinSvgViewBox;
+                img.src = src;
+            }}
+            if (titleEl) titleEl.textContent = '📌 ' + (title || '悬浮配图');
+            modal.classList.remove('hidden');
+            if (img.complete && img.naturalWidth > 0) syncPinSvgViewBox();
+            clampPinModal();
+        }}
+
+        function closePinFigure() {{
+            const modal = document.getElementById('pin-figure-modal');
+            if (modal) modal.classList.add('hidden');
+            pinDrawEnabled = false;
+            const svg = document.getElementById('pin-fig-svg');
+            const btn = document.getElementById('pin-draw-btn');
+            if (svg) svg.classList.remove('drawing-enabled');
+            if (btn) btn.classList.remove('active');
+        }}
+
+        function resizePinFigure(delta) {{
+            const modal = document.getElementById('pin-figure-modal');
+            if (!modal) return;
+            const curW = modal.getBoundingClientRect().width || 320;
+            const maxW = Math.min(580, window.innerWidth - 24);
+            const nextW = Math.min(maxW, Math.max(220, curW + delta));
+            modal.style.width = nextW + 'px';
+            clampPinModal();
+        }}
+
+        function togglePinDraw() {{
+            pinDrawEnabled = !pinDrawEnabled;
+            const svg = document.getElementById('pin-fig-svg');
+            const btn = document.getElementById('pin-draw-btn');
+            if (svg) svg.classList.toggle('drawing-enabled', pinDrawEnabled);
+            if (btn) btn.classList.toggle('active', pinDrawEnabled);
+            if (pinDrawEnabled) showSaveToast('✏️ 浮窗红笔标注已开启');
+        }}
+
+        function clearPinDraw() {{
+            const svg = document.getElementById('pin-fig-svg');
+            if (!svg) return;
+            while (svg.firstChild) svg.removeChild(svg.firstChild);
+        }}
+
+        function initPinModalInteractions() {{
+            const modal = document.getElementById('pin-figure-modal');
+            const header = document.getElementById('pin-modal-header');
+            const svg = document.getElementById('pin-fig-svg');
+            if (!modal || !header || !svg) return;
+
+            let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+            header.addEventListener('pointerdown', (e) => {{
+                if (e.target.closest('button')) return;
+                e.preventDefault();
+                try {{ header.setPointerCapture(e.pointerId); }} catch (err) {{}}
+                dragging = true;
+                const rect = modal.getBoundingClientRect();
+                origLeft = rect.left;
+                origTop = rect.top;
+                startX = e.clientX;
+                startY = e.clientY;
+                modal.style.right = 'auto';
+                modal.style.left = origLeft + 'px';
+                modal.style.top = origTop + 'px';
+            }});
+            header.addEventListener('pointermove', (e) => {{
+                if (!dragging) return;
+                const rect = modal.getBoundingClientRect();
+                const nextL = Math.min(Math.max(8, origLeft + (e.clientX - startX)), Math.max(8, window.innerWidth - rect.width - 8));
+                const nextT = Math.min(Math.max(8, origTop + (e.clientY - startY)), Math.max(8, window.innerHeight - 44));
+                modal.style.left = nextL + 'px';
+                modal.style.top = nextT + 'px';
+            }});
+            const stopDrag = () => {{ dragging = false; }};
+            header.addEventListener('pointerup', stopDrag);
+            header.addEventListener('pointercancel', stopDrag);
+
+            function getPinPt(ev) {{
+                const rect = svg.getBoundingClientRect();
+                const vb = svg.viewBox.baseVal;
+                const sx = (vb && vb.width > 0) ? (vb.width / rect.width) : 1;
+                const sy = (vb && vb.height > 0) ? (vb.height / rect.height) : 1;
+                return {{ x: (ev.clientX - rect.left) * sx, y: (ev.clientY - rect.top) * sy }};
+            }}
+            svg.addEventListener('pointerdown', (e) => {{
+                if (!pinDrawEnabled) return;
+                if (palmRejection && e.pointerType === 'touch') return;
+                if (!e.isPrimary) return;
+                e.preventDefault();
+                try {{ svg.setPointerCapture(e.pointerId); }} catch (err) {{}}
+                syncPinSvgViewBox();
+                pinDrawing = true;
+                const pt = getPinPt(e);
+                pinCurPts = [pt];
+                const path = document.createElementNS(SVG_NS, 'path');
+                path.setAttribute('fill', 'none');
+                path.setAttribute('stroke', '#dc2626');
+                path.setAttribute('stroke-width', '2.5');
+                path.setAttribute('stroke-linecap', 'round');
+                path.setAttribute('stroke-linejoin', 'round');
+                path.setAttribute('d', buildSmoothPathD(pinCurPts));
+                svg.appendChild(path);
+                pinCurPath = path;
+            }});
+            svg.addEventListener('pointermove', (e) => {{
+                if (!pinDrawing || !pinCurPath) return;
+                e.preventDefault();
+                const pt = getPinPt(e);
+                const prev = pinCurPts[pinCurPts.length - 1];
+                if (prev && Math.hypot(pt.x - prev.x, pt.y - prev.y) < 1.2) return;
+                pinCurPts.push(pt);
+                pinCurPath.setAttribute('d', buildSmoothPathD(pinCurPts));
+            }});
+            const stopPinDraw = () => {{
+                pinDrawing = false;
+                pinCurPts = [];
+                pinCurPath = null;
+            }};
+            svg.addEventListener('pointerup', stopPinDraw);
+            svg.addEventListener('pointercancel', stopPinDraw);
         }}
 
         function clearSelection(idx) {{
@@ -1727,8 +2249,11 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
 
         function toggleScratchSpace(idx, btn) {{
             const space = document.getElementById('space-' + idx);
-            const isTall = space.style.height === '480px';
-            space.style.height = isTall ? '260px' : '480px';
+            if (!space) return;
+            const baseH = parseInt(space.dataset.base || '260', 10);
+            const tallH = parseInt(space.dataset.tall || '480', 10);
+            const isTall = space.style.height === (tallH + 'px');
+            space.style.height = (isTall ? baseH : tallH) + 'px';
             setTimeout(() => syncCanvasSize(idx), 220);
         }}
 
@@ -1866,6 +2391,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                 try {{ await MathJax.startup.promise; }} catch (e) {{}}
             }}
             initCanvases();
+            initPinModalInteractions();
             applyPaperTemplate();
             renderMasteryUI();
         }});
@@ -2108,7 +2634,14 @@ def generate_static_index_and_pwa(by_subject, by_date, all_mistakes):
                 let strokes = 0;
                 ids.forEach(qid => {{
                     if (globalMastery[qid]) mastered++;
-                    if (localStorage.getItem('stroke_v2_' + qid)) strokes++;
+                    if (
+                        localStorage.getItem('stroke_v2_' + qid) ||
+                        localStorage.getItem('stroke_v2_' + qid + '_splitpad') ||
+                        localStorage.getItem('stroke_v2_' + qid + '_splitfig') ||
+                        localStorage.getItem('stroke_v2_' + qid + '_var')
+                    ) {{
+                        strokes++;
+                    }}
                 }});
                 card.querySelector('.meta-stroke').textContent = `✏️ 已写笔迹：${{strokes}} 题`;
                 card.querySelector('.meta-mastery').textContent = `✅ 已掌握：${{mastered}} / ${{total}}`;
