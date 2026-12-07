@@ -64,30 +64,31 @@ def safe_exam_name(name):
 
 
 def get_exam_stats(stem, html_path):
-    """读取某份练习卷的题数、已保存笔迹数、已掌握数"""
-    safe_name = safe_exam_name(stem)
-    stroke_file = STROKES_DIR / f"{safe_name}.json"
-    mastery_file = STROKES_DIR / f"{safe_name}_mastery.json"
-
-    total_cnt = 0
+    """读取某份练习卷的题数、已保存笔迹数、已掌握数（支持跨卷互通的 shared 存储）"""
+    qids = []
     try:
         content = html_path.read_text(encoding="utf-8")
-        total_cnt = len(re.findall(r'class="problem-card"', content))
+        qids = re.findall(r'class="problem-card"[^>]*data-id="([^"]+)"', content)
     except Exception:
         pass
+    total_cnt = len(qids)
+
+    shared_stroke_file = STROKES_DIR / "shared.json"
+    shared_mastery_file = STROKES_DIR / "shared_mastery.json"
 
     stroke_cnt = 0
-    if stroke_file.exists():
+    if shared_stroke_file.exists():
         try:
-            stroke_cnt = len(json.loads(stroke_file.read_text(encoding="utf-8")))
+            s_data = json.loads(shared_stroke_file.read_text(encoding="utf-8"))
+            stroke_cnt = sum(1 for qid in qids if s_data.get(qid))
         except Exception:
             pass
 
     mastered_cnt = 0
-    if mastery_file.exists():
+    if shared_mastery_file.exists():
         try:
-            m_data = json.loads(mastery_file.read_text(encoding="utf-8"))
-            mastered_cnt = sum(1 for v in m_data.values() if v)
+            m_data = json.loads(shared_mastery_file.read_text(encoding="utf-8"))
+            mastered_cnt = sum(1 for qid in qids if m_data.get(qid))
         except Exception:
             pass
 
@@ -301,7 +302,7 @@ class PracticeHandler(SimpleHTTPRequestHandler):
         }}
         .subject-grid {{
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
             gap: 12px;
         }}
         .exam-item {{
@@ -341,9 +342,13 @@ class PracticeHandler(SimpleHTTPRequestHandler):
         .badge-sum {{ background: #ffedd5; color: #c2410c; }}
         .item-meta {{
             display: flex;
-            gap: 14px;
+            flex-wrap: wrap;
+            gap: 4px 12px;
             font-size: 12.5px;
             color: #64748b;
+        }}
+        .item-meta span {{
+            white-space: nowrap;
         }}
         .hidden {{ display: none !important; }}
     </style>

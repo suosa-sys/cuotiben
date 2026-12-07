@@ -139,7 +139,7 @@
             border-color: #86efac;
             background: #f0fdf4;
         }
-        /* 单题全屏沉浸模式 */
+        /* 单题全屏沉浸模式（精确对齐非全屏 #zone 宽度 838px，零漂移） */
         .problem-card.fullscreen-mode {
             position: fixed;
             inset: 0;
@@ -148,7 +148,8 @@
             border-radius: 0;
             border: none;
             overflow-y: auto;
-            padding: 16px 24px 40px 24px;
+            scrollbar-gutter: stable;
+            padding: 16px max(16px, calc((100% - 838px) / 2)) 48px max(16px, calc((100% - 838px) / 2));
             background: #ffffff;
         }
         .problem-header {
@@ -304,9 +305,43 @@
             position: relative;
             z-index: 1;
             font-size: 15.5px;
+            line-height: 1.9;
             pointer-events: none;
             -webkit-user-select: none;
             user-select: none;
+        }
+        .problem-body p.dictation-line {
+            line-height: 2.35;
+            margin: 10px 0;
+        }
+        .blank-line {
+            display: inline-block;
+            border-bottom: 1.6px solid #475569;
+            height: 1.2em;
+            vertical-align: -2px;
+            margin: 0 4px;
+        }
+        .blank-word { width: 120px; }
+        .blank-phrase { width: 195px; }
+        .blank-sentence {
+            display: block;
+            width: 100%;
+            height: 36px;
+            margin: 8px 0 14px 0;
+        }
+        .pos-tag {
+            font-style: italic;
+            color: #64748b;
+            font-size: 0.92em;
+            margin: 0 2px;
+        }
+        .inline-code {
+            background: #f1f5f9;
+            color: #0f172a;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.92em;
         }
         .img-container {
             text-align: center;
@@ -457,7 +492,7 @@
         <!-- 试题列表 -->
         <div id="problems-container">
             
-        <div class="problem-card" id="card-1" data-idx="1" data-id="2026-12-05_物理_4" data-subject="物理" data-error="概念不清">
+        <div class="problem-card" id="card-1" data-idx="1" data-id="q_91be245bcb" data-subject="物理" data-error="概念不清">
             <div class="problem-header">
                 <span class="q-num">第 1 题</span>
                 <span class="q-tag q-subj">物理</span>
@@ -467,7 +502,7 @@
                 <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(1, this)" title="全屏沉浸作答">
                     🖥️ 全屏
                 </button>
-                <button class="btn-mastery no-print" onclick="toggleMastery('2026-12-05_物理_4', this)" title="点击标记掌握状态">
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_91be245bcb', this)" title="点击标记掌握状态">
                     ⬜ 待复习
                 </button>
             </div>
@@ -476,17 +511,17 @@
             <div class="scratchpad-toolbar no-print">
                 <span class="toolbar-label">✏️ 批注</span>
                 <div class="toolbar-tools">
-                    <button class="tool-btn active" onclick="setPen(1, '#1e293b', this)" title="黑笔">⚫</button>
-                    <button class="tool-btn" onclick="setPen(1, '#dc2626', this)" title="红笔">🔴</button>
-                    <button class="tool-btn" onclick="setPen(1, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(1, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(1, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(1, '#2563eb', this)" title="蓝笔">🔵</button>
                     <button class="tool-btn" onclick="setHighlighter(1, this)" title="荧光笔划重点">🖍️</button>
                     <button class="tool-btn" onclick="setEraser(1, this)" title="整笔橡皮擦">🧹</button>
                     <button class="tool-btn" onclick="setLassoErase(1, this)" title="画圈擦除">⭕</button>
                     <button class="tool-btn" onclick="setLassoMove(1, this)" title="套索拖动挪位置">🧲</button>
                     <span class="tool-sep">|</span>
-                    <button class="tool-btn size-btn active" onclick="setSize(1, 2.0, this)" title="细笔">细</button>
-                    <button class="tool-btn size-btn" onclick="setSize(1, 3.2, this)" title="中笔">中</button>
-                    <button class="tool-btn size-btn" onclick="setSize(1, 5.0, this)" title="粗笔">粗</button>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(1, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(1, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(1, 5.0, this)" title="粗笔">粗</button>
                     <span class="tool-sep">|</span>
                     <button class="tool-btn" onclick="undoCanvas(1)" title="撤销">↩️</button>
                     <button class="tool-btn" onclick="redoCanvas(1)" title="重做">↪️</button>
@@ -503,7 +538,7 @@
 <p><div class="img-container"><img src="../assets/20261205_physics_convex_lens_table.png" /></div></p>
                 </div>
                 <div class="scratch-space" id="space-1"></div>
-                <svg class="scratch-canvas no-print" id="canvas-1" data-id="2026-12-05_物理_4"></svg>
+                <svg class="scratch-canvas no-print" id="canvas-1" data-id="q_91be245bcb"></svg>
             </div>
 
             <!-- 交互操作按钮 -->
@@ -558,17 +593,17 @@
                 <div class="scratchpad-toolbar no-print">
                     <span class="toolbar-label">✏️ 变式批注</span>
                     <div class="toolbar-tools">
-                        <button class="tool-btn active" onclick="setPen('var_1', '#1e293b', this)" title="黑笔">⚫</button>
-                        <button class="tool-btn" onclick="setPen('var_1', '#dc2626', this)" title="红笔">🔴</button>
-                        <button class="tool-btn" onclick="setPen('var_1', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_1', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_1', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_1', '#2563eb', this)" title="蓝笔">🔵</button>
                         <button class="tool-btn" onclick="setHighlighter('var_1', this)" title="荧光笔划重点">🖍️</button>
                         <button class="tool-btn" onclick="setEraser('var_1', this)" title="整笔橡皮擦">🧹</button>
                         <button class="tool-btn" onclick="setLassoErase('var_1', this)" title="画圈擦除">⭕</button>
                         <button class="tool-btn" onclick="setLassoMove('var_1', this)" title="套索拖动挪位置">🧲</button>
                         <span class="tool-sep">|</span>
-                        <button class="tool-btn size-btn active" onclick="setSize('var_1', 2.0, this)" title="细笔">细</button>
-                        <button class="tool-btn size-btn" onclick="setSize('var_1', 3.2, this)" title="中笔">中</button>
-                        <button class="tool-btn size-btn" onclick="setSize('var_1', 5.0, this)" title="粗笔">粗</button>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_1', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_1', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_1', 5.0, this)" title="粗笔">粗</button>
                         <span class="tool-sep">|</span>
                         <button class="tool-btn" onclick="undoCanvas('var_1')" title="撤销">↩️</button>
                         <button class="tool-btn" onclick="redoCanvas('var_1')" title="重做">↪️</button>
@@ -584,7 +619,7 @@
 <p>C. 所成的像是正立、放大的虚像，应用是放大镜</p>
 <p>D. 若将蜡烛再靠近凸透镜 $2\text{ cm}$，光屏应向靠近凸透镜的方向移动才能再次成清晰的像</p></div>
                     <div class="scratch-space" id="space-var_1"></div>
-                    <svg class="scratch-canvas no-print" id="canvas-var_1" data-id="2026-12-05_物理_4_var"></svg>
+                    <svg class="scratch-canvas no-print" id="canvas-var_1" data-id="q_91be245bcb_var"></svg>
                 </div>
                 
                 <button class="btn btn-sm btn-outline" onclick="toggleVarAns(1, this)">查看变式题解析</button>
@@ -597,7 +632,7 @@
             
         </div>
         
-        <div class="problem-card" id="card-2" data-idx="2" data-id="2026-12-05_英语_5" data-subject="英语" data-error="概念不清">
+        <div class="problem-card" id="card-2" data-idx="2" data-id="q_0af3bf0d1c" data-subject="英语" data-error="概念不清">
             <div class="problem-header">
                 <span class="q-num">第 2 题</span>
                 <span class="q-tag q-subj">英语</span>
@@ -607,7 +642,7 @@
                 <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(2, this)" title="全屏沉浸作答">
                     🖥️ 全屏
                 </button>
-                <button class="btn-mastery no-print" onclick="toggleMastery('2026-12-05_英语_5', this)" title="点击标记掌握状态">
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_0af3bf0d1c', this)" title="点击标记掌握状态">
                     ⬜ 待复习
                 </button>
             </div>
@@ -616,17 +651,17 @@
             <div class="scratchpad-toolbar no-print">
                 <span class="toolbar-label">✏️ 批注</span>
                 <div class="toolbar-tools">
-                    <button class="tool-btn active" onclick="setPen(2, '#1e293b', this)" title="黑笔">⚫</button>
-                    <button class="tool-btn" onclick="setPen(2, '#dc2626', this)" title="红笔">🔴</button>
-                    <button class="tool-btn" onclick="setPen(2, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(2, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(2, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(2, '#2563eb', this)" title="蓝笔">🔵</button>
                     <button class="tool-btn" onclick="setHighlighter(2, this)" title="荧光笔划重点">🖍️</button>
                     <button class="tool-btn" onclick="setEraser(2, this)" title="整笔橡皮擦">🧹</button>
                     <button class="tool-btn" onclick="setLassoErase(2, this)" title="画圈擦除">⭕</button>
                     <button class="tool-btn" onclick="setLassoMove(2, this)" title="套索拖动挪位置">🧲</button>
                     <span class="tool-sep">|</span>
-                    <button class="tool-btn size-btn active" onclick="setSize(2, 2.0, this)" title="细笔">细</button>
-                    <button class="tool-btn size-btn" onclick="setSize(2, 3.2, this)" title="中笔">中</button>
-                    <button class="tool-btn size-btn" onclick="setSize(2, 5.0, this)" title="粗笔">粗</button>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(2, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(2, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(2, 5.0, this)" title="粗笔">粗</button>
                     <span class="tool-sep">|</span>
                     <button class="tool-btn" onclick="undoCanvas(2)" title="撤销">↩️</button>
                     <button class="tool-btn" onclick="redoCanvas(2)" title="重做">↪️</button>
@@ -641,58 +676,58 @@
                     <p>请根据中文及词性提示，完成 Unit 6 Section A 全部单词、短语和句型的默写：</p>
 <div class='spacer'></div>
 <p><strong>一、重点单词</strong></p>
-<p>1. `__________` *pron.* (pl. `__________`) 你自己；您自己</p>
-<p>2. `__________` *n.* 工程师；技师</p>
-<p>3. `__________` *n.* 时装业；时尚 $\to$ `__________` *adj.* 流行的；时髦的</p>
-<p>4. `__________` *n.* 设计师 $\to$ `__________` *v.* 设计；计划 *n.* 设计；图案</p>
-<p>5. `__________` *n.* 导演；主任；董事 $\to$ `__________` *v.* 指导；导演 *adj.* 直接的</p>
-<p>6. `__________` *n.* 音乐家；乐师 $\to$ `__________` *n.* 音乐；乐曲 $\to$ `__________` *adj.* 音乐的；有音乐天赋的</p>
-<p>7. `__________` *n.* (pl. `__________`) 消防队员 $\to$ `__________` *n.* 火；火灾 *v.* 解雇；开火</p>
-<p>8. `__________` (= `____________________`) 人工智能</p>
-<p>9. `__________` *n.* 经典作品；名著 *adj.* 最优秀的；古典的 $\to$ `__________` *adj.* 古典的；经典的</p>
-<p>10. `__________` *n.* 文学；文献</p>
-<p>11. `__________` *n.* 运动员 $\to$ `__________` *adj.* 运动的；运动员的</p>
-<p>12. `__________` *n.* 摄影师；拍照者 $\to$ `__________` *n.* 照片 *v.* 拍照 $\to$ `__________` *n.* 照相术；摄影</p>
-<p>13. `__________` *n.* 画家；油漆匠 $\to$ `__________` *v.* 绘画；油漆 *n.* 油漆；颜料</p>
-<p>14. `__________` *n.* 商界人士；企业家 $\to$ `__________` *n.* 商业；生意</p>
-<p>15. `__________` *n.* 女演员 $\to$ `__________` *n.* 男演员 $\to$ `__________` *v.* 表演；行动 *n.* 行为；法令</p>
-<p>16. `__________` *n.* 律师</p>
-<p>17. `__________` *n.* 法律；法规</p>
-<p>18. `__________` *n.* 洗澡；浴缸 $\to$ `__________` *v.* 洗澡；游泳</p>
-<p>19. `__________` *v.* 想念；错过</p>
+<p class="dictation-line">1. <span class="blank-line blank-word"></span> <em class="pos-tag">pron.</em> (pl. <span class="blank-line blank-word"></span>) 你自己；您自己</p>
+<p class="dictation-line">2. <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 工程师；技师</p>
+<p class="dictation-line">3. <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 时装业；时尚 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">adj.</em> 流行的；时髦的</p>
+<p class="dictation-line">4. <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 设计师 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">v.</em> 设计；计划 <em class="pos-tag">n.</em> 设计；图案</p>
+<p class="dictation-line">5. <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 导演；主任；董事 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">v.</em> 指导；导演 <em class="pos-tag">adj.</em> 直接的</p>
+<p class="dictation-line">6. <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 音乐家；乐师 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 音乐；乐曲 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">adj.</em> 音乐的；有音乐天赋的</p>
+<p class="dictation-line">7. <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> (pl. <span class="blank-line blank-word"></span>) 消防队员 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 火；火灾 <em class="pos-tag">v.</em> 解雇；开火</p>
+<p class="dictation-line">8. <span class="blank-line blank-word"></span> (= <span class="blank-line blank-phrase"></span>) 人工智能</p>
+<p class="dictation-line">9. <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 经典作品；名著 <em class="pos-tag">adj.</em> 最优秀的；古典的 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">adj.</em> 古典的；经典的</p>
+<p class="dictation-line">10. <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 文学；文献</p>
+<p class="dictation-line">11. <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 运动员 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">adj.</em> 运动的；运动员的</p>
+<p class="dictation-line">12. <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 摄影师；拍照者 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 照片 <em class="pos-tag">v.</em> 拍照 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 照相术；摄影</p>
+<p class="dictation-line">13. <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 画家；油漆匠 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">v.</em> 绘画；油漆 <em class="pos-tag">n.</em> 油漆；颜料</p>
+<p class="dictation-line">14. <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 商界人士；企业家 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 商业；生意</p>
+<p class="dictation-line">15. <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 女演员 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 男演员 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">v.</em> 表演；行动 <em class="pos-tag">n.</em> 行为；法令</p>
+<p class="dictation-line">16. <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 律师</p>
+<p class="dictation-line">17. <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 法律；法规</p>
+<p class="dictation-line">18. <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 洗澡；浴缸 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">v.</em> 洗澡；游泳</p>
+<p class="dictation-line">19. <span class="blank-line blank-word"></span> <em class="pos-tag">v.</em> 想念；错过</p>
 <div class='spacer'></div>
 <p><strong>二、常用短语</strong></p>
-<p>1. `__________________` 长大</p>
-<p>2. `__________________` 努力学习；在……方面努力</p>
-<p>3. `__________________` 继续做；反复做</p>
-<p>4. `__________________` 确保；保证</p>
-<p>5. `__________________` 尽最大努力</p>
-<p>6. `__________________` 古典文学</p>
-<p>7. `__________________` 洗热水澡</p>
-<p>8. `__________________` 对……感到厌倦</p>
+<p class="dictation-line">1. <span class="blank-line blank-phrase"></span> 长大</p>
+<p class="dictation-line">2. <span class="blank-line blank-phrase"></span> 努力学习；在……方面努力</p>
+<p class="dictation-line">3. <span class="blank-line blank-phrase"></span> 继续做；反复做</p>
+<p class="dictation-line">4. <span class="blank-line blank-phrase"></span> 确保；保证</p>
+<p class="dictation-line">5. <span class="blank-line blank-phrase"></span> 尽最大努力</p>
+<p class="dictation-line">6. <span class="blank-line blank-phrase"></span> 古典文学</p>
+<p class="dictation-line">7. <span class="blank-line blank-phrase"></span> 洗热水澡</p>
+<p class="dictation-line">8. <span class="blank-line blank-phrase"></span> 对……感到厌倦</p>
 <div class='spacer'></div>
 <p><strong>三、重点句型</strong></p>
 <p>1. 这是一本由一位著名的中国作家写的散文集。</p>
-<p>`____________________________________________________________`</p>
+<p class="dictation-line"><span class="blank-line blank-sentence"></span></p>
 <p>2. 我打算读更多经典作品。而且，我会继续写文章和故事。</p>
-<p>`____________________________________________________________`</p>
+<p class="dictation-line"><span class="blank-line blank-sentence"></span></p>
 <p>3. 我的父母想让我成为一名医生，但我对此不太确定。</p>
-<p>`____________________________________________________________`</p>
+<p class="dictation-line"><span class="blank-line blank-sentence"></span></p>
 <p>4. 不是每个人都知道自己想成为什么。</p>
-<p>`____________________________________________________________`</p>
+<p class="dictation-line"><span class="blank-line blank-sentence"></span></p>
 <p>5. 只要确保你在学校尽了最大的努力就行。</p>
-<p>`____________________________________________________________`</p>
+<p class="dictation-line"><span class="blank-line blank-sentence"></span></p>
 <p>6. — 你未来想成为什么？ — 我想成为一名信息技术工程师。</p>
-<p>`____________________________________________________________`</p>
+<p class="dictation-line"><span class="blank-line blank-sentence"></span></p>
 <p>7. — 你打算怎么做？ — 我打算努力学习数学。</p>
-<p>`____________________________________________________________`</p>
+<p class="dictation-line"><span class="blank-line blank-sentence"></span></p>
 <p>8. — 你打算读更多关于信息技术的书吗？ — 是的，我打算读。</p>
-<p>`____________________________________________________________`</p>
+<p class="dictation-line"><span class="blank-line blank-sentence"></span></p>
 <p>9. — 你还打算做什么？ — 我也打算了解人工智能。</p>
-<p>`____________________________________________________________`</p>
+<p class="dictation-line"><span class="blank-line blank-sentence"></span></p>
                 </div>
                 <div class="scratch-space" id="space-2"></div>
-                <svg class="scratch-canvas no-print" id="canvas-2" data-id="2026-12-05_英语_5"></svg>
+                <svg class="scratch-canvas no-print" id="canvas-2" data-id="q_0af3bf0d1c"></svg>
             </div>
 
             <!-- 交互操作按钮 -->
@@ -706,9 +741,9 @@
                 <div class="solution-section">
                     <div class="sec-title error-title">【错因复盘】</div>
                     <div class="sec-content"><p>本次默写需重点攻克以下薄弱环节：</p>
-<p>1. <strong>单词漏字母</strong>：`director`（导演）、`lawyer`（律师，易漏掉 `y` 写成 `lawer`）。</p>
-<p>2. <strong>宾语从句缺谓语动词</strong>：句 5 错写成 `you trying your best`，`make sure` 后接完整从句应使用动词原形 `try`。</p>
-<p>3. <strong>固定搭配偏差</strong>：句 4 “想成为什么”是 `what they want to be`（而非 `do`）；句 6 “努力学习数学”用 `work hard at math(s)`；句 7 问句别漏 `are`，答句“了解人工智能”用 `learn about AI`（而非 `study`）。</p></div>
+<p>1. <strong>单词漏字母</strong>：<code class="inline-code">director</code>（导演）、<code class="inline-code">lawyer</code>（律师，易漏掉 <code class="inline-code">y</code> 写成 <code class="inline-code">lawer</code>）。</p>
+<p>2. <strong>宾语从句缺谓语动词</strong>：句 5 错写成 <code class="inline-code">you trying your best</code>，<code class="inline-code">make sure</code> 后接完整从句应使用动词原形 <code class="inline-code">try</code>。</p>
+<p>3. <strong>固定搭配偏差</strong>：句 4 “想成为什么”是 <code class="inline-code">what they want to be</code>（而非 <code class="inline-code">do</code>）；句 6 “努力学习数学”用 <code class="inline-code">work hard at math(s)</code>；句 7 问句别漏 <code class="inline-code">are</code>，答句“了解人工智能”用 <code class="inline-code">learn about AI</code>（而非 <code class="inline-code">study</code>）。</p></div>
                 </div>
                 <div class="solution-section">
                     <div class="sec-title sol-title">【标准解析】</div>
@@ -736,7 +771,7 @@
 <p><strong>二、常用短语</strong></p>
 <p>1. <strong>grow up</strong></p>
 <p>2. <strong>work hard at</strong></p>
-<p>3. <strong>keep doing</strong>（或 `keep on doing`）</p>
+<p>3. <strong>keep doing</strong>（或 <code class="inline-code">keep on doing</code>）</p>
 <p>4. <strong>make sure</strong></p>
 <p>5. <strong>try one's best</strong></p>
 <p>6. <strong>classical literature</strong></p>
@@ -745,7 +780,7 @@
 <div class='spacer'></div>
 <p><strong>三、重点句型</strong></p>
 <p>1. <strong>This is a book of essays written by a famous Chinese writer.</strong></p>
-<p>2. <strong>I'm going to read more classics. Besides, I'm going to keep on writing articles and stories.</strong>（或 `I will continue to write articles and stories.`）</p>
+<p>2. <strong>I'm going to read more classics. Besides, I'm going to keep on writing articles and stories.</strong>（或 <code class="inline-code">I will continue to write articles and stories.</code>）</p>
 <p>3. <strong>My parents want me to be a doctor, but I'm not sure about that.</strong></p>
 <p>4. <strong>Not everyone knows what they want to be.</strong></p>
 <p>5. <strong>Just make sure you try your best at school.</strong></p>
@@ -756,8 +791,8 @@
                 </div>
                 <div class="solution-section">
                     <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
-                    <div class="sec-content"><p>1. <strong>“职业后缀”防漏</strong>：`law` + `yer` = `lawyer`；`direct` + `or` = `director`。</p>
-<p>2. <strong>句型防错三检查</strong>：① `be going to` 别漏 `be` 动词；② `make sure` 后接完整从句用动词原形；③ “成为”用 `be`，“了解”用 `learn about`。</p></div>
+                    <div class="sec-content"><p>1. <strong>“职业后缀”防漏</strong>：<code class="inline-code">law</code> + <code class="inline-code">yer</code> = <code class="inline-code">lawyer</code>；<code class="inline-code">direct</code> + <code class="inline-code">or</code> = <code class="inline-code">director</code>。</p>
+<p>2. <strong>句型防错三检查</strong>：① <code class="inline-code">be going to</code> 别漏 <code class="inline-code">be</code> 动词；② <code class="inline-code">make sure</code> 后接完整从句用动词原形；③ “成为”用 <code class="inline-code">be</code>，“了解”用 <code class="inline-code">learn about</code>。</p></div>
                 </div>
             </div>
 
@@ -767,17 +802,17 @@
                 <div class="scratchpad-toolbar no-print">
                     <span class="toolbar-label">✏️ 变式批注</span>
                     <div class="toolbar-tools">
-                        <button class="tool-btn active" onclick="setPen('var_2', '#1e293b', this)" title="黑笔">⚫</button>
-                        <button class="tool-btn" onclick="setPen('var_2', '#dc2626', this)" title="红笔">🔴</button>
-                        <button class="tool-btn" onclick="setPen('var_2', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_2', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_2', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_2', '#2563eb', this)" title="蓝笔">🔵</button>
                         <button class="tool-btn" onclick="setHighlighter('var_2', this)" title="荧光笔划重点">🖍️</button>
                         <button class="tool-btn" onclick="setEraser('var_2', this)" title="整笔橡皮擦">🧹</button>
                         <button class="tool-btn" onclick="setLassoErase('var_2', this)" title="画圈擦除">⭕</button>
                         <button class="tool-btn" onclick="setLassoMove('var_2', this)" title="套索拖动挪位置">🧲</button>
                         <span class="tool-sep">|</span>
-                        <button class="tool-btn size-btn active" onclick="setSize('var_2', 2.0, this)" title="细笔">细</button>
-                        <button class="tool-btn size-btn" onclick="setSize('var_2', 3.2, this)" title="中笔">中</button>
-                        <button class="tool-btn size-btn" onclick="setSize('var_2', 5.0, this)" title="粗笔">粗</button>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_2', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_2', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_2', 5.0, this)" title="粗笔">粗</button>
                         <span class="tool-sep">|</span>
                         <button class="tool-btn" onclick="undoCanvas('var_2')" title="撤销">↩️</button>
                         <button class="tool-btn" onclick="redoCanvas('var_2')" title="重做">↪️</button>
@@ -789,11 +824,11 @@
                     <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
 <p>根据汉语意思完成句子：</p>
 <p>1. 确保你离开教室前关好门。</p>
-<p>Make sure you `________` `________` the door before leaving.</p>
+<p class="dictation-line">Make sure you <span class="blank-line blank-word"></span> <span class="blank-line blank-word"></span> the door before leaving.</p>
 <p>2. 我姐姐打算下学期努力学习物理，并了解人工智能。</p>
-<p>My sister is going to `________` `________` `________` physics and `________` `________` AI next term.</p></div>
+<p class="dictation-line">My sister is going to <span class="blank-line blank-word"></span> <span class="blank-line blank-word"></span> <span class="blank-line blank-word"></span> physics and <span class="blank-line blank-word"></span> <span class="blank-line blank-word"></span> AI next term.</p></div>
                     <div class="scratch-space" id="space-var_2"></div>
-                    <svg class="scratch-canvas no-print" id="canvas-var_2" data-id="2026-12-05_英语_5_var"></svg>
+                    <svg class="scratch-canvas no-print" id="canvas-var_2" data-id="q_0af3bf0d1c_var"></svg>
                 </div>
                 
                 <button class="btn btn-sm btn-outline" onclick="toggleVarAns(2, this)">查看变式题解析</button>
@@ -805,7 +840,7 @@
             
         </div>
         
-        <div class="problem-card" id="card-3" data-idx="3" data-id="2026-12-05_英语_6" data-subject="英语" data-error="概念不清">
+        <div class="problem-card" id="card-3" data-idx="3" data-id="q_2a941e3c1e" data-subject="英语" data-error="概念不清">
             <div class="problem-header">
                 <span class="q-num">第 3 题</span>
                 <span class="q-tag q-subj">英语</span>
@@ -815,7 +850,7 @@
                 <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(3, this)" title="全屏沉浸作答">
                     🖥️ 全屏
                 </button>
-                <button class="btn-mastery no-print" onclick="toggleMastery('2026-12-05_英语_6', this)" title="点击标记掌握状态">
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_2a941e3c1e', this)" title="点击标记掌握状态">
                     ⬜ 待复习
                 </button>
             </div>
@@ -824,17 +859,17 @@
             <div class="scratchpad-toolbar no-print">
                 <span class="toolbar-label">✏️ 批注</span>
                 <div class="toolbar-tools">
-                    <button class="tool-btn active" onclick="setPen(3, '#1e293b', this)" title="黑笔">⚫</button>
-                    <button class="tool-btn" onclick="setPen(3, '#dc2626', this)" title="红笔">🔴</button>
-                    <button class="tool-btn" onclick="setPen(3, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(3, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(3, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(3, '#2563eb', this)" title="蓝笔">🔵</button>
                     <button class="tool-btn" onclick="setHighlighter(3, this)" title="荧光笔划重点">🖍️</button>
                     <button class="tool-btn" onclick="setEraser(3, this)" title="整笔橡皮擦">🧹</button>
                     <button class="tool-btn" onclick="setLassoErase(3, this)" title="画圈擦除">⭕</button>
                     <button class="tool-btn" onclick="setLassoMove(3, this)" title="套索拖动挪位置">🧲</button>
                     <span class="tool-sep">|</span>
-                    <button class="tool-btn size-btn active" onclick="setSize(3, 2.0, this)" title="细笔">细</button>
-                    <button class="tool-btn size-btn" onclick="setSize(3, 3.2, this)" title="中笔">中</button>
-                    <button class="tool-btn size-btn" onclick="setSize(3, 5.0, this)" title="粗笔">粗</button>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(3, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(3, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(3, 5.0, this)" title="粗笔">粗</button>
                     <span class="tool-sep">|</span>
                     <button class="tool-btn" onclick="undoCanvas(3)" title="撤销">↩️</button>
                     <button class="tool-btn" onclick="redoCanvas(3)" title="重做">↪️</button>
@@ -849,56 +884,56 @@
                     <p>请根据中文及词性提示，完成 Unit 6 Section B 全部单词、短语和句型的默写：</p>
 <div class='spacer'></div>
 <p><strong>一、重点单词</strong></p>
-<p>1. `__________` *adj.* 能够；有才能的 $\to$ `__________` *n.* 能力；才能 $\to$ `__________` *adj.* 不能的；无法的</p>
-<p>2. `__________` *v.*（`__________` 过去式/过去分词）粘贴；将……刺入 *n.* 枝条；棍</p>
-<p>3. `__________` *v.*（经过努力）达到；完成 $\to$ `__________` *n.* 成就；成绩</p>
-<p>4. `__________` *adj.* 身体的；物质的</p>
-<p>5. `__________` *n.* 健康 $\to$ `__________` *adj.* 健康的 $\to$ `__________` *adv.* 健康地</p>
-<p>6. `__________` *adj.* 自信的；肯定的</p>
-<p>7. `__________` (= `__________`) *adj.* 有条理的；有组织的 $\to$ `__________` *v.* 组织；安排 $\to$ `__________` *n.* 组织；机构</p>
-<p>8. `__________` *adv.* 聪明地；明智地 $\to$ `__________` *adj.* 明智的；聪明的</p>
-<p>9. `__________` *adj.* 可能的；合理的 $\to$ `__________` *adv.* 可能地；也许 $\to$ `__________` *adj.* 不可能的</p>
-<p>10. `__________` *n.* 段；段落</p>
-<p>11. `__________` *v.* 介绍；引见；引进 $\to$ `__________` *n.* 介绍；引言</p>
-<p>12. `__________` *n.* 意义；含义 $\to$ `__________` *v.* 意思是；打算 *adj.* 吝啬的；刻薄的</p>
-<p>13. `__________` *v.* 未能（做到）；失败 $\to$ `__________` *n.* 失败；故障</p>
-<p>14. `__________` *adv.* 提前；在前面</p>
-<p>15. `__________` *v.* 设计；计划 *n.* 设计；花纹</p>
-<p>16. `__________` *n.* 桥</p>
-<p>17. `__________` *adj.* 最后的；最终的 *n.* 决赛 $\to$ `__________` *adv.* 最后；最终</p>
-<p>18. `__________` *n.* 信心；信任</p>
-<p>19. `__________` *v.* （使）形成；组成 *n.* 类型；形式</p>
-<p>20. `__________` *n.* 关系；联系</p>
-<p>21. `__________` *adj.* 精力充沛的；充满活力的 $\to$ `__________` *n.* 能量；精力</p>
+<p class="dictation-line">1. <span class="blank-line blank-word"></span> <em class="pos-tag">adj.</em> 能够；有才能的 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 能力；才能 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">adj.</em> 不能的；无法的</p>
+<p class="dictation-line">2. <span class="blank-line blank-word"></span> <em class="pos-tag">v.</em>（<span class="blank-line blank-word"></span> 过去式/过去分词）粘贴；将……刺入 <em class="pos-tag">n.</em> 枝条；棍</p>
+<p class="dictation-line">3. <span class="blank-line blank-word"></span> <em class="pos-tag">v.</em>（经过努力）达到；完成 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 成就；成绩</p>
+<p class="dictation-line">4. <span class="blank-line blank-word"></span> <em class="pos-tag">adj.</em> 身体的；物质的</p>
+<p class="dictation-line">5. <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 健康 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">adj.</em> 健康的 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">adv.</em> 健康地</p>
+<p class="dictation-line">6. <span class="blank-line blank-word"></span> <em class="pos-tag">adj.</em> 自信的；肯定的</p>
+<p class="dictation-line">7. <span class="blank-line blank-word"></span> (= <span class="blank-line blank-word"></span>) <em class="pos-tag">adj.</em> 有条理的；有组织的 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">v.</em> 组织；安排 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 组织；机构</p>
+<p class="dictation-line">8. <span class="blank-line blank-word"></span> <em class="pos-tag">adv.</em> 聪明地；明智地 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">adj.</em> 明智的；聪明的</p>
+<p class="dictation-line">9. <span class="blank-line blank-word"></span> <em class="pos-tag">adj.</em> 可能的；合理的 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">adv.</em> 可能地；也许 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">adj.</em> 不可能的</p>
+<p class="dictation-line">10. <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 段；段落</p>
+<p class="dictation-line">11. <span class="blank-line blank-word"></span> <em class="pos-tag">v.</em> 介绍；引见；引进 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 介绍；引言</p>
+<p class="dictation-line">12. <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 意义；含义 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">v.</em> 意思是；打算 <em class="pos-tag">adj.</em> 吝啬的；刻薄的</p>
+<p class="dictation-line">13. <span class="blank-line blank-word"></span> <em class="pos-tag">v.</em> 未能（做到）；失败 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 失败；故障</p>
+<p class="dictation-line">14. <span class="blank-line blank-word"></span> <em class="pos-tag">adv.</em> 提前；在前面</p>
+<p class="dictation-line">15. <span class="blank-line blank-word"></span> <em class="pos-tag">v.</em> 设计；计划 <em class="pos-tag">n.</em> 设计；花纹</p>
+<p class="dictation-line">16. <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 桥</p>
+<p class="dictation-line">17. <span class="blank-line blank-word"></span> <em class="pos-tag">adj.</em> 最后的；最终的 <em class="pos-tag">n.</em> 决赛 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">adv.</em> 最后；最终</p>
+<p class="dictation-line">18. <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 信心；信任</p>
+<p class="dictation-line">19. <span class="blank-line blank-word"></span> <em class="pos-tag">v.</em> （使）形成；组成 <em class="pos-tag">n.</em> 类型；形式</p>
+<p class="dictation-line">20. <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 关系；联系</p>
+<p class="dictation-line">21. <span class="blank-line blank-word"></span> <em class="pos-tag">adj.</em> 精力充沛的；充满活力的 $\to$ <span class="blank-line blank-word"></span> <em class="pos-tag">n.</em> 能量；精力</p>
 <div class='spacer'></div>
 <p><strong>二、常用短语</strong></p>
-<p>1. `__________________` 坚持；维持</p>
-<p>2. `__________________` 与……有关系</p>
-<p>3. `__________________` 开始学；开始从事</p>
-<p>4. `__________________` 写下；记下</p>
-<p>5. `__________________` 提醒某人某事</p>
-<p>6. `__________________` 抽出一些时间做某事</p>
-<p>7. `__________________` 对……有信心</p>
-<p>8. `__________________` 扑灭；把……摆好</p>
-<p>9. `__________________` 即将结束；即将完成</p>
-<p>10. `__________________` 最后但同等重要的</p>
+<p class="dictation-line">1. <span class="blank-line blank-phrase"></span> 坚持；维持</p>
+<p class="dictation-line">2. <span class="blank-line blank-phrase"></span> 与……有关系</p>
+<p class="dictation-line">3. <span class="blank-line blank-phrase"></span> 开始学；开始从事</p>
+<p class="dictation-line">4. <span class="blank-line blank-phrase"></span> 写下；记下</p>
+<p class="dictation-line">5. <span class="blank-line blank-phrase"></span> 提醒某人某事</p>
+<p class="dictation-line">6. <span class="blank-line blank-phrase"></span> 抽出一些时间做某事</p>
+<p class="dictation-line">7. <span class="blank-line blank-phrase"></span> 对……有信心</p>
+<p class="dictation-line">8. <span class="blank-line blank-phrase"></span> 扑灭；把……摆好</p>
+<p class="dictation-line">9. <span class="blank-line blank-phrase"></span> 即将结束；即将完成</p>
+<p class="dictation-line">10. <span class="blank-line blank-phrase"></span> 最后但同等重要的</p>
 <div class='spacer'></div>
 <p><strong>三、重点句型</strong></p>
 <p>1. 决心是你对自己做出的承诺。</p>
-<p>`____________________________________________________________`</p>
+<p class="dictation-line"><span class="blank-line blank-sentence"></span></p>
 <p>2. 有些人可能承诺多锻炼或吃得更健康。</p>
-<p>`____________________________________________________________`</p>
+<p class="dictation-line"><span class="blank-line blank-sentence"></span></p>
 <p>3. 人们可能会决定培养一个爱好，比如绘画或摄影。尽管存在差异，但大多数决心都有一个共同点：人们几乎从不坚持它们！</p>
-<p>`____________________________________________________________`</p>
+<p class="dictation-line"><span class="blank-line blank-sentence"></span></p>
 <p>4. 为了让你的决心奏效，你需要明智地规划它们。</p>
-<p>`____________________________________________________________`</p>
+<p class="dictation-line"><span class="blank-line blank-sentence"></span></p>
 <p>5. 继续练习，对自己的能力要有信心。</p>
-<p>`____________________________________________________________`</p>
+<p class="dictation-line"><span class="blank-line blank-sentence"></span></p>
 <p>6. 我希望新的一年比今年更好，所以我打算制定三个新年计划（决心）。</p>
-<p>`____________________________________________________________`</p>
+<p class="dictation-line"><span class="blank-line blank-sentence"></span></p>
                 </div>
                 <div class="scratch-space" id="space-3"></div>
-                <svg class="scratch-canvas no-print" id="canvas-3" data-id="2026-12-05_英语_6"></svg>
+                <svg class="scratch-canvas no-print" id="canvas-3" data-id="q_2a941e3c1e"></svg>
             </div>
 
             <!-- 交互操作按钮 -->
@@ -912,8 +947,8 @@
                 <div class="solution-section">
                     <div class="sec-title error-title">【错因复盘】</div>
                     <div class="sec-content"><p>本次默写需重点攻克以下薄弱环节：</p>
-<p>1. <strong>高频单词漏拼</strong>：`health / healthy / healthily` 漏掉 <strong>`l`</strong>；`bridge` 漏掉 <strong>`d`</strong>；`energetic` 误拼为 `enagent`。</p>
-<p>2. <strong>句型细节遗漏</strong>：句 2 “更健康”比较级是 `healthier`（而非 `healthor`）；句 5 漏掉 `your`（`your abilities`）；句 6 漏掉名词所有格 <strong>`New Year's`</strong> 中的 `'s`。</p></div>
+<p>1. <strong>高频单词漏拼</strong>：<code class="inline-code">health / healthy / healthily</code> 漏掉 <strong><code class="inline-code">l</code></strong>；<code class="inline-code">bridge</code> 漏掉 <strong><code class="inline-code">d</code></strong>；<code class="inline-code">energetic</code> 误拼为 <code class="inline-code">enagent</code>。</p>
+<p>2. <strong>句型细节遗漏</strong>：句 2 “更健康”比较级是 <code class="inline-code">healthier</code>（而非 <code class="inline-code">healthor</code>）；句 5 漏掉 <code class="inline-code">your</code>（<code class="inline-code">your abilities</code>）；句 6 漏掉名词所有格 <strong><code class="inline-code">New Year's</code></strong> 中的 <code class="inline-code">'s</code>。</p></div>
                 </div>
                 <div class="solution-section">
                     <div class="sec-title sol-title">【标准解析】</div>
@@ -962,8 +997,8 @@
                 </div>
                 <div class="solution-section">
                     <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
-                    <div class="sec-content"><p>1. <strong>“dge” 家族拼写口诀</strong>：`bridge`（桥）、`fridge`（冰箱）结尾都是 <strong>`dge`</strong>，别把 `d` 吃掉！</p>
-<p>2. <strong>`health` 字母记忆</strong>：`heal`（治愈）+ `th` = `health`，牢记中间有个 `l`；`energy` 去 `y` 加 `-etic` 变 `energetic`。</p></div>
+                    <div class="sec-content"><p>1. <strong>“dge” 家族拼写口诀</strong>：<code class="inline-code">bridge</code>（桥）、<code class="inline-code">fridge</code>（冰箱）结尾都是 <strong><code class="inline-code">dge</code></strong>，别把 <code class="inline-code">d</code> 吃掉！</p>
+<p>2. <strong><code class="inline-code">health</code> 字母记忆</strong>：<code class="inline-code">heal</code>（治愈）+ <code class="inline-code">th</code> = <code class="inline-code">health</code>，牢记中间有个 <code class="inline-code">l</code>；<code class="inline-code">energy</code> 去 <code class="inline-code">y</code> 加 <code class="inline-code">-etic</code> 变 <code class="inline-code">energetic</code>。</p></div>
                 </div>
             </div>
 
@@ -973,17 +1008,17 @@
                 <div class="scratchpad-toolbar no-print">
                     <span class="toolbar-label">✏️ 变式批注</span>
                     <div class="toolbar-tools">
-                        <button class="tool-btn active" onclick="setPen('var_3', '#1e293b', this)" title="黑笔">⚫</button>
-                        <button class="tool-btn" onclick="setPen('var_3', '#dc2626', this)" title="红笔">🔴</button>
-                        <button class="tool-btn" onclick="setPen('var_3', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_3', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_3', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_3', '#2563eb', this)" title="蓝笔">🔵</button>
                         <button class="tool-btn" onclick="setHighlighter('var_3', this)" title="荧光笔划重点">🖍️</button>
                         <button class="tool-btn" onclick="setEraser('var_3', this)" title="整笔橡皮擦">🧹</button>
                         <button class="tool-btn" onclick="setLassoErase('var_3', this)" title="画圈擦除">⭕</button>
                         <button class="tool-btn" onclick="setLassoMove('var_3', this)" title="套索拖动挪位置">🧲</button>
                         <span class="tool-sep">|</span>
-                        <button class="tool-btn size-btn active" onclick="setSize('var_3', 2.0, this)" title="细笔">细</button>
-                        <button class="tool-btn size-btn" onclick="setSize('var_3', 3.2, this)" title="中笔">中</button>
-                        <button class="tool-btn size-btn" onclick="setSize('var_3', 5.0, this)" title="粗笔">粗</button>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_3', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_3', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_3', 5.0, this)" title="粗笔">粗</button>
                         <span class="tool-sep">|</span>
                         <button class="tool-btn" onclick="undoCanvas('var_3')" title="撤销">↩️</button>
                         <button class="tool-btn" onclick="redoCanvas('var_3')" title="重做">↪️</button>
@@ -994,11 +1029,11 @@
                 <div class="drawable-zone" id="zone-var_3">
                     <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
 <p>用所给词的适当形式填空：</p>
-<p>1. Eating more vegetables is good for your `__________` (healthy).</p>
-<p>2. Our English teacher is always `__________` (energy) in class.</p>
-<p>3. Let's make our `__________` (New Year) resolutions right now!</p></div>
+<p class="dictation-line">1. Eating more vegetables is good for your <span class="blank-line blank-word"></span> (healthy).</p>
+<p class="dictation-line">2. Our English teacher is always <span class="blank-line blank-word"></span> (energy) in class.</p>
+<p class="dictation-line">3. Let's make our <span class="blank-line blank-word"></span> (New Year) resolutions right now!</p></div>
                     <div class="scratch-space" id="space-var_3"></div>
-                    <svg class="scratch-canvas no-print" id="canvas-var_3" data-id="2026-12-05_英语_6_var"></svg>
+                    <svg class="scratch-canvas no-print" id="canvas-var_3" data-id="q_2a941e3c1e_var"></svg>
                 </div>
                 
                 <button class="btn btn-sm btn-outline" onclick="toggleVarAns(3, this)">查看变式题解析</button>
@@ -1027,16 +1062,19 @@
 
     <script>
         const EXAM_NAME = "考前错题重做卷_20261205";
-        const STORAGE_KEY = "mistake_mastery_考前错题重做卷_20261205";
+        const STORAGE_KEY = "mistake_mastery_v2";
+        const LEGACY_STORAGE_KEY = "mistake_mastery_考前错题重做卷_20261205";
         const IS_HTTP_SERVER = window.location.protocol.startsWith('http');
         const IS_LAN_SERVER = IS_HTTP_SERVER && window.location.port === '8080';
         const IS_IPAD = /iPad|Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
         let palmRejection = IS_IPAD;
-        let masteryMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        let masteryMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY) || "{}");
         let serverStrokes = {};
         let focusMode = false;
         let currentVisibleIdx = 0;
         const canvasStates = {};
+        const savedPenColor = localStorage.getItem('pen_pref_color') || '#1e293b';
+        const savedPenSize = parseFloat(localStorage.getItem('pen_pref_size') || '2.0');
 
         if (IS_LAN_SERVER) {
             document.getElementById('home-link').style.display = 'inline-block';
@@ -1092,21 +1130,21 @@
         }
 
         function getStrokeStorageKey(id) {
-            return `stroke_${EXAM_NAME}_${id}`;
+            return `stroke_v2_${id}`;
         }
 
         async function loadServerData() {
             if (!IS_LAN_SERVER) return;
             try {
                 const [sRes, mRes] = await Promise.all([
-                    fetch(`/api/strokes?exam=${encodeURIComponent(EXAM_NAME)}`),
-                    fetch(`/api/mastery?exam=${encodeURIComponent(EXAM_NAME)}`)
+                    fetch(`/api/strokes?exam=shared`),
+                    fetch(`/api/mastery?exam=shared`)
                 ]);
                 if (sRes.ok) serverStrokes = await sRes.json();
                 if (mRes.ok) {
                     const mData = await mRes.json();
                     if (Object.keys(mData).length > 0) {
-                        masteryMap = mData;
+                        masteryMap = { ...masteryMap, ...mData };
                         localStorage.setItem(STORAGE_KEY, JSON.stringify(masteryMap));
                     }
                 }
@@ -1125,35 +1163,55 @@
             toastTimer = setTimeout(() => el.classList.remove('show'), 1100);
         }
 
+        function saveStrokeNow(idx, silent) {
+            const st = canvasStates[idx];
+            if (!st) return;
+            if (st.saveTimer) { clearTimeout(st.saveTimer); st.saveTimer = null; }
+            const svg = document.getElementById('canvas-' + idx);
+            if (!svg) return;
+            const id = svg.dataset.id;
+            const payload = JSON.stringify({ v: 2, strokes: st.strokes });
+
+            try {
+                if (st.strokes.length > 0) {
+                    localStorage.setItem(getStrokeStorageKey(id), payload);
+                } else {
+                    localStorage.removeItem(getStrokeStorageKey(id));
+                }
+            } catch (e) {}
+
+            if (IS_LAN_SERVER) {
+                fetch('/api/save_stroke', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ exam: 'shared', id, dataUrl: st.strokes.length > 0 ? payload : '' }),
+                    keepalive: true
+                }).then(r => {
+                    if (r.ok && !silent) showSaveToast('✓ 矢量笔迹已同步电脑');
+                }).catch(() => {});
+            } else if (!silent) {
+                showSaveToast('✓ 矢量笔迹已保存');
+            }
+        }
+
+        function flushAllSaves() {
+            Object.keys(canvasStates).forEach(idx => {
+                if (canvasStates[idx] && canvasStates[idx].saveTimer) {
+                    saveStrokeNow(idx, true);
+                }
+            });
+        }
+
+        window.addEventListener('pagehide', flushAllSaves);
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) flushAllSaves();
+        });
+
         function scheduleSaveStroke(idx) {
             const st = canvasStates[idx];
             if (!st) return;
             if (st.saveTimer) clearTimeout(st.saveTimer);
-            st.saveTimer = setTimeout(() => {
-                const svg = document.getElementById('canvas-' + idx);
-                const id = svg.dataset.id;
-                const payload = JSON.stringify({ v: 2, strokes: st.strokes });
-
-                try {
-                    if (st.strokes.length > 0) {
-                        localStorage.setItem(getStrokeStorageKey(id), payload);
-                    } else {
-                        localStorage.removeItem(getStrokeStorageKey(id));
-                    }
-                } catch (e) {}
-
-                if (IS_LAN_SERVER) {
-                    fetch('/api/save_stroke', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ exam: EXAM_NAME, id, dataUrl: st.strokes.length > 0 ? payload : '' })
-                    }).then(r => {
-                        if (r.ok) showSaveToast('✓ 矢量笔迹已同步电脑');
-                    }).catch(() => {});
-                } else {
-                    showSaveToast('✓ 矢量笔迹已保存');
-                }
-            }, 900);
+            st.saveTimer = setTimeout(() => saveStrokeNow(idx, false), 900);
         }
 
         const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -1359,8 +1417,8 @@
 
                 canvasStates[idx] = {
                     drawing: false,
-                    color: '#1e293b',
-                    baseWidth: 2.0,
+                    color: savedPenColor,
+                    baseWidth: savedPenSize,
                     eraser: false,
                     highlighter: false,
                     lassoErase: false,
@@ -1384,6 +1442,17 @@
                     inkGroup: null,
                     saveTimer: null
                 };
+
+                // 恢复用户偏好的画笔颜色和粗细高亮
+                const toolbar = zone.previousElementSibling;
+                if (toolbar && toolbar.classList.contains('scratchpad-toolbar')) {
+                    toolbar.querySelectorAll('.pen-btn').forEach(b => {
+                        b.classList.toggle('active', b.dataset.color === savedPenColor);
+                    });
+                    toolbar.querySelectorAll('.size-btn').forEach(b => {
+                        b.classList.toggle('active', parseFloat(b.dataset.size) === savedPenSize);
+                    });
+                }
 
                 syncCanvasSize(idx);
 
@@ -1481,6 +1550,7 @@
                     if (!e.isPrimary) return;
 
                     e.preventDefault();
+                    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
                     const st = canvasStates[idx];
                     st.drawing = true;
                     const pt = getSvgPoint(e);
@@ -1752,7 +1822,6 @@
                 };
                 svg.addEventListener('pointerup', stopDraw);
                 svg.addEventListener('pointercancel', stopDraw);
-                svg.addEventListener('pointerleave', stopDraw);
             });
             updatePalmUI();
         }
@@ -1782,6 +1851,7 @@
             st.highlighter = false;
             st.lassoErase = false;
             st.lassoMove = false;
+            localStorage.setItem('pen_pref_color', color);
             clearSelection(idx);
             const bar = btn.parentElement;
             bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => b.classList.remove('active'));
@@ -1803,14 +1873,20 @@
         function setSize(idx, width, btn) {
             const st = canvasStates[idx];
             st.baseWidth = width;
-            st.eraser = false;
-            st.highlighter = false;
-            st.lassoErase = false;
-            st.lassoMove = false;
-            clearSelection(idx);
+            localStorage.setItem('pen_pref_size', String(width));
             const bar = btn.parentElement;
             bar.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
+            // 若此前在橡皮/套索模式下切粗细，自动切回画笔并同步按钮高亮
+            if (st.eraser || st.lassoErase || st.lassoMove) {
+                st.eraser = false;
+                st.lassoErase = false;
+                st.lassoMove = false;
+                clearSelection(idx);
+                bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => {
+                    b.classList.toggle('active', b.classList.contains('pen-btn') && b.dataset.color === st.color);
+                });
+            }
         }
 
         function setEraser(idx, btn) {
@@ -1884,7 +1960,7 @@
                 fetch('/api/save_stroke', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ exam: EXAM_NAME, id, dataUrl: '' })
+                    body: JSON.stringify({ exam: 'shared', id, dataUrl: '' })
                 }).catch(() => {});
             }
             showSaveToast('🗑️ 画板已清空');
@@ -1928,7 +2004,7 @@
                 fetch('/api/mastery', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ exam: EXAM_NAME, mastery: masteryMap })
+                    body: JSON.stringify({ exam: 'shared', mastery: masteryMap })
                 }).catch(() => {});
             }
             renderMasteryUI();

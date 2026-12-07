@@ -28,7 +28,7 @@
         .tab-btn.active { background: #1e3a5f; color: #fff; border-color: #1e3a5f; }
         .section-title { font-size: 15px; font-weight: 700; color: #334155; margin: 18px 0 10px 4px; }
         .exam-list { display: flex; flex-direction: column; gap: 12px; }
-        .subject-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+        .subject-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 12px; }
         .exam-item {
             display: block; text-decoration: none; background: #fff; border: 1.5px solid #e2e8f0;
             border-radius: 12px; padding: 16px 18px; color: inherit; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
@@ -39,7 +39,8 @@
         .badge-subj { background: #dcfce7; color: #15803d; }
         .badge-day { background: #dbeafe; color: #1d4ed8; }
         .badge-sum { background: #ffedd5; color: #c2410c; }
-        .item-meta { display: flex; gap: 14px; font-size: 12.5px; color: #64748b; }
+        .item-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; color: #64748b; }
+        .item-meta span { white-space: nowrap; }
         .hidden { display: none !important; }
     </style>
 </head>
@@ -57,7 +58,7 @@
         <div id="sec-subject">
             <div class="section-title">📚 按科目专项突破</div>
             <div class="subject-grid">
-        <a class="exam-item subject-card" data-subj="数学" data-exam="考前错题重做卷_科目_数学" data-total="3" href="03_Practice_HTML/%E8%80%83%E5%89%8D%E9%94%99%E9%A2%98%E9%87%8D%E5%81%9A%E5%8D%B7_%E7%A7%91%E7%9B%AE_%E6%95%B0%E5%AD%A6.html">
+        <a class="exam-item subject-card" data-subj="数学" data-exam="考前错题重做卷_科目_数学" data-ids="q_d132abd20a,q_a971ad1bfc,q_60844da535" data-total="3" href="03_Practice_HTML/%E8%80%83%E5%89%8D%E9%94%99%E9%A2%98%E9%87%8D%E5%81%9A%E5%8D%B7_%E7%A7%91%E7%9B%AE_%E6%95%B0%E5%AD%A6.html">
             <div class="item-top">
                 <span class="item-title">📐 数学专项错题本</span>
                 <span class="badge badge-subj">3 题</span>
@@ -68,7 +69,7 @@
             </div>
         </a>
         
-        <a class="exam-item subject-card" data-subj="物理" data-exam="考前错题重做卷_科目_物理" data-total="1" href="03_Practice_HTML/%E8%80%83%E5%89%8D%E9%94%99%E9%A2%98%E9%87%8D%E5%81%9A%E5%8D%B7_%E7%A7%91%E7%9B%AE_%E7%89%A9%E7%90%86.html">
+        <a class="exam-item subject-card" data-subj="物理" data-exam="考前错题重做卷_科目_物理" data-ids="q_91be245bcb" data-total="1" href="03_Practice_HTML/%E8%80%83%E5%89%8D%E9%94%99%E9%A2%98%E9%87%8D%E5%81%9A%E5%8D%B7_%E7%A7%91%E7%9B%AE_%E7%89%A9%E7%90%86.html">
             <div class="item-top">
                 <span class="item-title">⚡ 物理专项错题本</span>
                 <span class="badge badge-subj">1 题</span>
@@ -79,7 +80,7 @@
             </div>
         </a>
         
-        <a class="exam-item subject-card" data-subj="英语" data-exam="考前错题重做卷_科目_英语" data-total="2" href="03_Practice_HTML/%E8%80%83%E5%89%8D%E9%94%99%E9%A2%98%E9%87%8D%E5%81%9A%E5%8D%B7_%E7%A7%91%E7%9B%AE_%E8%8B%B1%E8%AF%AD.html">
+        <a class="exam-item subject-card" data-subj="英语" data-exam="考前错题重做卷_科目_英语" data-ids="q_0af3bf0d1c,q_2a941e3c1e" data-total="2" href="03_Practice_HTML/%E8%80%83%E5%89%8D%E9%94%99%E9%A2%98%E9%87%8D%E5%81%9A%E5%8D%B7_%E7%A7%91%E7%9B%AE_%E8%8B%B1%E8%AF%AD.html">
             <div class="item-top">
                 <span class="item-title">🔤 英语专项错题本</span>
                 <span class="badge badge-subj">2 题</span>
@@ -95,7 +96,7 @@
         <div id="sec-daily">
             <div class="section-title">📅 按录入日期复习</div>
             <div class="exam-list">
-        <a class="exam-item" data-exam="考前错题重做卷_20261206" data-total="3" href="03_Practice_HTML/%E8%80%83%E5%89%8D%E9%94%99%E9%A2%98%E9%87%8D%E5%81%9A%E5%8D%B7_20261206.html">
+        <a class="exam-item" data-exam="考前错题重做卷_20261206" data-ids="q_d132abd20a,q_a971ad1bfc,q_60844da535" data-total="3" href="03_Practice_HTML/%E8%80%83%E5%89%8D%E9%94%99%E9%A2%98%E9%87%8D%E5%81%9A%E5%8D%B7_20261206.html">
             <div class="item-top">
                 <span class="item-title">📅 考前错题重做卷_20261206</span>
                 <span class="badge badge-day">每日专练 · 3 题</span>
@@ -106,7 +107,7 @@
             </div>
         </a>
         
-        <a class="exam-item" data-exam="考前错题重做卷_20261205" data-total="3" href="03_Practice_HTML/%E8%80%83%E5%89%8D%E9%94%99%E9%A2%98%E9%87%8D%E5%81%9A%E5%8D%B7_20261205.html">
+        <a class="exam-item" data-exam="考前错题重做卷_20261205" data-ids="q_91be245bcb,q_0af3bf0d1c,q_2a941e3c1e" data-total="3" href="03_Practice_HTML/%E8%80%83%E5%89%8D%E9%94%99%E9%A2%98%E9%87%8D%E5%81%9A%E5%8D%B7_20261205.html">
             <div class="item-top">
                 <span class="item-title">📅 考前错题重做卷_20261205</span>
                 <span class="badge badge-day">每日专练 · 3 题</span>
@@ -123,7 +124,7 @@
         <div id="sec-summary">
             <div class="section-title">🎯 考前全科汇总</div>
             <div class="exam-list">
-                <a class="exam-item" data-exam="考前错题重做卷_全部待复习汇总" data-total="6" href="03_Practice_HTML/%E8%80%83%E5%89%8D%E9%94%99%E9%A2%98%E9%87%8D%E5%81%9A%E5%8D%B7_%E5%85%A8%E9%83%A8%E5%BE%85%E5%A4%8D%E4%B9%A0%E6%B1%87%E6%80%BB.html">
+                <a class="exam-item" data-exam="考前错题重做卷_全部待复习汇总" data-ids="q_d132abd20a,q_a971ad1bfc,q_60844da535,q_91be245bcb,q_0af3bf0d1c,q_2a941e3c1e" data-total="6" href="03_Practice_HTML/%E8%80%83%E5%89%8D%E9%94%99%E9%A2%98%E9%87%8D%E5%81%9A%E5%8D%B7_%E5%85%A8%E9%83%A8%E5%BE%85%E5%A4%8D%E4%B9%A0%E6%B1%87%E6%80%BB.html">
                     <div class="item-top">
                         <span class="item-title">🎯 考前错题重做卷_全部待复习汇总</span>
                         <span class="badge badge-sum">全科汇总 · 6 题</span>
@@ -167,24 +168,22 @@
             }
         }
 
-        // 读取本机 localStorage 统计各卷笔迹与掌握进度
+        // 读取跨卷互通的全局 localStorage，精准统计每卷的笔迹题数与已掌握题数
         window.addEventListener('DOMContentLoaded', () => {
+            let globalMastery = {};
+            try {
+                globalMastery = JSON.parse(localStorage.getItem('mistake_mastery_v2') || '{}');
+            } catch (e) {}
+
             document.querySelectorAll('.exam-item').forEach(card => {
-                const exam = card.dataset.exam;
-                const total = card.dataset.total;
-                const mRaw = localStorage.getItem('mistake_mastery_' + exam);
+                const ids = (card.dataset.ids || '').split(',').filter(Boolean);
+                const total = ids.length || parseInt(card.dataset.total || '0', 10);
                 let mastered = 0;
-                if (mRaw) {
-                    try {
-                        const mObj = JSON.parse(mRaw);
-                        mastered = Object.values(mObj).filter(Boolean).length;
-                    } catch (e) {}
-                }
                 let strokes = 0;
-                const prefix = 'stroke_' + exam + '_';
-                for (let i = 0; i < localStorage.length; i++) {
-                    if (localStorage.key(i).startsWith(prefix)) strokes++;
-                }
+                ids.forEach(qid => {
+                    if (globalMastery[qid]) mastered++;
+                    if (localStorage.getItem('stroke_v2_' + qid)) strokes++;
+                });
                 card.querySelector('.meta-stroke').textContent = `✏️ 已写笔迹：${strokes} 题`;
                 card.querySelector('.meta-mastery').textContent = `✅ 已掌握：${mastered} / ${total}`;
             });

@@ -16,6 +16,7 @@ build_practice.py
 import os
 import re
 import csv
+import hashlib
 import datetime
 from pathlib import Path
 from collections import defaultdict
@@ -58,16 +59,45 @@ def extract_section(content, section_name):
 
 
 def md_to_html_basic(text):
-    """将基础 Markdown 语法转换为 HTML，同时保留 LaTeX 公式"""
+    """将基础 Markdown 语法转换为 HTML（支持填空横线、词性斜体、行内代码与配图），同时完整保留 LaTeX 公式"""
     if not text:
         return ""
 
+    # 1. 临时保护 LaTeX 公式块与行内公式，避免 * 或 _ 被误解析
+    math_tokens = []
+    def protect_math(m):
+        idx = len(math_tokens)
+        math_tokens.append(m.group(0))
+        return f"@@MATH{idx}@@"
+
+    text = re.sub(r"\$\$[\s\S]*?\$\$|\$[^$\n]+?\$", protect_math, text)
+
+    # 2. 图片
     def img_repl(m):
         src = m.group(1).strip()
         return f'<div class="img-container"><img src="{src}" /></div>'
-
     text = re.sub(r"!\[.*?\]\((.*?)\)", img_repl, text)
+
+    # 3. 填空横线 `______` 转为宽敞美观的手写横线
+    def blank_repl(m):
+        n = len(m.group(1))
+        if n >= 40:
+            return '<span class="blank-line blank-sentence"></span>'
+        elif n >= 15:
+            return '<span class="blank-line blank-phrase"></span>'
+        return '<span class="blank-line blank-word"></span>'
+    text = re.sub(r"`(_{4,})`", blank_repl, text)
+
+    # 4. 普通行内代码 `word`
+    text = re.sub(r"`([^`]+)`", r'<code class="inline-code">\1</code>', text)
+
+    # 5. 加粗 **text** 与词性斜体 *n.* / *adj.*
     text = re.sub(r"\*\*(.*?)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"(?<!\*)\*([^*\n]+?)\*(?!\*)", r'<em class="pos-tag">\1</em>', text)
+
+    # 6. 还原 LaTeX 公式
+    for idx, tok in enumerate(math_tokens):
+        text = text.replace(f"@@MATH{idx}@@", tok)
 
     lines = text.splitlines()
     html_lines = []
@@ -80,7 +110,8 @@ def md_to_html_basic(text):
         elif line_s.startswith("- ") or line_s.startswith("• "):
             html_lines.append(f"<li>{line_s[2:]}</li>")
         else:
-            html_lines.append(f"<p>{line_s}</p>")
+            p_cls = ' class="dictation-line"' if 'blank-line' in line_s else ''
+            html_lines.append(f"<p{p_cls}>{line_s}</p>")
 
     return "\n".join(html_lines)
 
@@ -129,8 +160,9 @@ def load_all_mistakes():
                 var_text = extract_section(body, "举一反三")
                 var_q, var_a = split_variation(var_text)
 
+                stable_hash = hashlib.md5(f"{item_date}|{yaml_data['subject']}|{header_line}".encode("utf-8")).hexdigest()[:10]
                 mistakes.append({
-                    "id": f"{item_date}_{yaml_data['subject']}_{len(mistakes)+1}",
+                    "id": f"q_{stable_hash}",
                     "date": item_date,
                     "title": header_line,
                     "file": md_file.name,
@@ -171,17 +203,17 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                 <div class="scratchpad-toolbar no-print">
                     <span class="toolbar-label">✏️ 变式批注</span>
                     <div class="toolbar-tools">
-                        <button class="tool-btn active" onclick="setPen('{vkey}', '#1e293b', this)" title="黑笔">⚫</button>
-                        <button class="tool-btn" onclick="setPen('{vkey}', '#dc2626', this)" title="红笔">🔴</button>
-                        <button class="tool-btn" onclick="setPen('{vkey}', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('{vkey}', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('{vkey}', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('{vkey}', '#2563eb', this)" title="蓝笔">🔵</button>
                         <button class="tool-btn" onclick="setHighlighter('{vkey}', this)" title="荧光笔划重点">🖍️</button>
                         <button class="tool-btn" onclick="setEraser('{vkey}', this)" title="整笔橡皮擦">🧹</button>
                         <button class="tool-btn" onclick="setLassoErase('{vkey}', this)" title="画圈擦除">⭕</button>
                         <button class="tool-btn" onclick="setLassoMove('{vkey}', this)" title="套索拖动挪位置">🧲</button>
                         <span class="tool-sep">|</span>
-                        <button class="tool-btn size-btn active" onclick="setSize('{vkey}', 2.0, this)" title="细笔">细</button>
-                        <button class="tool-btn size-btn" onclick="setSize('{vkey}', 3.2, this)" title="中笔">中</button>
-                        <button class="tool-btn size-btn" onclick="setSize('{vkey}', 5.0, this)" title="粗笔">粗</button>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('{vkey}', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('{vkey}', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('{vkey}', 5.0, this)" title="粗笔">粗</button>
                         <span class="tool-sep">|</span>
                         <button class="tool-btn" onclick="undoCanvas('{vkey}')" title="撤销">↩️</button>
                         <button class="tool-btn" onclick="redoCanvas('{vkey}')" title="重做">↪️</button>
@@ -221,17 +253,17 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             <div class="scratchpad-toolbar no-print">
                 <span class="toolbar-label">✏️ 批注</span>
                 <div class="toolbar-tools">
-                    <button class="tool-btn active" onclick="setPen({idx}, '#1e293b', this)" title="黑笔">⚫</button>
-                    <button class="tool-btn" onclick="setPen({idx}, '#dc2626', this)" title="红笔">🔴</button>
-                    <button class="tool-btn" onclick="setPen({idx}, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen({idx}, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen({idx}, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen({idx}, '#2563eb', this)" title="蓝笔">🔵</button>
                     <button class="tool-btn" onclick="setHighlighter({idx}, this)" title="荧光笔划重点">🖍️</button>
                     <button class="tool-btn" onclick="setEraser({idx}, this)" title="整笔橡皮擦">🧹</button>
                     <button class="tool-btn" onclick="setLassoErase({idx}, this)" title="画圈擦除">⭕</button>
                     <button class="tool-btn" onclick="setLassoMove({idx}, this)" title="套索拖动挪位置">🧲</button>
                     <span class="tool-sep">|</span>
-                    <button class="tool-btn size-btn active" onclick="setSize({idx}, 2.0, this)" title="细笔">细</button>
-                    <button class="tool-btn size-btn" onclick="setSize({idx}, 3.2, this)" title="中笔">中</button>
-                    <button class="tool-btn size-btn" onclick="setSize({idx}, 5.0, this)" title="粗笔">粗</button>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize({idx}, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize({idx}, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize({idx}, 5.0, this)" title="粗笔">粗</button>
                     <span class="tool-sep">|</span>
                     <button class="tool-btn" onclick="undoCanvas({idx})" title="撤销">↩️</button>
                     <button class="tool-btn" onclick="redoCanvas({idx})" title="重做">↪️</button>
@@ -420,7 +452,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             border-color: #86efac;
             background: #f0fdf4;
         }}
-        /* 单题全屏沉浸模式 */
+        /* 单题全屏沉浸模式（精确对齐非全屏 #zone 宽度 838px，零漂移） */
         .problem-card.fullscreen-mode {{
             position: fixed;
             inset: 0;
@@ -429,7 +461,8 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             border-radius: 0;
             border: none;
             overflow-y: auto;
-            padding: 16px 24px 40px 24px;
+            scrollbar-gutter: stable;
+            padding: 16px max(16px, calc((100% - 838px) / 2)) 48px max(16px, calc((100% - 838px) / 2));
             background: #ffffff;
         }}
         .problem-header {{
@@ -585,9 +618,43 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             position: relative;
             z-index: 1;
             font-size: 15.5px;
+            line-height: 1.9;
             pointer-events: none;
             -webkit-user-select: none;
             user-select: none;
+        }}
+        .problem-body p.dictation-line {{
+            line-height: 2.35;
+            margin: 10px 0;
+        }}
+        .blank-line {{
+            display: inline-block;
+            border-bottom: 1.6px solid #475569;
+            height: 1.2em;
+            vertical-align: -2px;
+            margin: 0 4px;
+        }}
+        .blank-word {{ width: 120px; }}
+        .blank-phrase {{ width: 195px; }}
+        .blank-sentence {{
+            display: block;
+            width: 100%;
+            height: 36px;
+            margin: 8px 0 14px 0;
+        }}
+        .pos-tag {{
+            font-style: italic;
+            color: #64748b;
+            font-size: 0.92em;
+            margin: 0 2px;
+        }}
+        .inline-code {{
+            background: #f1f5f9;
+            color: #0f172a;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.92em;
         }}
         .img-container {{
             text-align: center;
@@ -754,16 +821,19 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
 
     <script>
         const EXAM_NAME = "{exam_name}";
-        const STORAGE_KEY = "{storage_key}";
+        const STORAGE_KEY = "mistake_mastery_v2";
+        const LEGACY_STORAGE_KEY = "{storage_key}";
         const IS_HTTP_SERVER = window.location.protocol.startsWith('http');
         const IS_LAN_SERVER = IS_HTTP_SERVER && window.location.port === '8080';
         const IS_IPAD = /iPad|Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
         let palmRejection = IS_IPAD;
-        let masteryMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{{}}");
+        let masteryMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY) || "{{}}");
         let serverStrokes = {{}};
         let focusMode = false;
         let currentVisibleIdx = 0;
         const canvasStates = {{}};
+        const savedPenColor = localStorage.getItem('pen_pref_color') || '#1e293b';
+        const savedPenSize = parseFloat(localStorage.getItem('pen_pref_size') || '2.0');
 
         if (IS_LAN_SERVER) {{
             document.getElementById('home-link').style.display = 'inline-block';
@@ -819,21 +889,21 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
         }}
 
         function getStrokeStorageKey(id) {{
-            return `stroke_${{EXAM_NAME}}_${{id}}`;
+            return `stroke_v2_${{id}}`;
         }}
 
         async function loadServerData() {{
             if (!IS_LAN_SERVER) return;
             try {{
                 const [sRes, mRes] = await Promise.all([
-                    fetch(`/api/strokes?exam=${{encodeURIComponent(EXAM_NAME)}}`),
-                    fetch(`/api/mastery?exam=${{encodeURIComponent(EXAM_NAME)}}`)
+                    fetch(`/api/strokes?exam=shared`),
+                    fetch(`/api/mastery?exam=shared`)
                 ]);
                 if (sRes.ok) serverStrokes = await sRes.json();
                 if (mRes.ok) {{
                     const mData = await mRes.json();
                     if (Object.keys(mData).length > 0) {{
-                        masteryMap = mData;
+                        masteryMap = {{ ...masteryMap, ...mData }};
                         localStorage.setItem(STORAGE_KEY, JSON.stringify(masteryMap));
                     }}
                 }}
@@ -852,35 +922,55 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             toastTimer = setTimeout(() => el.classList.remove('show'), 1100);
         }}
 
+        function saveStrokeNow(idx, silent) {{
+            const st = canvasStates[idx];
+            if (!st) return;
+            if (st.saveTimer) {{ clearTimeout(st.saveTimer); st.saveTimer = null; }}
+            const svg = document.getElementById('canvas-' + idx);
+            if (!svg) return;
+            const id = svg.dataset.id;
+            const payload = JSON.stringify({{ v: 2, strokes: st.strokes }});
+
+            try {{
+                if (st.strokes.length > 0) {{
+                    localStorage.setItem(getStrokeStorageKey(id), payload);
+                }} else {{
+                    localStorage.removeItem(getStrokeStorageKey(id));
+                }}
+            }} catch (e) {{}}
+
+            if (IS_LAN_SERVER) {{
+                fetch('/api/save_stroke', {{
+                    method: 'POST',
+                    headers: {{ 'Content-Type': 'application/json' }},
+                    body: JSON.stringify({{ exam: 'shared', id, dataUrl: st.strokes.length > 0 ? payload : '' }}),
+                    keepalive: true
+                }}).then(r => {{
+                    if (r.ok && !silent) showSaveToast('✓ 矢量笔迹已同步电脑');
+                }}).catch(() => {{}});
+            }} else if (!silent) {{
+                showSaveToast('✓ 矢量笔迹已保存');
+            }}
+        }}
+
+        function flushAllSaves() {{
+            Object.keys(canvasStates).forEach(idx => {{
+                if (canvasStates[idx] && canvasStates[idx].saveTimer) {{
+                    saveStrokeNow(idx, true);
+                }}
+            }});
+        }}
+
+        window.addEventListener('pagehide', flushAllSaves);
+        document.addEventListener('visibilitychange', () => {{
+            if (document.hidden) flushAllSaves();
+        }});
+
         function scheduleSaveStroke(idx) {{
             const st = canvasStates[idx];
             if (!st) return;
             if (st.saveTimer) clearTimeout(st.saveTimer);
-            st.saveTimer = setTimeout(() => {{
-                const svg = document.getElementById('canvas-' + idx);
-                const id = svg.dataset.id;
-                const payload = JSON.stringify({{ v: 2, strokes: st.strokes }});
-
-                try {{
-                    if (st.strokes.length > 0) {{
-                        localStorage.setItem(getStrokeStorageKey(id), payload);
-                    }} else {{
-                        localStorage.removeItem(getStrokeStorageKey(id));
-                    }}
-                }} catch (e) {{}}
-
-                if (IS_LAN_SERVER) {{
-                    fetch('/api/save_stroke', {{
-                        method: 'POST',
-                        headers: {{ 'Content-Type': 'application/json' }},
-                        body: JSON.stringify({{ exam: EXAM_NAME, id, dataUrl: st.strokes.length > 0 ? payload : '' }})
-                    }}).then(r => {{
-                        if (r.ok) showSaveToast('✓ 矢量笔迹已同步电脑');
-                    }}).catch(() => {{}});
-                }} else {{
-                    showSaveToast('✓ 矢量笔迹已保存');
-                }}
-            }}, 900);
+            st.saveTimer = setTimeout(() => saveStrokeNow(idx, false), 900);
         }}
 
         const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -1086,8 +1176,8 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
 
                 canvasStates[idx] = {{
                     drawing: false,
-                    color: '#1e293b',
-                    baseWidth: 2.0,
+                    color: savedPenColor,
+                    baseWidth: savedPenSize,
                     eraser: false,
                     highlighter: false,
                     lassoErase: false,
@@ -1111,6 +1201,17 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                     inkGroup: null,
                     saveTimer: null
                 }};
+
+                // 恢复用户偏好的画笔颜色和粗细高亮
+                const toolbar = zone.previousElementSibling;
+                if (toolbar && toolbar.classList.contains('scratchpad-toolbar')) {{
+                    toolbar.querySelectorAll('.pen-btn').forEach(b => {{
+                        b.classList.toggle('active', b.dataset.color === savedPenColor);
+                    }});
+                    toolbar.querySelectorAll('.size-btn').forEach(b => {{
+                        b.classList.toggle('active', parseFloat(b.dataset.size) === savedPenSize);
+                    }});
+                }}
 
                 syncCanvasSize(idx);
 
@@ -1208,6 +1309,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                     if (!e.isPrimary) return;
 
                     e.preventDefault();
+                    try {{ svg.setPointerCapture(e.pointerId); }} catch (err) {{}}
                     const st = canvasStates[idx];
                     st.drawing = true;
                     const pt = getSvgPoint(e);
@@ -1479,7 +1581,6 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                 }};
                 svg.addEventListener('pointerup', stopDraw);
                 svg.addEventListener('pointercancel', stopDraw);
-                svg.addEventListener('pointerleave', stopDraw);
             }});
             updatePalmUI();
         }}
@@ -1509,6 +1610,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             st.highlighter = false;
             st.lassoErase = false;
             st.lassoMove = false;
+            localStorage.setItem('pen_pref_color', color);
             clearSelection(idx);
             const bar = btn.parentElement;
             bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => b.classList.remove('active'));
@@ -1530,14 +1632,20 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
         function setSize(idx, width, btn) {{
             const st = canvasStates[idx];
             st.baseWidth = width;
-            st.eraser = false;
-            st.highlighter = false;
-            st.lassoErase = false;
-            st.lassoMove = false;
-            clearSelection(idx);
+            localStorage.setItem('pen_pref_size', String(width));
             const bar = btn.parentElement;
             bar.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
+            // 若此前在橡皮/套索模式下切粗细，自动切回画笔并同步按钮高亮
+            if (st.eraser || st.lassoErase || st.lassoMove) {{
+                st.eraser = false;
+                st.lassoErase = false;
+                st.lassoMove = false;
+                clearSelection(idx);
+                bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => {{
+                    b.classList.toggle('active', b.classList.contains('pen-btn') && b.dataset.color === st.color);
+                }});
+            }}
         }}
 
         function setEraser(idx, btn) {{
@@ -1611,7 +1719,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                 fetch('/api/save_stroke', {{
                     method: 'POST',
                     headers: {{ 'Content-Type': 'application/json' }},
-                    body: JSON.stringify({{ exam: EXAM_NAME, id, dataUrl: '' }})
+                    body: JSON.stringify({{ exam: 'shared', id, dataUrl: '' }})
                 }}).catch(() => {{}});
             }}
             showSaveToast('🗑️ 画板已清空');
@@ -1655,7 +1763,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                 fetch('/api/mastery', {{
                     method: 'POST',
                     headers: {{ 'Content-Type': 'application/json' }},
-                    body: JSON.stringify({{ exam: EXAM_NAME, mastery: masteryMap }})
+                    body: JSON.stringify({{ exam: 'shared', mastery: masteryMap }})
                 }}).catch(() => {{}});
             }}
             renderMasteryUI();
@@ -1823,10 +1931,11 @@ def generate_static_index_and_pwa(by_subject, by_date, all_mistakes):
     for subj, m_list in sorted(by_subject.items()):
         fname = f"考前错题重做卷_科目_{subj}.html"
         stem = f"考前错题重做卷_科目_{subj}"
+        ids_csv = ",".join(m["id"] for m in m_list)
         url_path = "03_Practice_HTML/" + urllib.parse.quote(fname)
         icon = SUBJECT_ICONS.get(subj, "📘")
         subject_items.append(f"""
-        <a class="exam-item subject-card" data-subj="{subj}" data-exam="{stem}" data-total="{len(m_list)}" href="{url_path}">
+        <a class="exam-item subject-card" data-subj="{subj}" data-exam="{stem}" data-ids="{ids_csv}" data-total="{len(m_list)}" href="{url_path}">
             <div class="item-top">
                 <span class="item-title">{icon} {subj}专项错题本</span>
                 <span class="badge badge-subj">{len(m_list)} 题</span>
@@ -1843,9 +1952,10 @@ def generate_static_index_and_pwa(by_subject, by_date, all_mistakes):
         tag = date_str.replace("-", "").replace("/", "")
         fname = f"考前错题重做卷_{tag}.html"
         stem = f"考前错题重做卷_{tag}"
+        ids_csv = ",".join(m["id"] for m in m_list)
         url_path = "03_Practice_HTML/" + urllib.parse.quote(fname)
         daily_items.append(f"""
-        <a class="exam-item" data-exam="{stem}" data-total="{len(m_list)}" href="{url_path}">
+        <a class="exam-item" data-exam="{stem}" data-ids="{ids_csv}" data-total="{len(m_list)}" href="{url_path}">
             <div class="item-top">
                 <span class="item-title">📅 {stem}</span>
                 <span class="badge badge-day">每日专练 · {len(m_list)} 题</span>
@@ -1860,12 +1970,13 @@ def generate_static_index_and_pwa(by_subject, by_date, all_mistakes):
     summary_html = ""
     if len(by_date) > 1:
         stem = "考前错题重做卷_全部待复习汇总"
+        ids_csv = ",".join(m["id"] for m in all_mistakes)
         url_path = "03_Practice_HTML/" + urllib.parse.quote(stem + ".html")
         summary_html = f"""
         <div id="sec-summary">
             <div class="section-title">🎯 考前全科汇总</div>
             <div class="exam-list">
-                <a class="exam-item" data-exam="{stem}" data-total="{len(all_mistakes)}" href="{url_path}">
+                <a class="exam-item" data-exam="{stem}" data-ids="{ids_csv}" data-total="{len(all_mistakes)}" href="{url_path}">
                     <div class="item-top">
                         <span class="item-title">🎯 {stem}</span>
                         <span class="badge badge-sum">全科汇总 · {len(all_mistakes)} 题</span>
@@ -1914,7 +2025,7 @@ def generate_static_index_and_pwa(by_subject, by_date, all_mistakes):
         .tab-btn.active {{ background: #1e3a5f; color: #fff; border-color: #1e3a5f; }}
         .section-title {{ font-size: 15px; font-weight: 700; color: #334155; margin: 18px 0 10px 4px; }}
         .exam-list {{ display: flex; flex-direction: column; gap: 12px; }}
-        .subject-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }}
+        .subject-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 12px; }}
         .exam-item {{
             display: block; text-decoration: none; background: #fff; border: 1.5px solid #e2e8f0;
             border-radius: 12px; padding: 16px 18px; color: inherit; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
@@ -1925,7 +2036,8 @@ def generate_static_index_and_pwa(by_subject, by_date, all_mistakes):
         .badge-subj {{ background: #dcfce7; color: #15803d; }}
         .badge-day {{ background: #dbeafe; color: #1d4ed8; }}
         .badge-sum {{ background: #ffedd5; color: #c2410c; }}
-        .item-meta {{ display: flex; gap: 14px; font-size: 12.5px; color: #64748b; }}
+        .item-meta {{ display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12.5px; color: #64748b; }}
+        .item-meta span {{ white-space: nowrap; }}
         .hidden {{ display: none !important; }}
     </style>
 </head>
@@ -1982,24 +2094,22 @@ def generate_static_index_and_pwa(by_subject, by_date, all_mistakes):
             }}
         }}
 
-        // 读取本机 localStorage 统计各卷笔迹与掌握进度
+        // 读取跨卷互通的全局 localStorage，精准统计每卷的笔迹题数与已掌握题数
         window.addEventListener('DOMContentLoaded', () => {{
+            let globalMastery = {{}};
+            try {{
+                globalMastery = JSON.parse(localStorage.getItem('mistake_mastery_v2') || '{{}}');
+            }} catch (e) {{}}
+
             document.querySelectorAll('.exam-item').forEach(card => {{
-                const exam = card.dataset.exam;
-                const total = card.dataset.total;
-                const mRaw = localStorage.getItem('mistake_mastery_' + exam);
+                const ids = (card.dataset.ids || '').split(',').filter(Boolean);
+                const total = ids.length || parseInt(card.dataset.total || '0', 10);
                 let mastered = 0;
-                if (mRaw) {{
-                    try {{
-                        const mObj = JSON.parse(mRaw);
-                        mastered = Object.values(mObj).filter(Boolean).length;
-                    }} catch (e) {{}}
-                }}
                 let strokes = 0;
-                const prefix = 'stroke_' + exam + '_';
-                for (let i = 0; i < localStorage.length; i++) {{
-                    if (localStorage.key(i).startsWith(prefix)) strokes++;
-                }}
+                ids.forEach(qid => {{
+                    if (globalMastery[qid]) mastered++;
+                    if (localStorage.getItem('stroke_v2_' + qid)) strokes++;
+                }});
                 card.querySelector('.meta-stroke').textContent = `✏️ 已写笔迹：${{strokes}} 题`;
                 card.querySelector('.meta-mastery').textContent = `✅ 已掌握：${{mastered}} / ${{total}}`;
             }});
@@ -2027,8 +2137,11 @@ def generate_static_index_and_pwa(by_subject, by_date, all_mistakes):
     import json
     (BASE_DIR / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # 生成轻量级离线缓存 Service Worker (sw.js)
-    cache_urls = ["./", "./index.html", "./manifest.json"]
+    # 生成轻量级离线缓存 Service Worker (sw.js)，顺带预缓存 MathJax 脚本以增强断网公式渲染
+    cache_urls = [
+        "./", "./index.html", "./manifest.json",
+        "https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+    ]
     for f in sorted((BASE_DIR / "03_Practice_HTML").glob("*.html")):
         cache_urls.append("./03_Practice_HTML/" + urllib.parse.quote(f.name))
     assets_dir = BASE_DIR / "assets"

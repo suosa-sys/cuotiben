@@ -139,7 +139,7 @@
             border-color: #86efac;
             background: #f0fdf4;
         }
-        /* 单题全屏沉浸模式 */
+        /* 单题全屏沉浸模式（精确对齐非全屏 #zone 宽度 838px，零漂移） */
         .problem-card.fullscreen-mode {
             position: fixed;
             inset: 0;
@@ -148,7 +148,8 @@
             border-radius: 0;
             border: none;
             overflow-y: auto;
-            padding: 16px 24px 40px 24px;
+            scrollbar-gutter: stable;
+            padding: 16px max(16px, calc((100% - 838px) / 2)) 48px max(16px, calc((100% - 838px) / 2));
             background: #ffffff;
         }
         .problem-header {
@@ -304,9 +305,43 @@
             position: relative;
             z-index: 1;
             font-size: 15.5px;
+            line-height: 1.9;
             pointer-events: none;
             -webkit-user-select: none;
             user-select: none;
+        }
+        .problem-body p.dictation-line {
+            line-height: 2.35;
+            margin: 10px 0;
+        }
+        .blank-line {
+            display: inline-block;
+            border-bottom: 1.6px solid #475569;
+            height: 1.2em;
+            vertical-align: -2px;
+            margin: 0 4px;
+        }
+        .blank-word { width: 120px; }
+        .blank-phrase { width: 195px; }
+        .blank-sentence {
+            display: block;
+            width: 100%;
+            height: 36px;
+            margin: 8px 0 14px 0;
+        }
+        .pos-tag {
+            font-style: italic;
+            color: #64748b;
+            font-size: 0.92em;
+            margin: 0 2px;
+        }
+        .inline-code {
+            background: #f1f5f9;
+            color: #0f172a;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.92em;
         }
         .img-container {
             text-align: center;
@@ -457,7 +492,7 @@
         <!-- 试题列表 -->
         <div id="problems-container">
             
-        <div class="problem-card" id="card-1" data-idx="1" data-id="2026-12-06_数学_1" data-subject="数学" data-error="思路卡壳">
+        <div class="problem-card" id="card-1" data-idx="1" data-id="q_d132abd20a" data-subject="数学" data-error="思路卡壳">
             <div class="problem-header">
                 <span class="q-num">第 1 题</span>
                 <span class="q-tag q-subj">数学</span>
@@ -467,7 +502,7 @@
                 <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(1, this)" title="全屏沉浸作答">
                     🖥️ 全屏
                 </button>
-                <button class="btn-mastery no-print" onclick="toggleMastery('2026-12-06_数学_1', this)" title="点击标记掌握状态">
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_d132abd20a', this)" title="点击标记掌握状态">
                     ⬜ 待复习
                 </button>
             </div>
@@ -476,17 +511,17 @@
             <div class="scratchpad-toolbar no-print">
                 <span class="toolbar-label">✏️ 批注</span>
                 <div class="toolbar-tools">
-                    <button class="tool-btn active" onclick="setPen(1, '#1e293b', this)" title="黑笔">⚫</button>
-                    <button class="tool-btn" onclick="setPen(1, '#dc2626', this)" title="红笔">🔴</button>
-                    <button class="tool-btn" onclick="setPen(1, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(1, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(1, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(1, '#2563eb', this)" title="蓝笔">🔵</button>
                     <button class="tool-btn" onclick="setHighlighter(1, this)" title="荧光笔划重点">🖍️</button>
                     <button class="tool-btn" onclick="setEraser(1, this)" title="整笔橡皮擦">🧹</button>
                     <button class="tool-btn" onclick="setLassoErase(1, this)" title="画圈擦除">⭕</button>
                     <button class="tool-btn" onclick="setLassoMove(1, this)" title="套索拖动挪位置">🧲</button>
                     <span class="tool-sep">|</span>
-                    <button class="tool-btn size-btn active" onclick="setSize(1, 2.0, this)" title="细笔">细</button>
-                    <button class="tool-btn size-btn" onclick="setSize(1, 3.2, this)" title="中笔">中</button>
-                    <button class="tool-btn size-btn" onclick="setSize(1, 5.0, this)" title="粗笔">粗</button>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(1, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(1, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(1, 5.0, this)" title="粗笔">粗</button>
                     <span class="tool-sep">|</span>
                     <button class="tool-btn" onclick="undoCanvas(1)" title="撤销">↩️</button>
                     <button class="tool-btn" onclick="redoCanvas(1)" title="重做">↪️</button>
@@ -505,7 +540,7 @@
 <p><div class="img-container"><img src="../assets/20261206_math_q10_equilateral_handinhand.png" /></div></p>
                 </div>
                 <div class="scratch-space" id="space-1"></div>
-                <svg class="scratch-canvas no-print" id="canvas-1" data-id="2026-12-06_数学_1"></svg>
+                <svg class="scratch-canvas no-print" id="canvas-1" data-id="q_d132abd20a"></svg>
             </div>
 
             <!-- 交互操作按钮 -->
@@ -552,17 +587,17 @@
                 <div class="scratchpad-toolbar no-print">
                     <span class="toolbar-label">✏️ 变式批注</span>
                     <div class="toolbar-tools">
-                        <button class="tool-btn active" onclick="setPen('var_1', '#1e293b', this)" title="黑笔">⚫</button>
-                        <button class="tool-btn" onclick="setPen('var_1', '#dc2626', this)" title="红笔">🔴</button>
-                        <button class="tool-btn" onclick="setPen('var_1', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_1', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_1', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_1', '#2563eb', this)" title="蓝笔">🔵</button>
                         <button class="tool-btn" onclick="setHighlighter('var_1', this)" title="荧光笔划重点">🖍️</button>
                         <button class="tool-btn" onclick="setEraser('var_1', this)" title="整笔橡皮擦">🧹</button>
                         <button class="tool-btn" onclick="setLassoErase('var_1', this)" title="画圈擦除">⭕</button>
                         <button class="tool-btn" onclick="setLassoMove('var_1', this)" title="套索拖动挪位置">🧲</button>
                         <span class="tool-sep">|</span>
-                        <button class="tool-btn size-btn active" onclick="setSize('var_1', 2.0, this)" title="细笔">细</button>
-                        <button class="tool-btn size-btn" onclick="setSize('var_1', 3.2, this)" title="中笔">中</button>
-                        <button class="tool-btn size-btn" onclick="setSize('var_1', 5.0, this)" title="粗笔">粗</button>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_1', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_1', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_1', 5.0, this)" title="粗笔">粗</button>
                         <span class="tool-sep">|</span>
                         <button class="tool-btn" onclick="undoCanvas('var_1')" title="撤销">↩️</button>
                         <button class="tool-btn" onclick="redoCanvas('var_1')" title="重做">↪️</button>
@@ -575,7 +610,7 @@
 <p>如图，点 $A, B, C$ 在同一直线上，$\triangle ABD$ 和 $\triangle BCE$ 均为等边三角形，连接 $AE$ 交 $BD$ 于 $P$，连接 $CD$ 交 $BE$ 于 $Q$，交 $AE$ 于 $M$。下列结论中<strong>不一定</strong>成立的是（  ）</p>
 <p>A. $AE = CD$　　B. $\triangle PBQ$ 是等边三角形　　C. $PQ \parallel AC$　　D. $BM \perp AE$</p></div>
                     <div class="scratch-space" id="space-var_1"></div>
-                    <svg class="scratch-canvas no-print" id="canvas-var_1" data-id="2026-12-06_数学_1_var"></svg>
+                    <svg class="scratch-canvas no-print" id="canvas-var_1" data-id="q_d132abd20a_var"></svg>
                 </div>
                 
                 <button class="btn btn-sm btn-outline" onclick="toggleVarAns(1, this)">查看变式题解析</button>
@@ -591,7 +626,7 @@
             
         </div>
         
-        <div class="problem-card" id="card-2" data-idx="2" data-id="2026-12-06_数学_2" data-subject="数学" data-error="思路卡壳 / 计算失误">
+        <div class="problem-card" id="card-2" data-idx="2" data-id="q_a971ad1bfc" data-subject="数学" data-error="思路卡壳 / 计算失误">
             <div class="problem-header">
                 <span class="q-num">第 2 题</span>
                 <span class="q-tag q-subj">数学</span>
@@ -601,7 +636,7 @@
                 <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(2, this)" title="全屏沉浸作答">
                     🖥️ 全屏
                 </button>
-                <button class="btn-mastery no-print" onclick="toggleMastery('2026-12-06_数学_2', this)" title="点击标记掌握状态">
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_a971ad1bfc', this)" title="点击标记掌握状态">
                     ⬜ 待复习
                 </button>
             </div>
@@ -610,17 +645,17 @@
             <div class="scratchpad-toolbar no-print">
                 <span class="toolbar-label">✏️ 批注</span>
                 <div class="toolbar-tools">
-                    <button class="tool-btn active" onclick="setPen(2, '#1e293b', this)" title="黑笔">⚫</button>
-                    <button class="tool-btn" onclick="setPen(2, '#dc2626', this)" title="红笔">🔴</button>
-                    <button class="tool-btn" onclick="setPen(2, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(2, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(2, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(2, '#2563eb', this)" title="蓝笔">🔵</button>
                     <button class="tool-btn" onclick="setHighlighter(2, this)" title="荧光笔划重点">🖍️</button>
                     <button class="tool-btn" onclick="setEraser(2, this)" title="整笔橡皮擦">🧹</button>
                     <button class="tool-btn" onclick="setLassoErase(2, this)" title="画圈擦除">⭕</button>
                     <button class="tool-btn" onclick="setLassoMove(2, this)" title="套索拖动挪位置">🧲</button>
                     <span class="tool-sep">|</span>
-                    <button class="tool-btn size-btn active" onclick="setSize(2, 2.0, this)" title="细笔">细</button>
-                    <button class="tool-btn size-btn" onclick="setSize(2, 3.2, this)" title="中笔">中</button>
-                    <button class="tool-btn size-btn" onclick="setSize(2, 5.0, this)" title="粗笔">粗</button>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(2, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(2, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(2, 5.0, this)" title="粗笔">粗</button>
                     <span class="tool-sep">|</span>
                     <button class="tool-btn" onclick="undoCanvas(2)" title="撤销">↩️</button>
                     <button class="tool-btn" onclick="redoCanvas(2)" title="重做">↪️</button>
@@ -637,7 +672,7 @@
 <p><div class="img-container"><img src="../assets/20261206_math_q15_friendly_triangle.png" /></div></p>
                 </div>
                 <div class="scratch-space" id="space-2"></div>
-                <svg class="scratch-canvas no-print" id="canvas-2" data-id="2026-12-06_数学_2"></svg>
+                <svg class="scratch-canvas no-print" id="canvas-2" data-id="q_a971ad1bfc"></svg>
             </div>
 
             <!-- 交互操作按钮 -->
@@ -687,17 +722,17 @@
                 <div class="scratchpad-toolbar no-print">
                     <span class="toolbar-label">✏️ 变式批注</span>
                     <div class="toolbar-tools">
-                        <button class="tool-btn active" onclick="setPen('var_2', '#1e293b', this)" title="黑笔">⚫</button>
-                        <button class="tool-btn" onclick="setPen('var_2', '#dc2626', this)" title="红笔">🔴</button>
-                        <button class="tool-btn" onclick="setPen('var_2', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_2', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_2', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_2', '#2563eb', this)" title="蓝笔">🔵</button>
                         <button class="tool-btn" onclick="setHighlighter('var_2', this)" title="荧光笔划重点">🖍️</button>
                         <button class="tool-btn" onclick="setEraser('var_2', this)" title="整笔橡皮擦">🧹</button>
                         <button class="tool-btn" onclick="setLassoErase('var_2', this)" title="画圈擦除">⭕</button>
                         <button class="tool-btn" onclick="setLassoMove('var_2', this)" title="套索拖动挪位置">🧲</button>
                         <span class="tool-sep">|</span>
-                        <button class="tool-btn size-btn active" onclick="setSize('var_2', 2.0, this)" title="细笔">细</button>
-                        <button class="tool-btn size-btn" onclick="setSize('var_2', 3.2, this)" title="中笔">中</button>
-                        <button class="tool-btn size-btn" onclick="setSize('var_2', 5.0, this)" title="粗笔">粗</button>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_2', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_2', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_2', 5.0, this)" title="粗笔">粗</button>
                         <span class="tool-sep">|</span>
                         <button class="tool-btn" onclick="undoCanvas('var_2')" title="撤销">↩️</button>
                         <button class="tool-btn" onclick="redoCanvas('var_2')" title="重做">↪️</button>
@@ -709,7 +744,7 @@
                     <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
 <p>在原题条件不变的情况下，若将初始条件改为 $OA_1 = 2$，则点 $B_{10}$ 的横坐标为________。</p></div>
                     <div class="scratch-space" id="space-var_2"></div>
-                    <svg class="scratch-canvas no-print" id="canvas-var_2" data-id="2026-12-06_数学_2_var"></svg>
+                    <svg class="scratch-canvas no-print" id="canvas-var_2" data-id="q_a971ad1bfc_var"></svg>
                 </div>
                 
                 <button class="btn btn-sm btn-outline" onclick="toggleVarAns(2, this)">查看变式题解析</button>
@@ -723,7 +758,7 @@
             
         </div>
         
-        <div class="problem-card" id="card-3" data-idx="3" data-id="2026-12-06_数学_3" data-subject="数学" data-error="思路卡壳 / 审题遗漏">
+        <div class="problem-card" id="card-3" data-idx="3" data-id="q_60844da535" data-subject="数学" data-error="思路卡壳 / 审题遗漏">
             <div class="problem-header">
                 <span class="q-num">第 3 题</span>
                 <span class="q-tag q-subj">数学</span>
@@ -733,7 +768,7 @@
                 <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(3, this)" title="全屏沉浸作答">
                     🖥️ 全屏
                 </button>
-                <button class="btn-mastery no-print" onclick="toggleMastery('2026-12-06_数学_3', this)" title="点击标记掌握状态">
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_60844da535', this)" title="点击标记掌握状态">
                     ⬜ 待复习
                 </button>
             </div>
@@ -742,17 +777,17 @@
             <div class="scratchpad-toolbar no-print">
                 <span class="toolbar-label">✏️ 批注</span>
                 <div class="toolbar-tools">
-                    <button class="tool-btn active" onclick="setPen(3, '#1e293b', this)" title="黑笔">⚫</button>
-                    <button class="tool-btn" onclick="setPen(3, '#dc2626', this)" title="红笔">🔴</button>
-                    <button class="tool-btn" onclick="setPen(3, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(3, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(3, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(3, '#2563eb', this)" title="蓝笔">🔵</button>
                     <button class="tool-btn" onclick="setHighlighter(3, this)" title="荧光笔划重点">🖍️</button>
                     <button class="tool-btn" onclick="setEraser(3, this)" title="整笔橡皮擦">🧹</button>
                     <button class="tool-btn" onclick="setLassoErase(3, this)" title="画圈擦除">⭕</button>
                     <button class="tool-btn" onclick="setLassoMove(3, this)" title="套索拖动挪位置">🧲</button>
                     <span class="tool-sep">|</span>
-                    <button class="tool-btn size-btn active" onclick="setSize(3, 2.0, this)" title="细笔">细</button>
-                    <button class="tool-btn size-btn" onclick="setSize(3, 3.2, this)" title="中笔">中</button>
-                    <button class="tool-btn size-btn" onclick="setSize(3, 5.0, this)" title="粗笔">粗</button>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(3, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(3, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(3, 5.0, this)" title="粗笔">粗</button>
                     <span class="tool-sep">|</span>
                     <button class="tool-btn" onclick="undoCanvas(3)" title="撤销">↩️</button>
                     <button class="tool-btn" onclick="redoCanvas(3)" title="重做">↪️</button>
@@ -775,7 +810,7 @@
 <p><div class="img-container"><img src="../assets/20261206_math_q21_linear_func_iso.png" /></div></p>
                 </div>
                 <div class="scratch-space" id="space-3"></div>
-                <svg class="scratch-canvas no-print" id="canvas-3" data-id="2026-12-06_数学_3"></svg>
+                <svg class="scratch-canvas no-print" id="canvas-3" data-id="q_60844da535"></svg>
             </div>
 
             <!-- 交互操作按钮 -->
@@ -838,17 +873,17 @@
                 <div class="scratchpad-toolbar no-print">
                     <span class="toolbar-label">✏️ 变式批注</span>
                     <div class="toolbar-tools">
-                        <button class="tool-btn active" onclick="setPen('var_3', '#1e293b', this)" title="黑笔">⚫</button>
-                        <button class="tool-btn" onclick="setPen('var_3', '#dc2626', this)" title="红笔">🔴</button>
-                        <button class="tool-btn" onclick="setPen('var_3', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_3', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_3', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_3', '#2563eb', this)" title="蓝笔">🔵</button>
                         <button class="tool-btn" onclick="setHighlighter('var_3', this)" title="荧光笔划重点">🖍️</button>
                         <button class="tool-btn" onclick="setEraser('var_3', this)" title="整笔橡皮擦">🧹</button>
                         <button class="tool-btn" onclick="setLassoErase('var_3', this)" title="画圈擦除">⭕</button>
                         <button class="tool-btn" onclick="setLassoMove('var_3', this)" title="套索拖动挪位置">🧲</button>
                         <span class="tool-sep">|</span>
-                        <button class="tool-btn size-btn active" onclick="setSize('var_3', 2.0, this)" title="细笔">细</button>
-                        <button class="tool-btn size-btn" onclick="setSize('var_3', 3.2, this)" title="中笔">中</button>
-                        <button class="tool-btn size-btn" onclick="setSize('var_3', 5.0, this)" title="粗笔">粗</button>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_3', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_3', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_3', 5.0, this)" title="粗笔">粗</button>
                         <span class="tool-sep">|</span>
                         <button class="tool-btn" onclick="undoCanvas('var_3')" title="撤销">↩️</button>
                         <button class="tool-btn" onclick="redoCanvas('var_3')" title="重做">↪️</button>
@@ -860,7 +895,7 @@
                     <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
 <p>若将原题（3）中动点 $P$ 的运动路径改为“点 $P$ 在<strong>射线 $OC$</strong>（不含原点 $O$）上运动”，是否存在点 $P$ 使 $\triangle OBP$ 是等腰三角形？若存在，直接写出所有点 $P$ 的坐标。</p></div>
                     <div class="scratch-space" id="space-var_3"></div>
-                    <svg class="scratch-canvas no-print" id="canvas-var_3" data-id="2026-12-06_数学_3_var"></svg>
+                    <svg class="scratch-canvas no-print" id="canvas-var_3" data-id="q_60844da535_var"></svg>
                 </div>
                 
                 <button class="btn btn-sm btn-outline" onclick="toggleVarAns(3, this)">查看变式题解析</button>
@@ -892,16 +927,19 @@
 
     <script>
         const EXAM_NAME = "考前错题重做卷_20261206";
-        const STORAGE_KEY = "mistake_mastery_考前错题重做卷_20261206";
+        const STORAGE_KEY = "mistake_mastery_v2";
+        const LEGACY_STORAGE_KEY = "mistake_mastery_考前错题重做卷_20261206";
         const IS_HTTP_SERVER = window.location.protocol.startsWith('http');
         const IS_LAN_SERVER = IS_HTTP_SERVER && window.location.port === '8080';
         const IS_IPAD = /iPad|Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
         let palmRejection = IS_IPAD;
-        let masteryMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        let masteryMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY) || "{}");
         let serverStrokes = {};
         let focusMode = false;
         let currentVisibleIdx = 0;
         const canvasStates = {};
+        const savedPenColor = localStorage.getItem('pen_pref_color') || '#1e293b';
+        const savedPenSize = parseFloat(localStorage.getItem('pen_pref_size') || '2.0');
 
         if (IS_LAN_SERVER) {
             document.getElementById('home-link').style.display = 'inline-block';
@@ -957,21 +995,21 @@
         }
 
         function getStrokeStorageKey(id) {
-            return `stroke_${EXAM_NAME}_${id}`;
+            return `stroke_v2_${id}`;
         }
 
         async function loadServerData() {
             if (!IS_LAN_SERVER) return;
             try {
                 const [sRes, mRes] = await Promise.all([
-                    fetch(`/api/strokes?exam=${encodeURIComponent(EXAM_NAME)}`),
-                    fetch(`/api/mastery?exam=${encodeURIComponent(EXAM_NAME)}`)
+                    fetch(`/api/strokes?exam=shared`),
+                    fetch(`/api/mastery?exam=shared`)
                 ]);
                 if (sRes.ok) serverStrokes = await sRes.json();
                 if (mRes.ok) {
                     const mData = await mRes.json();
                     if (Object.keys(mData).length > 0) {
-                        masteryMap = mData;
+                        masteryMap = { ...masteryMap, ...mData };
                         localStorage.setItem(STORAGE_KEY, JSON.stringify(masteryMap));
                     }
                 }
@@ -990,35 +1028,55 @@
             toastTimer = setTimeout(() => el.classList.remove('show'), 1100);
         }
 
+        function saveStrokeNow(idx, silent) {
+            const st = canvasStates[idx];
+            if (!st) return;
+            if (st.saveTimer) { clearTimeout(st.saveTimer); st.saveTimer = null; }
+            const svg = document.getElementById('canvas-' + idx);
+            if (!svg) return;
+            const id = svg.dataset.id;
+            const payload = JSON.stringify({ v: 2, strokes: st.strokes });
+
+            try {
+                if (st.strokes.length > 0) {
+                    localStorage.setItem(getStrokeStorageKey(id), payload);
+                } else {
+                    localStorage.removeItem(getStrokeStorageKey(id));
+                }
+            } catch (e) {}
+
+            if (IS_LAN_SERVER) {
+                fetch('/api/save_stroke', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ exam: 'shared', id, dataUrl: st.strokes.length > 0 ? payload : '' }),
+                    keepalive: true
+                }).then(r => {
+                    if (r.ok && !silent) showSaveToast('✓ 矢量笔迹已同步电脑');
+                }).catch(() => {});
+            } else if (!silent) {
+                showSaveToast('✓ 矢量笔迹已保存');
+            }
+        }
+
+        function flushAllSaves() {
+            Object.keys(canvasStates).forEach(idx => {
+                if (canvasStates[idx] && canvasStates[idx].saveTimer) {
+                    saveStrokeNow(idx, true);
+                }
+            });
+        }
+
+        window.addEventListener('pagehide', flushAllSaves);
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) flushAllSaves();
+        });
+
         function scheduleSaveStroke(idx) {
             const st = canvasStates[idx];
             if (!st) return;
             if (st.saveTimer) clearTimeout(st.saveTimer);
-            st.saveTimer = setTimeout(() => {
-                const svg = document.getElementById('canvas-' + idx);
-                const id = svg.dataset.id;
-                const payload = JSON.stringify({ v: 2, strokes: st.strokes });
-
-                try {
-                    if (st.strokes.length > 0) {
-                        localStorage.setItem(getStrokeStorageKey(id), payload);
-                    } else {
-                        localStorage.removeItem(getStrokeStorageKey(id));
-                    }
-                } catch (e) {}
-
-                if (IS_LAN_SERVER) {
-                    fetch('/api/save_stroke', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ exam: EXAM_NAME, id, dataUrl: st.strokes.length > 0 ? payload : '' })
-                    }).then(r => {
-                        if (r.ok) showSaveToast('✓ 矢量笔迹已同步电脑');
-                    }).catch(() => {});
-                } else {
-                    showSaveToast('✓ 矢量笔迹已保存');
-                }
-            }, 900);
+            st.saveTimer = setTimeout(() => saveStrokeNow(idx, false), 900);
         }
 
         const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -1224,8 +1282,8 @@
 
                 canvasStates[idx] = {
                     drawing: false,
-                    color: '#1e293b',
-                    baseWidth: 2.0,
+                    color: savedPenColor,
+                    baseWidth: savedPenSize,
                     eraser: false,
                     highlighter: false,
                     lassoErase: false,
@@ -1249,6 +1307,17 @@
                     inkGroup: null,
                     saveTimer: null
                 };
+
+                // 恢复用户偏好的画笔颜色和粗细高亮
+                const toolbar = zone.previousElementSibling;
+                if (toolbar && toolbar.classList.contains('scratchpad-toolbar')) {
+                    toolbar.querySelectorAll('.pen-btn').forEach(b => {
+                        b.classList.toggle('active', b.dataset.color === savedPenColor);
+                    });
+                    toolbar.querySelectorAll('.size-btn').forEach(b => {
+                        b.classList.toggle('active', parseFloat(b.dataset.size) === savedPenSize);
+                    });
+                }
 
                 syncCanvasSize(idx);
 
@@ -1346,6 +1415,7 @@
                     if (!e.isPrimary) return;
 
                     e.preventDefault();
+                    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
                     const st = canvasStates[idx];
                     st.drawing = true;
                     const pt = getSvgPoint(e);
@@ -1617,7 +1687,6 @@
                 };
                 svg.addEventListener('pointerup', stopDraw);
                 svg.addEventListener('pointercancel', stopDraw);
-                svg.addEventListener('pointerleave', stopDraw);
             });
             updatePalmUI();
         }
@@ -1647,6 +1716,7 @@
             st.highlighter = false;
             st.lassoErase = false;
             st.lassoMove = false;
+            localStorage.setItem('pen_pref_color', color);
             clearSelection(idx);
             const bar = btn.parentElement;
             bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => b.classList.remove('active'));
@@ -1668,14 +1738,20 @@
         function setSize(idx, width, btn) {
             const st = canvasStates[idx];
             st.baseWidth = width;
-            st.eraser = false;
-            st.highlighter = false;
-            st.lassoErase = false;
-            st.lassoMove = false;
-            clearSelection(idx);
+            localStorage.setItem('pen_pref_size', String(width));
             const bar = btn.parentElement;
             bar.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
+            // 若此前在橡皮/套索模式下切粗细，自动切回画笔并同步按钮高亮
+            if (st.eraser || st.lassoErase || st.lassoMove) {
+                st.eraser = false;
+                st.lassoErase = false;
+                st.lassoMove = false;
+                clearSelection(idx);
+                bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => {
+                    b.classList.toggle('active', b.classList.contains('pen-btn') && b.dataset.color === st.color);
+                });
+            }
         }
 
         function setEraser(idx, btn) {
@@ -1749,7 +1825,7 @@
                 fetch('/api/save_stroke', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ exam: EXAM_NAME, id, dataUrl: '' })
+                    body: JSON.stringify({ exam: 'shared', id, dataUrl: '' })
                 }).catch(() => {});
             }
             showSaveToast('🗑️ 画板已清空');
@@ -1793,7 +1869,7 @@
                 fetch('/api/mastery', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ exam: EXAM_NAME, mastery: masteryMap })
+                    body: JSON.stringify({ exam: 'shared', mastery: masteryMap })
                 }).catch(() => {});
             }
             renderMasteryUI();
