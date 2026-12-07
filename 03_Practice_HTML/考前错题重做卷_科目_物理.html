@@ -176,14 +176,8 @@
         .q-err { background: #fee2e2; color: #b91c1c; }
         .q-date { background: #f1f5f9; color: #64748b; }
 
-        .header-actions {
+        .btn-fullscreen {
             margin-left: auto;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-        .btn-fullscreen, .btn-split {
             padding: 5px 10px;
             border-radius: 6px;
             border: 1px solid #cbd5e1;
@@ -197,47 +191,6 @@
             background: #1e3a5f;
             color: #fff;
             border-color: #1e3a5f;
-        }
-        .btn-split.is-split {
-            background: #0f766e;
-            color: #fff;
-            border-color: #0f766e;
-        }
-        /* 全屏双栏分屏（左题图 + 右草稿） */
-        .problem-card.fullscreen-mode.split-mode {
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-            height: 100dvh;
-            overflow: hidden;
-            padding: 12px 18px 14px 18px;
-        }
-        .problem-card.fullscreen-mode.split-mode .problem-header {
-            flex: 0 0 auto;
-        }
-        .split-work-area {
-            display: grid;
-            grid-template-columns: 44% 56%;
-            gap: 16px;
-            flex: 1 1 auto;
-            min-height: 0;
-            overflow: hidden;
-        }
-        .split-pane {
-            overflow-y: auto;
-            min-height: 0;
-            height: 100%;
-            padding-right: 4px;
-            -webkit-overflow-scrolling: touch;
-        }
-        .split-fig-space { height: 40px; }
-        .split-pad-space { height: 480px; }
-        @media (max-width: 767px) {
-            .split-work-area {
-                grid-template-columns: 1fr;
-                grid-template-rows: 42% 58%;
-                gap: 10px;
-            }
         }
         .btn-mastery {
             padding: 5px 12px;
@@ -389,37 +342,6 @@
             border-radius: 4px;
             font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
             font-size: 0.92em;
-        }
-        .problem-body.has-side-fig {
-            display: flex;
-            align-items: flex-start;
-            gap: 18px;
-        }
-        .problem-body.has-side-fig .q-text-col {
-            flex: 1 1 56%;
-            min-width: 0;
-        }
-        .problem-body.has-side-fig .q-fig-col {
-            flex: 0 0 40%;
-            max-width: 340px;
-        }
-        .problem-body.has-side-fig .q-fig-col .img-container {
-            margin: 4px 0;
-        }
-        .problem-body.has-side-fig .q-fig-col .img-container img {
-            max-width: 100%;
-            max-height: 290px;
-        }
-        @media (max-width: 680px) {
-            .problem-body.has-side-fig {
-                flex-direction: column;
-                gap: 8px;
-            }
-            .problem-body.has-side-fig .q-fig-col {
-                flex: none;
-                width: 100%;
-                max-width: 100%;
-            }
         }
         .img-container {
             text-align: center;
@@ -682,133 +604,69 @@
                 <span class="q-tag q-topic">凸透镜成像规律（物距、像距、像的性质与应用）</span>
                 <span class="q-tag q-err">概念不清</span>
                 <span class="q-tag q-date">2026-12-05</span>
-                <div class="header-actions no-print">
-                    <button class="btn-split hidden" id="split-btn-1" onclick="toggleSplitMode(1, this)" title="左题图 + 右草稿双栏分屏">
-                        📖 左右分屏
-                    </button>
-                    <button class="btn-fullscreen" id="fs-btn-1" onclick="toggleFullscreenCard(1, this)" title="全屏沉浸作答">
-                        🖥️ 全屏
-                    </button>
-                    <button class="btn-mastery" onclick="toggleMastery('q_91be245bcb', this)" title="点击标记掌握状态">
-                        ⬜ 待复习
-                    </button>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(1, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_91be245bcb', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(1, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(1, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(1, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(1, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(1, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(1, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(1, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(1, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(1, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(1, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(1)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(1)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(1)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(1, this)" title="加高草稿区">↕️</button>
+                    <span class="tool-sep">|</span><button class="tool-btn pin-fig-btn" onclick="openPinFigure('../assets/20261205_physics_convex_lens_table.png', '第 1 题配图')" title="悬浮画中画看图（写步骤/看解析不丢图）">📌 浮窗</button>
                 </div>
             </div>
 
-            <!-- 普通/单栏手写工作区 -->
-            <div class="normal-work-area" id="normal-area-1">
-                <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
-                <div class="scratchpad-toolbar no-print">
-                    <span class="toolbar-label">✏️ 批注</span>
-                    <div class="toolbar-tools">
-                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(1, '#1e293b', this)" title="黑笔">⚫</button>
-                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(1, '#dc2626', this)" title="红笔">🔴</button>
-                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(1, '#2563eb', this)" title="蓝笔">🔵</button>
-                        <button class="tool-btn" onclick="setHighlighter(1, this)" title="荧光笔划重点">🖍️</button>
-                        <button class="tool-btn" onclick="setEraser(1, this)" title="整笔橡皮擦">🧹</button>
-                        <button class="tool-btn" onclick="setLassoErase(1, this)" title="画圈擦除">⭕</button>
-                        <button class="tool-btn" onclick="setLassoMove(1, this)" title="套索拖动挪位置">🧲</button>
-                        <span class="tool-sep">|</span>
-                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(1, 2.0, this)" title="细笔">细</button>
-                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(1, 3.2, this)" title="中笔">中</button>
-                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(1, 5.0, this)" title="粗笔">粗</button>
-                        <span class="tool-sep">|</span>
-                        <button class="tool-btn" onclick="undoCanvas(1)" title="撤销">↩️</button>
-                        <button class="tool-btn" onclick="redoCanvas(1)" title="重做">↪️</button>
-                        <button class="tool-btn" onclick="clearCanvas(1)" title="清空">🗑️</button>
-                        <button class="tool-btn" onclick="toggleScratchSpace(1, this)" title="加高草稿区">↕️</button>
-                        <span class="tool-sep">|</span><button class="tool-btn pin-fig-btn" onclick="openPinFigure('../assets/20261205_physics_convex_lens_table.png', '第 1 题配图')" title="悬浮画中画看图（写步骤/看解析不丢图）">📌 浮窗</button>
-                    </div>
-                </div>
-
-                <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
-                <div class="drawable-zone" id="zone-1">
-                    <div class="problem-body">
-                        <p>请根据凸透镜成像规律，在下表中填写不同物距 $u$ 对应的像的特点（正倒、大小、虚实）、像的位置（同侧异侧、像距 $v$）以及主要生活应用：</p>
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-1">
+                <div class="problem-body">
+                    <p>请根据凸透镜成像规律，在下表中填写不同物距 $u$ 对应的像的特点（正倒、大小、虚实）、像的位置（同侧异侧、像距 $v$）以及主要生活应用：</p>
 <div class='spacer'></div>
 <p><div class="img-container"><img src="../assets/20261205_physics_convex_lens_table.png" /></div></p>
-                    </div>
-                    <div class="scratch-space" id="space-1"></div>
-                    <svg class="scratch-canvas no-print" id="canvas-1" data-id="q_91be245bcb"></svg>
                 </div>
+                <div class="scratch-space" id="space-1"></div>
+                <svg class="scratch-canvas no-print" id="canvas-1" data-id="q_91be245bcb"></svg>
             </div>
 
-            <!-- 全屏双栏分屏工作区（左题图 + 右草稿与解析） -->
-            <div class="split-work-area hidden" id="split-area-1">
-                <div class="split-pane split-left">
-                    <div class="scratchpad-toolbar no-print">
-                        <span class="toolbar-label">📐 原题与配图</span>
-                        <div class="toolbar-tools">
-                            <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('splitfig_1', '#1e293b', this)" title="黑笔">⚫</button>
-                            <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('splitfig_1', '#dc2626', this)" title="红笔">🔴</button>
-                            <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('splitfig_1', '#2563eb', this)" title="蓝笔">🔵</button>
-                            <button class="tool-btn" onclick="setHighlighter('splitfig_1', this)" title="荧光笔">🖍️</button>
-                            <button class="tool-btn" onclick="setEraser('splitfig_1', this)" title="橡皮擦">🧹</button>
-                            <button class="tool-btn" onclick="setLassoErase('splitfig_1', this)" title="画圈擦除">⭕</button>
-                            <button class="tool-btn" onclick="undoCanvas('splitfig_1')" title="撤销">↩️</button>
-                            <button class="tool-btn" onclick="clearCanvas('splitfig_1')" title="清空">🗑️</button>
-                        </div>
-                    </div>
-                    <div class="drawable-zone split-fig-zone" id="zone-splitfig_1">
-                        <div class="problem-body">
-                            <p>请根据凸透镜成像规律，在下表中填写不同物距 $u$ 对应的像的特点（正倒、大小、虚实）、像的位置（同侧异侧、像距 $v$）以及主要生活应用：</p>
-<div class='spacer'></div>
-<p><div class="img-container"><img src="../assets/20261205_physics_convex_lens_table.png" /></div></p>
-                        </div>
-                        <div class="scratch-space split-fig-space" id="space-splitfig_1" data-base="40" data-tall="160"></div>
-                        <svg class="scratch-canvas no-print" id="canvas-splitfig_1" data-id="q_91be245bcb_splitfig"></svg>
-                    </div>
-                </div>
-                <div class="split-pane split-right" id="split-right-1">
-                    <div class="scratchpad-toolbar no-print">
-                        <span class="toolbar-label">📝 独立草稿纸</span>
-                        <div class="toolbar-tools">
-                            <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('splitpad_1', '#1e293b', this)" title="黑笔">⚫</button>
-                            <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('splitpad_1', '#dc2626', this)" title="红笔">🔴</button>
-                            <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('splitpad_1', '#2563eb', this)" title="蓝笔">🔵</button>
-                            <button class="tool-btn" onclick="setHighlighter('splitpad_1', this)" title="荧光笔">🖍️</button>
-                            <button class="tool-btn" onclick="setEraser('splitpad_1', this)" title="整笔橡皮擦">🧹</button>
-                            <button class="tool-btn" onclick="setLassoErase('splitpad_1', this)" title="画圈擦除">⭕</button>
-                            <button class="tool-btn" onclick="setLassoMove('splitpad_1', this)" title="套索拖动挪位置">🧲</button>
-                            <span class="tool-sep">|</span>
-                            <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('splitpad_1', 2.0, this)" title="细笔">细</button>
-                            <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('splitpad_1', 3.2, this)" title="中笔">中</button>
-                            <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('splitpad_1', 5.0, this)" title="粗笔">粗</button>
-                            <span class="tool-sep">|</span>
-                            <button class="tool-btn" onclick="undoCanvas('splitpad_1')" title="撤销">↩️</button>
-                            <button class="tool-btn" onclick="redoCanvas('splitpad_1')" title="重做">↪️</button>
-                            <button class="tool-btn" onclick="clearCanvas('splitpad_1')" title="清空">🗑️</button>
-                            <button class="tool-btn" onclick="toggleScratchSpace('splitpad_1', this)" title="加高草稿纸">↕️</button>
-                        </div>
-                    </div>
-                    <div class="drawable-zone split-pad-zone" id="zone-splitpad_1">
-                        <div class="scratch-space split-pad-space" id="space-splitpad_1" data-base="480" data-tall="920"></div>
-                        <svg class="scratch-canvas no-print" id="canvas-splitpad_1" data-id="q_91be245bcb_splitpad"></svg>
-                    </div>
-                </div>
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" onclick="toggleSolution(1, this)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(1, this)">🔥 做一道变式题</button>
             </div>
 
-            <div class="card-extras" id="extras-1">
-                <!-- 交互操作按钮 -->
-                <div class="action-bar no-print">
-                    <button class="btn btn-primary" onclick="toggleSolution(1, this)">👁️ 查看错因与解析</button>
-                    <button class="btn btn-accent" onclick="toggleVariation(1, this)">🔥 做一道变式题</button>
-                </div>
-
-                <!-- 默认隐藏的解析与诊断区 -->
-                <div class="solution-panel hidden" id="sol-1">
-                    <div class="solution-section">
-                        <div class="sec-title error-title">【错因复盘】</div>
-                        <div class="sec-content"><p>1. <strong>分界点混淆</strong>：容易把“一倍焦距 $f$（分虚实）”和“二倍焦距 $2f$（分大小）”记反；</p>
+            <!-- 默认隐藏的解析与诊断区 -->
+            <div class="solution-panel hidden" id="sol-1">
+                <div class="solution-section">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>1. <strong>分界点混淆</strong>：容易把“一倍焦距 $f$（分虚实）”和“二倍焦距 $2f$（分大小）”记反；</p>
 <p>2. <strong>像距范围漏记</strong>：常忘记 $u > 2f$ 时像距 $v$ 必须在 $f < v < 2f$ 之间，以及 $f < u < 2f$ 时像距 $v > 2f$；</p>
 <p>3. <strong>虚实与正倒/同异侧关系模糊</strong>：实像一定<strong>倒立且异侧</strong>（能呈现在光屏上），虚像一定<strong>正立且同侧</strong>（不能呈现在光屏上）。</p></div>
+                </div>
+                <div class="solution-section">
+                    <div class="sec-title sol-title">
+                        <span>【标准解析】</span>
+                        <button class="btn-mini-pin no-print" onclick="openPinFigure('../assets/20261205_physics_convex_lens_table.png', '第 1 题配图')">📌 浮窗对照原图</button>
                     </div>
-                    <div class="solution-section">
-                        <div class="sec-title sol-title">
-                            <span>【标准解析】</span>
-                            <button class="btn-mini-pin no-print" onclick="openPinFigure('../assets/20261205_physics_convex_lens_table.png', '第 1 题配图')">📌 浮窗对照原图</button>
-                        </div>
-                        <div class="sec-content"><li><strong>$u > 2f$</strong>：</li>
+                    <div class="sec-content"><li><strong>$u > 2f$</strong>：</li>
 <li>像的特点：<strong>倒立、缩小、实像</strong></li>
 <li>像的位置：<strong>异侧</strong>，像距 <strong>$f < v < 2f$</strong></li>
 <li>应用：<strong>照相机</strong>（监控摄像头）</li>
@@ -827,18 +685,18 @@
 <li>像的特点：<strong>正立、放大、虚像</strong></li>
 <li>像的位置：<strong>同侧</strong>，像距 <strong>$v > u$</strong>（像在物后方）</li>
 <li>应用：<strong>放大镜</strong></li></div>
-                    </div>
-                    <div class="solution-section">
-                        <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
-                        <div class="sec-content"><p>1. <strong>三句黄金口诀</strong>：</p>
+                </div>
+                <div class="solution-section">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><p>1. <strong>三句黄金口诀</strong>：</p>
 <li><strong>“一倍焦距分虚实（$u=f$ 不成像），二倍焦距分大小（$u=2f$ 成等大实像）”；</strong></li>
 <li><strong>“实像必倒立且异侧，虚像必正立且同侧”；</strong></li>
 <li><strong>“成实像时，物近像远像变大；成虚像时，物近像近像变小”。</strong></li>
 <p>2. <strong>光路可逆秒判</strong>：若题目给出物距 $u$ 和像距 $v$，比较两者大小即可直接判断缩放——<strong>物距大于像距成缩小像，物距小于像距成放大像</strong>！</p></div>
-                    </div>
                 </div>
+            </div>
 
-                
+            
             <div class="var-panel hidden" id="var-1">
                 <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
                 <div class="scratchpad-toolbar no-print">
@@ -881,7 +739,6 @@
                 
             </div>
             
-            </div>
         </div>
         
         </div>
@@ -1686,59 +1543,11 @@
 
         function toggleFullscreenCard(idx, btn) {
             const card = document.getElementById('card-' + idx);
-            const splitBtn = document.getElementById('split-btn-' + idx);
             const isFs = card.classList.toggle('fullscreen-mode');
             btn.classList.toggle('is-fs', isFs);
             btn.textContent = isFs ? '✖️ 退出全屏' : '🖥️ 全屏';
-            if (isFs) {
-                if (splitBtn) splitBtn.classList.remove('hidden');
-            } else {
-                if (card.classList.contains('split-mode')) {
-                    setSplitMode(idx, splitBtn, false);
-                }
-                if (splitBtn) splitBtn.classList.add('hidden');
-            }
             document.body.style.overflow = isFs ? 'hidden' : '';
-            setTimeout(() => syncCanvasSize(idx), 60);
-        }
-
-        function setSplitMode(idx, btn, enable) {
-            const card = document.getElementById('card-' + idx);
-            if (!card) return;
-            if (enable && !card.classList.contains('fullscreen-mode')) return;
-            const normalArea = document.getElementById('normal-area-' + idx);
-            const splitArea = document.getElementById('split-area-' + idx);
-            const splitRight = document.getElementById('split-right-' + idx);
-            const extras = document.getElementById('extras-' + idx);
-            card.classList.toggle('split-mode', enable);
-            if (btn) {
-                btn.classList.toggle('is-split', enable);
-                btn.textContent = enable ? '📄 返回单栏' : '📖 左右分屏';
-            }
-
-            if (enable) {
-                if (normalArea) normalArea.classList.add('hidden');
-                if (splitArea) splitArea.classList.remove('hidden');
-                if (splitRight && extras) splitRight.appendChild(extras);
-                if (window.MathJax && MathJax.typesetPromise && splitArea) {
-                    MathJax.typesetPromise([splitArea]).catch(() => {});
-                }
-                setTimeout(() => {
-                    syncCanvasSize('splitfig_' + idx);
-                    syncCanvasSize('splitpad_' + idx);
-                }, 60);
-            } else {
-                if (extras && card) card.appendChild(extras);
-                if (splitArea) splitArea.classList.add('hidden');
-                if (normalArea) normalArea.classList.remove('hidden');
-                setTimeout(() => syncCanvasSize(idx), 60);
-            }
-        }
-
-        function toggleSplitMode(idx, btn) {
-            const card = document.getElementById('card-' + idx);
-            if (!card) return;
-            setSplitMode(idx, btn, !card.classList.contains('split-mode'));
+            setTimeout(() => syncCanvasSize(idx), 50);
         }
 
         // === 悬浮“画中画”看图逻辑 ===
@@ -2035,11 +1844,8 @@
 
         function toggleScratchSpace(idx, btn) {
             const space = document.getElementById('space-' + idx);
-            if (!space) return;
-            const baseH = parseInt(space.dataset.base || '260', 10);
-            const tallH = parseInt(space.dataset.tall || '480', 10);
-            const isTall = space.style.height === (tallH + 'px');
-            space.style.height = (isTall ? baseH : tallH) + 'px';
+            const isTall = space.style.height === '480px';
+            space.style.height = isTall ? '260px' : '480px';
             setTimeout(() => syncCanvasSize(idx), 220);
         }
 

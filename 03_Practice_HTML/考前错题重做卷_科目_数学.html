@@ -176,14 +176,8 @@
         .q-err { background: #fee2e2; color: #b91c1c; }
         .q-date { background: #f1f5f9; color: #64748b; }
 
-        .header-actions {
+        .btn-fullscreen {
             margin-left: auto;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-        .btn-fullscreen, .btn-split {
             padding: 5px 10px;
             border-radius: 6px;
             border: 1px solid #cbd5e1;
@@ -197,47 +191,6 @@
             background: #1e3a5f;
             color: #fff;
             border-color: #1e3a5f;
-        }
-        .btn-split.is-split {
-            background: #0f766e;
-            color: #fff;
-            border-color: #0f766e;
-        }
-        /* 全屏双栏分屏（左题图 + 右草稿） */
-        .problem-card.fullscreen-mode.split-mode {
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-            height: 100dvh;
-            overflow: hidden;
-            padding: 12px 18px 14px 18px;
-        }
-        .problem-card.fullscreen-mode.split-mode .problem-header {
-            flex: 0 0 auto;
-        }
-        .split-work-area {
-            display: grid;
-            grid-template-columns: 44% 56%;
-            gap: 16px;
-            flex: 1 1 auto;
-            min-height: 0;
-            overflow: hidden;
-        }
-        .split-pane {
-            overflow-y: auto;
-            min-height: 0;
-            height: 100%;
-            padding-right: 4px;
-            -webkit-overflow-scrolling: touch;
-        }
-        .split-fig-space { height: 40px; }
-        .split-pad-space { height: 480px; }
-        @media (max-width: 767px) {
-            .split-work-area {
-                grid-template-columns: 1fr;
-                grid-template-rows: 42% 58%;
-                gap: 10px;
-            }
         }
         .btn-mastery {
             padding: 5px 12px;
@@ -389,37 +342,6 @@
             border-radius: 4px;
             font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
             font-size: 0.92em;
-        }
-        .problem-body.has-side-fig {
-            display: flex;
-            align-items: flex-start;
-            gap: 18px;
-        }
-        .problem-body.has-side-fig .q-text-col {
-            flex: 1 1 56%;
-            min-width: 0;
-        }
-        .problem-body.has-side-fig .q-fig-col {
-            flex: 0 0 40%;
-            max-width: 340px;
-        }
-        .problem-body.has-side-fig .q-fig-col .img-container {
-            margin: 4px 0;
-        }
-        .problem-body.has-side-fig .q-fig-col .img-container img {
-            max-width: 100%;
-            max-height: 290px;
-        }
-        @media (max-width: 680px) {
-            .problem-body.has-side-fig {
-                flex-direction: column;
-                gap: 8px;
-            }
-            .problem-body.has-side-fig .q-fig-col {
-                flex: none;
-                width: 100%;
-                max-width: 100%;
-            }
         }
         .img-container {
             text-align: center;
@@ -682,133 +604,69 @@
                 <span class="q-tag q-topic">等边三角形“手拉手”全等模型与“8字形”导角</span>
                 <span class="q-tag q-err">思路卡壳</span>
                 <span class="q-tag q-date">2026-12-06</span>
-                <div class="header-actions no-print">
-                    <button class="btn-split hidden" id="split-btn-1" onclick="toggleSplitMode(1, this)" title="左题图 + 右草稿双栏分屏">
-                        📖 左右分屏
-                    </button>
-                    <button class="btn-fullscreen" id="fs-btn-1" onclick="toggleFullscreenCard(1, this)" title="全屏沉浸作答">
-                        🖥️ 全屏
-                    </button>
-                    <button class="btn-mastery" onclick="toggleMastery('q_d132abd20a', this)" title="点击标记掌握状态">
-                        ⬜ 待复习
-                    </button>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(1, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_d132abd20a', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(1, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(1, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(1, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(1, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(1, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(1, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(1, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(1, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(1, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(1, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(1)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(1)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(1)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(1, this)" title="加高草稿区">↕️</button>
+                    <span class="tool-sep">|</span><button class="tool-btn pin-fig-btn" onclick="openPinFigure('../assets/20261206_math_q10_equilateral_handinhand.png', '第 1 题配图')" title="悬浮画中画看图（写步骤/看解析不丢图）">📌 浮窗</button>
                 </div>
             </div>
 
-            <!-- 普通/单栏手写工作区 -->
-            <div class="normal-work-area" id="normal-area-1">
-                <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
-                <div class="scratchpad-toolbar no-print">
-                    <span class="toolbar-label">✏️ 批注</span>
-                    <div class="toolbar-tools">
-                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(1, '#1e293b', this)" title="黑笔">⚫</button>
-                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(1, '#dc2626', this)" title="红笔">🔴</button>
-                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(1, '#2563eb', this)" title="蓝笔">🔵</button>
-                        <button class="tool-btn" onclick="setHighlighter(1, this)" title="荧光笔划重点">🖍️</button>
-                        <button class="tool-btn" onclick="setEraser(1, this)" title="整笔橡皮擦">🧹</button>
-                        <button class="tool-btn" onclick="setLassoErase(1, this)" title="画圈擦除">⭕</button>
-                        <button class="tool-btn" onclick="setLassoMove(1, this)" title="套索拖动挪位置">🧲</button>
-                        <span class="tool-sep">|</span>
-                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(1, 2.0, this)" title="细笔">细</button>
-                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(1, 3.2, this)" title="中笔">中</button>
-                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(1, 5.0, this)" title="粗笔">粗</button>
-                        <span class="tool-sep">|</span>
-                        <button class="tool-btn" onclick="undoCanvas(1)" title="撤销">↩️</button>
-                        <button class="tool-btn" onclick="redoCanvas(1)" title="重做">↪️</button>
-                        <button class="tool-btn" onclick="clearCanvas(1)" title="清空">🗑️</button>
-                        <button class="tool-btn" onclick="toggleScratchSpace(1, this)" title="加高草稿区">↕️</button>
-                        <span class="tool-sep">|</span><button class="tool-btn pin-fig-btn" onclick="openPinFigure('../assets/20261206_math_q10_equilateral_handinhand.png', '第 1 题配图')" title="悬浮画中画看图（写步骤/看解析不丢图）">📌 浮窗</button>
-                    </div>
-                </div>
-
-                <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
-                <div class="drawable-zone" id="zone-1">
-                    <div class="problem-body has-side-fig">
-                        <div class="q-text-col"><p>如图，点 $A, B, C$ 在一条直线上，$\triangle ABD$ 和 $\triangle BCE$ 是等边三角形，连接 $AE$，交 $BD$ 于点 $P$，连接 $CD$，分别交 $BE, AE$ 于点 $Q, M$，连接 $BM, PQ$，则 $\angle AMD$ 的度数为（  ）</p>
-<div class='spacer'></div>
-<p>A. $45^\circ$　　B. $60^\circ$　　C. $75^\circ$　　D. $90^\circ$</p></div><div class="q-fig-col"><div class="img-container"><img src="../assets/20261206_math_q10_equilateral_handinhand.png" /></div></div>
-                    </div>
-                    <div class="scratch-space" id="space-1"></div>
-                    <svg class="scratch-canvas no-print" id="canvas-1" data-id="q_d132abd20a"></svg>
-                </div>
-            </div>
-
-            <!-- 全屏双栏分屏工作区（左题图 + 右草稿与解析） -->
-            <div class="split-work-area hidden" id="split-area-1">
-                <div class="split-pane split-left">
-                    <div class="scratchpad-toolbar no-print">
-                        <span class="toolbar-label">📐 原题与配图</span>
-                        <div class="toolbar-tools">
-                            <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('splitfig_1', '#1e293b', this)" title="黑笔">⚫</button>
-                            <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('splitfig_1', '#dc2626', this)" title="红笔">🔴</button>
-                            <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('splitfig_1', '#2563eb', this)" title="蓝笔">🔵</button>
-                            <button class="tool-btn" onclick="setHighlighter('splitfig_1', this)" title="荧光笔">🖍️</button>
-                            <button class="tool-btn" onclick="setEraser('splitfig_1', this)" title="橡皮擦">🧹</button>
-                            <button class="tool-btn" onclick="setLassoErase('splitfig_1', this)" title="画圈擦除">⭕</button>
-                            <button class="tool-btn" onclick="undoCanvas('splitfig_1')" title="撤销">↩️</button>
-                            <button class="tool-btn" onclick="clearCanvas('splitfig_1')" title="清空">🗑️</button>
-                        </div>
-                    </div>
-                    <div class="drawable-zone split-fig-zone" id="zone-splitfig_1">
-                        <div class="problem-body">
-                            <p>如图，点 $A, B, C$ 在一条直线上，$\triangle ABD$ 和 $\triangle BCE$ 是等边三角形，连接 $AE$，交 $BD$ 于点 $P$，连接 $CD$，分别交 $BE, AE$ 于点 $Q, M$，连接 $BM, PQ$，则 $\angle AMD$ 的度数为（  ）</p>
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-1">
+                <div class="problem-body">
+                    <p>如图，点 $A, B, C$ 在一条直线上，$\triangle ABD$ 和 $\triangle BCE$ 是等边三角形，连接 $AE$，交 $BD$ 于点 $P$，连接 $CD$，分别交 $BE, AE$ 于点 $Q, M$，连接 $BM, PQ$，则 $\angle AMD$ 的度数为（  ）</p>
 <div class='spacer'></div>
 <p>A. $45^\circ$　　B. $60^\circ$　　C. $75^\circ$　　D. $90^\circ$</p>
 <div class='spacer'></div>
 <p><div class="img-container"><img src="../assets/20261206_math_q10_equilateral_handinhand.png" /></div></p>
-                        </div>
-                        <div class="scratch-space split-fig-space" id="space-splitfig_1" data-base="40" data-tall="160"></div>
-                        <svg class="scratch-canvas no-print" id="canvas-splitfig_1" data-id="q_d132abd20a_splitfig"></svg>
-                    </div>
                 </div>
-                <div class="split-pane split-right" id="split-right-1">
-                    <div class="scratchpad-toolbar no-print">
-                        <span class="toolbar-label">📝 独立草稿纸</span>
-                        <div class="toolbar-tools">
-                            <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('splitpad_1', '#1e293b', this)" title="黑笔">⚫</button>
-                            <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('splitpad_1', '#dc2626', this)" title="红笔">🔴</button>
-                            <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('splitpad_1', '#2563eb', this)" title="蓝笔">🔵</button>
-                            <button class="tool-btn" onclick="setHighlighter('splitpad_1', this)" title="荧光笔">🖍️</button>
-                            <button class="tool-btn" onclick="setEraser('splitpad_1', this)" title="整笔橡皮擦">🧹</button>
-                            <button class="tool-btn" onclick="setLassoErase('splitpad_1', this)" title="画圈擦除">⭕</button>
-                            <button class="tool-btn" onclick="setLassoMove('splitpad_1', this)" title="套索拖动挪位置">🧲</button>
-                            <span class="tool-sep">|</span>
-                            <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('splitpad_1', 2.0, this)" title="细笔">细</button>
-                            <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('splitpad_1', 3.2, this)" title="中笔">中</button>
-                            <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('splitpad_1', 5.0, this)" title="粗笔">粗</button>
-                            <span class="tool-sep">|</span>
-                            <button class="tool-btn" onclick="undoCanvas('splitpad_1')" title="撤销">↩️</button>
-                            <button class="tool-btn" onclick="redoCanvas('splitpad_1')" title="重做">↪️</button>
-                            <button class="tool-btn" onclick="clearCanvas('splitpad_1')" title="清空">🗑️</button>
-                            <button class="tool-btn" onclick="toggleScratchSpace('splitpad_1', this)" title="加高草稿纸">↕️</button>
-                        </div>
-                    </div>
-                    <div class="drawable-zone split-pad-zone" id="zone-splitpad_1">
-                        <div class="scratch-space split-pad-space" id="space-splitpad_1" data-base="480" data-tall="920"></div>
-                        <svg class="scratch-canvas no-print" id="canvas-splitpad_1" data-id="q_d132abd20a_splitpad"></svg>
-                    </div>
-                </div>
+                <div class="scratch-space" id="space-1"></div>
+                <svg class="scratch-canvas no-print" id="canvas-1" data-id="q_d132abd20a"></svg>
             </div>
 
-            <div class="card-extras" id="extras-1">
-                <!-- 交互操作按钮 -->
-                <div class="action-bar no-print">
-                    <button class="btn btn-primary" onclick="toggleSolution(1, this)">👁️ 查看错因与解析</button>
-                    <button class="btn btn-accent" onclick="toggleVariation(1, this)">🔥 做一道变式题</button>
-                </div>
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" onclick="toggleSolution(1, this)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(1, this)">🔥 做一道变式题</button>
+            </div>
 
-                <!-- 默认隐藏的解析与诊断区 -->
-                <div class="solution-panel hidden" id="sol-1">
-                    <div class="solution-section">
-                        <div class="sec-title error-title">【错因复盘】</div>
-                        <div class="sec-content"><p>从原图痕迹来看，题号被重点圈出，但图形上没有任何角标或辅助全等标记，说明未能快速建立<strong>“手拉手”全等模型（$\triangle ABE \cong \triangle DBC$）</strong>与<strong>“8字形”导角</strong>的反射弧，面对多条交线（$BM, PQ$ 等干扰线段）容易被图形复杂度吓住。</p></div>
+            <!-- 默认隐藏的解析与诊断区 -->
+            <div class="solution-panel hidden" id="sol-1">
+                <div class="solution-section">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>从原图痕迹来看，题号被重点圈出，但图形上没有任何角标或辅助全等标记，说明未能快速建立<strong>“手拉手”全等模型（$\triangle ABE \cong \triangle DBC$）</strong>与<strong>“8字形”导角</strong>的反射弧，面对多条交线（$BM, PQ$ 等干扰线段）容易被图形复杂度吓住。</p></div>
+                </div>
+                <div class="solution-section">
+                    <div class="sec-title sol-title">
+                        <span>【标准解析】</span>
+                        <button class="btn-mini-pin no-print" onclick="openPinFigure('../assets/20261206_math_q10_equilateral_handinhand.png', '第 1 题配图')">📌 浮窗对照原图</button>
                     </div>
-                    <div class="solution-section">
-                        <div class="sec-title sol-title">
-                            <span>【标准解析】</span>
-                            <button class="btn-mini-pin no-print" onclick="openPinFigure('../assets/20261206_math_q10_equilateral_handinhand.png', '第 1 题配图')">📌 浮窗对照原图</button>
-                        </div>
-                        <div class="sec-content"><p>1. <strong>利用等边三角形性质证“手拉手”全等</strong>：</p>
+                    <div class="sec-content"><p>1. <strong>利用等边三角形性质证“手拉手”全等</strong>：</p>
 <li>$\because \triangle ABD$ 和 $\triangle BCE$ 是等边三角形，</li>
 <li>$\therefore AB = DB$，$BE = BC$，$\angle ABD = \angle CBE = 60^\circ$。</li>
 <li>又 $\because$ 点 $A, B, C$ 共线，$\therefore \angle DBE = 180^\circ - 60^\circ - 60^\circ = 60^\circ$。</li>
@@ -824,15 +682,15 @@
 <li>即 <strong>$\angle AMD = 60^\circ$</strong>。</li>
 <div class='spacer'></div>
 <p><strong>答案</strong>：<strong>B</strong></p></div>
-                    </div>
-                    <div class="solution-section">
-                        <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
-                        <div class="sec-content"><li><strong>共顶点等边“手拉手”必出四大结论</strong>：① 拉手线相等（$AE = CD$）；② <strong>拉手线夹角等于旋转角 $60^\circ$</strong>（$\angle AMD = 60^\circ$，$\angle AMC = 120^\circ$）；③ 交点连线平分夹角（$BM$ 平分 $\angle AMC$）；④ $\triangle BPQ$ 是等边三角形且 $PQ \parallel AC$。</li>
-<li><strong>破题信号</strong>：看到“共顶点、双等边”直接忽略多余干扰线，秒杀拉手线夹角 $= 60^\circ$（或 $120^\circ$，视锐角/钝角位置而定）。</li></div>
-                    </div>
                 </div>
+                <div class="solution-section">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><li><strong>共顶点等边“手拉手”必出四大结论</strong>：① 拉手线相等（$AE = CD$）；② <strong>拉手线夹角等于旋转角 $60^\circ$</strong>（$\angle AMD = 60^\circ$，$\angle AMC = 120^\circ$）；③ 交点连线平分夹角（$BM$ 平分 $\angle AMC$）；④ $\triangle BPQ$ 是等边三角形且 $PQ \parallel AC$。</li>
+<li><strong>破题信号</strong>：看到“共顶点、双等边”直接忽略多余干扰线，秒杀拉手线夹角 $= 60^\circ$（或 $120^\circ$，视锐角/钝角位置而定）。</li></div>
+                </div>
+            </div>
 
-                
+            
             <div class="var-panel hidden" id="var-1">
                 <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
                 <div class="scratchpad-toolbar no-print">
@@ -875,7 +733,6 @@
                 
             </div>
             
-            </div>
         </div>
         
         <div class="problem-card" id="card-2" data-idx="2" data-id="q_a971ad1bfc" data-subject="数学" data-error="思路卡壳 / 计算失误">
@@ -885,130 +742,68 @@
                 <span class="q-tag q-topic">等腰三角形（30°-30°-120°）与平面直角坐标系规律探究</span>
                 <span class="q-tag q-err">思路卡壳 / 计算失误</span>
                 <span class="q-tag q-date">2026-12-06</span>
-                <div class="header-actions no-print">
-                    <button class="btn-split hidden" id="split-btn-2" onclick="toggleSplitMode(2, this)" title="左题图 + 右草稿双栏分屏">
-                        📖 左右分屏
-                    </button>
-                    <button class="btn-fullscreen" id="fs-btn-2" onclick="toggleFullscreenCard(2, this)" title="全屏沉浸作答">
-                        🖥️ 全屏
-                    </button>
-                    <button class="btn-mastery" onclick="toggleMastery('q_a971ad1bfc', this)" title="点击标记掌握状态">
-                        ⬜ 待复习
-                    </button>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(2, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_a971ad1bfc', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(2, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(2, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(2, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(2, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(2, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(2, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(2, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(2, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(2, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(2, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(2)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(2)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(2)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(2, this)" title="加高草稿区">↕️</button>
+                    <span class="tool-sep">|</span><button class="tool-btn pin-fig-btn" onclick="openPinFigure('../assets/20261206_math_q15_friendly_triangle.png', '第 2 题配图')" title="悬浮画中画看图（写步骤/看解析不丢图）">📌 浮窗</button>
                 </div>
             </div>
 
-            <!-- 普通/单栏手写工作区 -->
-            <div class="normal-work-area" id="normal-area-2">
-                <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
-                <div class="scratchpad-toolbar no-print">
-                    <span class="toolbar-label">✏️ 批注</span>
-                    <div class="toolbar-tools">
-                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(2, '#1e293b', this)" title="黑笔">⚫</button>
-                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(2, '#dc2626', this)" title="红笔">🔴</button>
-                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(2, '#2563eb', this)" title="蓝笔">🔵</button>
-                        <button class="tool-btn" onclick="setHighlighter(2, this)" title="荧光笔划重点">🖍️</button>
-                        <button class="tool-btn" onclick="setEraser(2, this)" title="整笔橡皮擦">🧹</button>
-                        <button class="tool-btn" onclick="setLassoErase(2, this)" title="画圈擦除">⭕</button>
-                        <button class="tool-btn" onclick="setLassoMove(2, this)" title="套索拖动挪位置">🧲</button>
-                        <span class="tool-sep">|</span>
-                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(2, 2.0, this)" title="细笔">细</button>
-                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(2, 3.2, this)" title="中笔">中</button>
-                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(2, 5.0, this)" title="粗笔">粗</button>
-                        <span class="tool-sep">|</span>
-                        <button class="tool-btn" onclick="undoCanvas(2)" title="撤销">↩️</button>
-                        <button class="tool-btn" onclick="redoCanvas(2)" title="重做">↪️</button>
-                        <button class="tool-btn" onclick="clearCanvas(2)" title="清空">🗑️</button>
-                        <button class="tool-btn" onclick="toggleScratchSpace(2, this)" title="加高草稿区">↕️</button>
-                        <span class="tool-sep">|</span><button class="tool-btn pin-fig-btn" onclick="openPinFigure('../assets/20261206_math_q15_friendly_triangle.png', '第 2 题配图')" title="悬浮画中画看图（写步骤/看解析不丢图）">📌 浮窗</button>
-                    </div>
-                </div>
-
-                <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
-                <div class="drawable-zone" id="zone-2">
-                    <div class="problem-body has-side-fig">
-                        <div class="q-text-col"><p>数学活动课上，同学们把底角为 $30^\circ$ 的等腰三角形称为“友好三角形”，并利用“友好三角形”进行规律探究。如图，在平面直角坐标系中，点 $A_1$ 在经过原点的直线 $l$ 上，$OA_1 = 1$，点 $B_1$ 在 $x$ 轴正半轴上，$\triangle A_1OB_1$ 是以 $OB_1$ 为底边的“友好三角形”，以 $A_1B_1$ 为底边向右作“友好三角形” $\triangle A_1B_1C_1$；过点 $C_1$ 作 $A_1B_1$ 的平行线，分别交直线 $l$ 和 $x$ 轴正半轴于点 $A_2, B_2$，以 $A_2B_2$ 为底边向右作“友好三角形” $\triangle A_2B_2C_2$；过点 $C_2$ 作 $A_2B_2$ 的平行线，分别交直线 $l$ 和 $x$ 轴正半轴于点 $A_3, B_3$，以 $A_3B_3$ 为底边向右作“友好三角形” $\triangle A_3B_3C_3$……按此规律，点 $C_{2026}$ 的纵坐标为________。</p></div><div class="q-fig-col"><div class="img-container"><img src="../assets/20261206_math_q15_friendly_triangle.png" /></div></div>
-                    </div>
-                    <div class="scratch-space" id="space-2"></div>
-                    <svg class="scratch-canvas no-print" id="canvas-2" data-id="q_a971ad1bfc"></svg>
-                </div>
-            </div>
-
-            <!-- 全屏双栏分屏工作区（左题图 + 右草稿与解析） -->
-            <div class="split-work-area hidden" id="split-area-2">
-                <div class="split-pane split-left">
-                    <div class="scratchpad-toolbar no-print">
-                        <span class="toolbar-label">📐 原题与配图</span>
-                        <div class="toolbar-tools">
-                            <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('splitfig_2', '#1e293b', this)" title="黑笔">⚫</button>
-                            <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('splitfig_2', '#dc2626', this)" title="红笔">🔴</button>
-                            <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('splitfig_2', '#2563eb', this)" title="蓝笔">🔵</button>
-                            <button class="tool-btn" onclick="setHighlighter('splitfig_2', this)" title="荧光笔">🖍️</button>
-                            <button class="tool-btn" onclick="setEraser('splitfig_2', this)" title="橡皮擦">🧹</button>
-                            <button class="tool-btn" onclick="setLassoErase('splitfig_2', this)" title="画圈擦除">⭕</button>
-                            <button class="tool-btn" onclick="undoCanvas('splitfig_2')" title="撤销">↩️</button>
-                            <button class="tool-btn" onclick="clearCanvas('splitfig_2')" title="清空">🗑️</button>
-                        </div>
-                    </div>
-                    <div class="drawable-zone split-fig-zone" id="zone-splitfig_2">
-                        <div class="problem-body">
-                            <p>数学活动课上，同学们把底角为 $30^\circ$ 的等腰三角形称为“友好三角形”，并利用“友好三角形”进行规律探究。如图，在平面直角坐标系中，点 $A_1$ 在经过原点的直线 $l$ 上，$OA_1 = 1$，点 $B_1$ 在 $x$ 轴正半轴上，$\triangle A_1OB_1$ 是以 $OB_1$ 为底边的“友好三角形”，以 $A_1B_1$ 为底边向右作“友好三角形” $\triangle A_1B_1C_1$；过点 $C_1$ 作 $A_1B_1$ 的平行线，分别交直线 $l$ 和 $x$ 轴正半轴于点 $A_2, B_2$，以 $A_2B_2$ 为底边向右作“友好三角形” $\triangle A_2B_2C_2$；过点 $C_2$ 作 $A_2B_2$ 的平行线，分别交直线 $l$ 和 $x$ 轴正半轴于点 $A_3, B_3$，以 $A_3B_3$ 为底边向右作“友好三角形” $\triangle A_3B_3C_3$……按此规律，点 $C_{2026}$ 的纵坐标为________。</p>
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-2">
+                <div class="problem-body">
+                    <p>数学活动课上，同学们把底角为 $30^\circ$ 的等腰三角形称为“友好三角形”，并利用“友好三角形”进行规律探究。如图，在平面直角坐标系中，点 $A_1$ 在经过原点的直线 $l$ 上，$OA_1 = 1$，点 $B_1$ 在 $x$ 轴正半轴上，$\triangle A_1OB_1$ 是以 $OB_1$ 为底边的“友好三角形”，以 $A_1B_1$ 为底边向右作“友好三角形” $\triangle A_1B_1C_1$；过点 $C_1$ 作 $A_1B_1$ 的平行线，分别交直线 $l$ 和 $x$ 轴正半轴于点 $A_2, B_2$，以 $A_2B_2$ 为底边向右作“友好三角形” $\triangle A_2B_2C_2$；过点 $C_2$ 作 $A_2B_2$ 的平行线，分别交直线 $l$ 和 $x$ 轴正半轴于点 $A_3, B_3$，以 $A_3B_3$ 为底边向右作“友好三角形” $\triangle A_3B_3C_3$……按此规律，点 $C_{2026}$ 的纵坐标为________。</p>
 <div class='spacer'></div>
 <p><div class="img-container"><img src="../assets/20261206_math_q15_friendly_triangle.png" /></div></p>
-                        </div>
-                        <div class="scratch-space split-fig-space" id="space-splitfig_2" data-base="40" data-tall="160"></div>
-                        <svg class="scratch-canvas no-print" id="canvas-splitfig_2" data-id="q_a971ad1bfc_splitfig"></svg>
-                    </div>
                 </div>
-                <div class="split-pane split-right" id="split-right-2">
-                    <div class="scratchpad-toolbar no-print">
-                        <span class="toolbar-label">📝 独立草稿纸</span>
-                        <div class="toolbar-tools">
-                            <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('splitpad_2', '#1e293b', this)" title="黑笔">⚫</button>
-                            <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('splitpad_2', '#dc2626', this)" title="红笔">🔴</button>
-                            <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('splitpad_2', '#2563eb', this)" title="蓝笔">🔵</button>
-                            <button class="tool-btn" onclick="setHighlighter('splitpad_2', this)" title="荧光笔">🖍️</button>
-                            <button class="tool-btn" onclick="setEraser('splitpad_2', this)" title="整笔橡皮擦">🧹</button>
-                            <button class="tool-btn" onclick="setLassoErase('splitpad_2', this)" title="画圈擦除">⭕</button>
-                            <button class="tool-btn" onclick="setLassoMove('splitpad_2', this)" title="套索拖动挪位置">🧲</button>
-                            <span class="tool-sep">|</span>
-                            <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('splitpad_2', 2.0, this)" title="细笔">细</button>
-                            <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('splitpad_2', 3.2, this)" title="中笔">中</button>
-                            <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('splitpad_2', 5.0, this)" title="粗笔">粗</button>
-                            <span class="tool-sep">|</span>
-                            <button class="tool-btn" onclick="undoCanvas('splitpad_2')" title="撤销">↩️</button>
-                            <button class="tool-btn" onclick="redoCanvas('splitpad_2')" title="重做">↪️</button>
-                            <button class="tool-btn" onclick="clearCanvas('splitpad_2')" title="清空">🗑️</button>
-                            <button class="tool-btn" onclick="toggleScratchSpace('splitpad_2', this)" title="加高草稿纸">↕️</button>
-                        </div>
-                    </div>
-                    <div class="drawable-zone split-pad-zone" id="zone-splitpad_2">
-                        <div class="scratch-space split-pad-space" id="space-splitpad_2" data-base="480" data-tall="920"></div>
-                        <svg class="scratch-canvas no-print" id="canvas-splitpad_2" data-id="q_a971ad1bfc_splitpad"></svg>
-                    </div>
-                </div>
+                <div class="scratch-space" id="space-2"></div>
+                <svg class="scratch-canvas no-print" id="canvas-2" data-id="q_a971ad1bfc"></svg>
             </div>
 
-            <div class="card-extras" id="extras-2">
-                <!-- 交互操作按钮 -->
-                <div class="action-bar no-print">
-                    <button class="btn btn-primary" onclick="toggleSolution(2, this)">👁️ 查看错因与解析</button>
-                    <button class="btn btn-accent" onclick="toggleVariation(2, this)">🔥 做一道变式题</button>
-                </div>
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" onclick="toggleSolution(2, this)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(2, this)">🔥 做一道变式题</button>
+            </div>
 
-                <!-- 默认隐藏的解析与诊断区 -->
-                <div class="solution-panel hidden" id="sol-2">
-                    <div class="solution-section">
-                        <div class="sec-title error-title">【错因复盘】</div>
-                        <div class="sec-content"><p>1. <strong>未发现关键平行关系</strong>：没有通过角度计算推出 <strong>$A_1C_1 \parallel x$ 轴</strong>，导致求 $C_1$ 纵坐标和后续递推时绕远路；</p>
+            <!-- 默认隐藏的解析与诊断区 -->
+            <div class="solution-panel hidden" id="sol-2">
+                <div class="solution-section">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>1. <strong>未发现关键平行关系</strong>：没有通过角度计算推出 <strong>$A_1C_1 \parallel x$ 轴</strong>，导致求 $C_1$ 纵坐标和后续递推时绕远路；</p>
 <p>2. <strong>公比与指数易出错</strong>：在构造相似或平行四边形求相邻两级缩放比 $\frac{4}{3}$ 时容易算错，且容易把第 $n$ 项的指数写成 $n$ 而不是 $n - 1$（第 $2026$ 项对应指数 $2025$）。</p></div>
+                </div>
+                <div class="solution-section">
+                    <div class="sec-title sol-title">
+                        <span>【标准解析】</span>
+                        <button class="btn-mini-pin no-print" onclick="openPinFigure('../assets/20261206_math_q15_friendly_triangle.png', '第 2 题配图')">📌 浮窗对照原图</button>
                     </div>
-                    <div class="solution-section">
-                        <div class="sec-title sol-title">
-                            <span>【标准解析】</span>
-                            <button class="btn-mini-pin no-print" onclick="openPinFigure('../assets/20261206_math_q15_friendly_triangle.png', '第 2 题配图')">📌 浮窗对照原图</button>
-                        </div>
-                        <div class="sec-content"><p>1. <strong>求第 1 级点 $A_1, B_1, C_1$ 的坐标与关键平行关系</strong>：</p>
+                    <div class="sec-content"><p>1. <strong>求第 1 级点 $A_1, B_1, C_1$ 的坐标与关键平行关系</strong>：</p>
 <li>在“友好三角形” $\triangle A_1OB_1$ 中，$OA_1 = A_1B_1 = 1$，$\angle A_1OB_1 = \angle A_1B_1O = 30^\circ$。</li>
 <li>过 $A_1$ 作 $x$ 轴垂线，在含 $30^\circ$ 的直角三角形中，得 $A_1$ 的纵坐标 <strong>$y_{A_1} = OA_1 \cdot \sin 30^\circ = \frac{1}{2}$</strong>，底边 <strong>$OB_1 = 2 \times \frac{\sqrt{3}}{2} = \sqrt{3}$</strong>。</li>
 <li>在“友好三角形” $\triangle A_1B_1C_1$ 中，底角 $\angle C_1B_1A_1 = \angle C_1A_1B_1 = 30^\circ$。</li>
@@ -1026,15 +821,15 @@
 <p>$$y_{C_{2026}} = \frac{1}{2} \times \left(\frac{4}{3}\right)^{2025} \quad \left(\text{或写成 } \frac{2^{4049}}{3^{2025}}\right)$$</p>
 <div class='spacer'></div>
 <p><strong>答案</strong>：<strong>$\frac{1}{2} \times \left(\frac{4}{3}\right)^{2025}$</strong>（或 $\frac{2^{4049}}{3^{2025}}$）</p></div>
-                    </div>
-                    <div class="solution-section">
-                        <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
-                        <div class="sec-content"><li><strong>几何规律探究三步法</strong>：① <strong>算首项</strong>（标出第 1 级坐标与隐藏平行/垂直关系）；② <strong>求公比</strong>（用相似或平行四边形算出第 2 级与第 1 级的比例 $k$）；③ <strong>验指数</strong>（代入 $n=1, 2$ 验证 $n-1$ 还是 $n$，绝不写偏 1 位）。</li>
-<li><strong>$30^\circ\text{-}30^\circ\text{-}120^\circ$ 黄金比例</strong>：腰 : 腰 : 底 $= 1 : 1 : \sqrt{3}$，高 $= \frac{1}{2}\text{腰}$。</li></div>
-                    </div>
                 </div>
+                <div class="solution-section">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><li><strong>几何规律探究三步法</strong>：① <strong>算首项</strong>（标出第 1 级坐标与隐藏平行/垂直关系）；② <strong>求公比</strong>（用相似或平行四边形算出第 2 级与第 1 级的比例 $k$）；③ <strong>验指数</strong>（代入 $n=1, 2$ 验证 $n-1$ 还是 $n$，绝不写偏 1 位）。</li>
+<li><strong>$30^\circ\text{-}30^\circ\text{-}120^\circ$ 黄金比例</strong>：腰 : 腰 : 底 $= 1 : 1 : \sqrt{3}$，高 $= \frac{1}{2}\text{腰}$。</li></div>
+                </div>
+            </div>
 
-                
+            
             <div class="var-panel hidden" id="var-2">
                 <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
                 <div class="scratchpad-toolbar no-print">
@@ -1074,7 +869,6 @@
                 
             </div>
             
-            </div>
         </div>
         
         <div class="problem-card" id="card-3" data-idx="3" data-id="q_60844da535" data-subject="数学" data-error="思路卡壳 / 审题遗漏">
@@ -1084,80 +878,42 @@
                 <span class="q-tag q-topic">一次函数解析式、面积比动点与等腰三角形存在性（两圆一线）</span>
                 <span class="q-tag q-err">思路卡壳 / 审题遗漏</span>
                 <span class="q-tag q-date">2026-12-06</span>
-                <div class="header-actions no-print">
-                    <button class="btn-split hidden" id="split-btn-3" onclick="toggleSplitMode(3, this)" title="左题图 + 右草稿双栏分屏">
-                        📖 左右分屏
-                    </button>
-                    <button class="btn-fullscreen" id="fs-btn-3" onclick="toggleFullscreenCard(3, this)" title="全屏沉浸作答">
-                        🖥️ 全屏
-                    </button>
-                    <button class="btn-mastery" onclick="toggleMastery('q_60844da535', this)" title="点击标记掌握状态">
-                        ⬜ 待复习
-                    </button>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(3, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_60844da535', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(3, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(3, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(3, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(3, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(3, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(3, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(3, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(3, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(3, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(3, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(3)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(3)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(3)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(3, this)" title="加高草稿区">↕️</button>
+                    <span class="tool-sep">|</span><button class="tool-btn pin-fig-btn" onclick="openPinFigure('../assets/20261206_math_q21_linear_func_iso.png', '第 3 题配图')" title="悬浮画中画看图（写步骤/看解析不丢图）">📌 浮窗</button>
                 </div>
             </div>
 
-            <!-- 普通/单栏手写工作区 -->
-            <div class="normal-work-area" id="normal-area-3">
-                <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
-                <div class="scratchpad-toolbar no-print">
-                    <span class="toolbar-label">✏️ 批注</span>
-                    <div class="toolbar-tools">
-                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(3, '#1e293b', this)" title="黑笔">⚫</button>
-                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(3, '#dc2626', this)" title="红笔">🔴</button>
-                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(3, '#2563eb', this)" title="蓝笔">🔵</button>
-                        <button class="tool-btn" onclick="setHighlighter(3, this)" title="荧光笔划重点">🖍️</button>
-                        <button class="tool-btn" onclick="setEraser(3, this)" title="整笔橡皮擦">🧹</button>
-                        <button class="tool-btn" onclick="setLassoErase(3, this)" title="画圈擦除">⭕</button>
-                        <button class="tool-btn" onclick="setLassoMove(3, this)" title="套索拖动挪位置">🧲</button>
-                        <span class="tool-sep">|</span>
-                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(3, 2.0, this)" title="细笔">细</button>
-                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(3, 3.2, this)" title="中笔">中</button>
-                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(3, 5.0, this)" title="粗笔">粗</button>
-                        <span class="tool-sep">|</span>
-                        <button class="tool-btn" onclick="undoCanvas(3)" title="撤销">↩️</button>
-                        <button class="tool-btn" onclick="redoCanvas(3)" title="重做">↪️</button>
-                        <button class="tool-btn" onclick="clearCanvas(3)" title="清空">🗑️</button>
-                        <button class="tool-btn" onclick="toggleScratchSpace(3, this)" title="加高草稿区">↕️</button>
-                        <span class="tool-sep">|</span><button class="tool-btn pin-fig-btn" onclick="openPinFigure('../assets/20261206_math_q21_linear_func_iso.png', '第 3 题配图')" title="悬浮画中画看图（写步骤/看解析不丢图）">📌 浮窗</button>
-                    </div>
-                </div>
-
-                <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
-                <div class="drawable-zone" id="zone-3">
-                    <div class="problem-body has-side-fig">
-                        <div class="q-text-col"><p>如图，在平面直角坐标系中，过点 $A(0, 6)$ 的直线 $AB$ 与直线 $OC$ 相交于点 $C(2, 4)$，动点 $P$ 沿路线 $O \to C \to B$ 运动。</p>
-<div class='spacer'></div>
-<p>（1）求直线 $AB$ 的解析式；</p>
-<div class='spacer'></div>
-<p>（2）当 $\triangle OPB$ 的面积是 $\triangle OBC$ 的面积的 $\frac{1}{4}$ 时，求出这时点 $P$ 的坐标；</p>
-<div class='spacer'></div>
-<p>（3）是否存在点 $P$，使 $\triangle OBP$ 是等腰三角形？若存在，直接写出点 $P$ 的坐标，若不存在，请说明理由。</p></div><div class="q-fig-col"><div class="img-container"><img src="../assets/20261206_math_q21_linear_func_iso.png" /></div></div>
-                    </div>
-                    <div class="scratch-space" id="space-3"></div>
-                    <svg class="scratch-canvas no-print" id="canvas-3" data-id="q_60844da535"></svg>
-                </div>
-            </div>
-
-            <!-- 全屏双栏分屏工作区（左题图 + 右草稿与解析） -->
-            <div class="split-work-area hidden" id="split-area-3">
-                <div class="split-pane split-left">
-                    <div class="scratchpad-toolbar no-print">
-                        <span class="toolbar-label">📐 原题与配图</span>
-                        <div class="toolbar-tools">
-                            <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('splitfig_3', '#1e293b', this)" title="黑笔">⚫</button>
-                            <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('splitfig_3', '#dc2626', this)" title="红笔">🔴</button>
-                            <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('splitfig_3', '#2563eb', this)" title="蓝笔">🔵</button>
-                            <button class="tool-btn" onclick="setHighlighter('splitfig_3', this)" title="荧光笔">🖍️</button>
-                            <button class="tool-btn" onclick="setEraser('splitfig_3', this)" title="橡皮擦">🧹</button>
-                            <button class="tool-btn" onclick="setLassoErase('splitfig_3', this)" title="画圈擦除">⭕</button>
-                            <button class="tool-btn" onclick="undoCanvas('splitfig_3')" title="撤销">↩️</button>
-                            <button class="tool-btn" onclick="clearCanvas('splitfig_3')" title="清空">🗑️</button>
-                        </div>
-                    </div>
-                    <div class="drawable-zone split-fig-zone" id="zone-splitfig_3">
-                        <div class="problem-body">
-                            <p>如图，在平面直角坐标系中，过点 $A(0, 6)$ 的直线 $AB$ 与直线 $OC$ 相交于点 $C(2, 4)$，动点 $P$ 沿路线 $O \to C \to B$ 运动。</p>
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-3">
+                <div class="problem-body">
+                    <p>如图，在平面直角坐标系中，过点 $A(0, 6)$ 的直线 $AB$ 与直线 $OC$ 相交于点 $C(2, 4)$，动点 $P$ 沿路线 $O \to C \to B$ 运动。</p>
 <div class='spacer'></div>
 <p>（1）求直线 $AB$ 的解析式；</p>
 <div class='spacer'></div>
@@ -1166,59 +922,29 @@
 <p>（3）是否存在点 $P$，使 $\triangle OBP$ 是等腰三角形？若存在，直接写出点 $P$ 的坐标，若不存在，请说明理由。</p>
 <div class='spacer'></div>
 <p><div class="img-container"><img src="../assets/20261206_math_q21_linear_func_iso.png" /></div></p>
-                        </div>
-                        <div class="scratch-space split-fig-space" id="space-splitfig_3" data-base="40" data-tall="160"></div>
-                        <svg class="scratch-canvas no-print" id="canvas-splitfig_3" data-id="q_60844da535_splitfig"></svg>
-                    </div>
                 </div>
-                <div class="split-pane split-right" id="split-right-3">
-                    <div class="scratchpad-toolbar no-print">
-                        <span class="toolbar-label">📝 独立草稿纸</span>
-                        <div class="toolbar-tools">
-                            <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('splitpad_3', '#1e293b', this)" title="黑笔">⚫</button>
-                            <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('splitpad_3', '#dc2626', this)" title="红笔">🔴</button>
-                            <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('splitpad_3', '#2563eb', this)" title="蓝笔">🔵</button>
-                            <button class="tool-btn" onclick="setHighlighter('splitpad_3', this)" title="荧光笔">🖍️</button>
-                            <button class="tool-btn" onclick="setEraser('splitpad_3', this)" title="整笔橡皮擦">🧹</button>
-                            <button class="tool-btn" onclick="setLassoErase('splitpad_3', this)" title="画圈擦除">⭕</button>
-                            <button class="tool-btn" onclick="setLassoMove('splitpad_3', this)" title="套索拖动挪位置">🧲</button>
-                            <span class="tool-sep">|</span>
-                            <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('splitpad_3', 2.0, this)" title="细笔">细</button>
-                            <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('splitpad_3', 3.2, this)" title="中笔">中</button>
-                            <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('splitpad_3', 5.0, this)" title="粗笔">粗</button>
-                            <span class="tool-sep">|</span>
-                            <button class="tool-btn" onclick="undoCanvas('splitpad_3')" title="撤销">↩️</button>
-                            <button class="tool-btn" onclick="redoCanvas('splitpad_3')" title="重做">↪️</button>
-                            <button class="tool-btn" onclick="clearCanvas('splitpad_3')" title="清空">🗑️</button>
-                            <button class="tool-btn" onclick="toggleScratchSpace('splitpad_3', this)" title="加高草稿纸">↕️</button>
-                        </div>
-                    </div>
-                    <div class="drawable-zone split-pad-zone" id="zone-splitpad_3">
-                        <div class="scratch-space split-pad-space" id="space-splitpad_3" data-base="480" data-tall="920"></div>
-                        <svg class="scratch-canvas no-print" id="canvas-splitpad_3" data-id="q_60844da535_splitpad"></svg>
-                    </div>
-                </div>
+                <div class="scratch-space" id="space-3"></div>
+                <svg class="scratch-canvas no-print" id="canvas-3" data-id="q_60844da535"></svg>
             </div>
 
-            <div class="card-extras" id="extras-3">
-                <!-- 交互操作按钮 -->
-                <div class="action-bar no-print">
-                    <button class="btn btn-primary" onclick="toggleSolution(3, this)">👁️ 查看错因与解析</button>
-                    <button class="btn btn-accent" onclick="toggleVariation(3, this)">🔥 做一道变式题</button>
-                </div>
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" onclick="toggleSolution(3, this)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(3, this)">🔥 做一道变式题</button>
+            </div>
 
-                <!-- 默认隐藏的解析与诊断区 -->
-                <div class="solution-panel hidden" id="sol-3">
-                    <div class="solution-section">
-                        <div class="sec-title error-title">【错因复盘】</div>
-                        <div class="sec-content"><p>从原图作答痕迹来看，学生第（1）（2）问思路清晰、计算完全正确，准确求出了 $y = -x + 6$ 及 $P\left(\frac{1}{2}, 1\right)$、$P(5, 1)$；但<strong>第（3）问完全空白</strong>，说明面对“折线动点上的等腰三角形存在性”问题时，缺乏系统的<strong>“两圆一线”分类讨论</strong>工具，且容易漏掉<strong>检验动点是否落在线段范围内（防增根）</strong>这一关键步骤。</p></div>
+            <!-- 默认隐藏的解析与诊断区 -->
+            <div class="solution-panel hidden" id="sol-3">
+                <div class="solution-section">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>从原图作答痕迹来看，学生第（1）（2）问思路清晰、计算完全正确，准确求出了 $y = -x + 6$ 及 $P\left(\frac{1}{2}, 1\right)$、$P(5, 1)$；但<strong>第（3）问完全空白</strong>，说明面对“折线动点上的等腰三角形存在性”问题时，缺乏系统的<strong>“两圆一线”分类讨论</strong>工具，且容易漏掉<strong>检验动点是否落在线段范围内（防增根）</strong>这一关键步骤。</p></div>
+                </div>
+                <div class="solution-section">
+                    <div class="sec-title sol-title">
+                        <span>【标准解析】</span>
+                        <button class="btn-mini-pin no-print" onclick="openPinFigure('../assets/20261206_math_q21_linear_func_iso.png', '第 3 题配图')">📌 浮窗对照原图</button>
                     </div>
-                    <div class="solution-section">
-                        <div class="sec-title sol-title">
-                            <span>【标准解析】</span>
-                            <button class="btn-mini-pin no-print" onclick="openPinFigure('../assets/20261206_math_q21_linear_func_iso.png', '第 3 题配图')">📌 浮窗对照原图</button>
-                        </div>
-                        <div class="sec-content"><p>#### （1）求直线 $AB$ 的解析式</p>
+                    <div class="sec-content"><p>#### （1）求直线 $AB$ 的解析式</p>
 <li>设直线 $AB$ 的解析式为 $y = kx + b \ (k \neq 0)$。</li>
 <li>将 $A(0, 6)$、$C(2, 4)$ 代入得：</li>
 <p>$$\begin{cases} b = 6 \\ 2k + b = 4 \end{cases} \implies \begin{cases} k = -1 \\ b = 6 \end{cases}$$</p>
@@ -1248,17 +974,17 @@
 <li><strong>【易错检验】</strong> 线段 $OC$ 的横坐标范围为 $0 < x \le 2$，而 $2.4 > 2$，点在 $OC$ 延长线上，<strong>必须舍去</strong>！</li>
 <div class='spacer'></div>
 <p><strong>答案</strong>：存在，点 $P$ 的坐标为 <strong>$(3, 3)$</strong>（唯一解）。</p></div>
-                    </div>
-                    <div class="solution-section">
-                        <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
-                        <div class="sec-content"><li><strong>等腰三角形存在性铁律——“两圆一线 + 范围验根”</strong>：</li>
+                </div>
+                <div class="solution-section">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><li><strong>等腰三角形存在性铁律——“两圆一线 + 范围验根”</strong>：</li>
 <p>1. 以已知线段 $OB$ 为底：画<strong>中垂线</strong>（$PO = PB$）；</p>
 <p>2. 以已知线段 $OB$ 为腰：分别以 $O, B$ 为圆心、$OB$ 长为半径画<strong>两圆</strong>（$OP = OB$ 或 $BP = BO$）；</p>
 <p>3. <strong>最后必查三件事</strong>：是否<strong>三点共线</strong>（与端点重合）、是否<strong>超出动点线段范围</strong>（如本题 $x = 2.4 > 2$ 被舍去）。</p></div>
-                    </div>
                 </div>
+            </div>
 
-                
+            
             <div class="var-panel hidden" id="var-3">
                 <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
                 <div class="scratchpad-toolbar no-print">
@@ -1300,7 +1026,6 @@
                 
             </div>
             
-            </div>
         </div>
         
         </div>
@@ -2105,59 +1830,11 @@
 
         function toggleFullscreenCard(idx, btn) {
             const card = document.getElementById('card-' + idx);
-            const splitBtn = document.getElementById('split-btn-' + idx);
             const isFs = card.classList.toggle('fullscreen-mode');
             btn.classList.toggle('is-fs', isFs);
             btn.textContent = isFs ? '✖️ 退出全屏' : '🖥️ 全屏';
-            if (isFs) {
-                if (splitBtn) splitBtn.classList.remove('hidden');
-            } else {
-                if (card.classList.contains('split-mode')) {
-                    setSplitMode(idx, splitBtn, false);
-                }
-                if (splitBtn) splitBtn.classList.add('hidden');
-            }
             document.body.style.overflow = isFs ? 'hidden' : '';
-            setTimeout(() => syncCanvasSize(idx), 60);
-        }
-
-        function setSplitMode(idx, btn, enable) {
-            const card = document.getElementById('card-' + idx);
-            if (!card) return;
-            if (enable && !card.classList.contains('fullscreen-mode')) return;
-            const normalArea = document.getElementById('normal-area-' + idx);
-            const splitArea = document.getElementById('split-area-' + idx);
-            const splitRight = document.getElementById('split-right-' + idx);
-            const extras = document.getElementById('extras-' + idx);
-            card.classList.toggle('split-mode', enable);
-            if (btn) {
-                btn.classList.toggle('is-split', enable);
-                btn.textContent = enable ? '📄 返回单栏' : '📖 左右分屏';
-            }
-
-            if (enable) {
-                if (normalArea) normalArea.classList.add('hidden');
-                if (splitArea) splitArea.classList.remove('hidden');
-                if (splitRight && extras) splitRight.appendChild(extras);
-                if (window.MathJax && MathJax.typesetPromise && splitArea) {
-                    MathJax.typesetPromise([splitArea]).catch(() => {});
-                }
-                setTimeout(() => {
-                    syncCanvasSize('splitfig_' + idx);
-                    syncCanvasSize('splitpad_' + idx);
-                }, 60);
-            } else {
-                if (extras && card) card.appendChild(extras);
-                if (splitArea) splitArea.classList.add('hidden');
-                if (normalArea) normalArea.classList.remove('hidden');
-                setTimeout(() => syncCanvasSize(idx), 60);
-            }
-        }
-
-        function toggleSplitMode(idx, btn) {
-            const card = document.getElementById('card-' + idx);
-            if (!card) return;
-            setSplitMode(idx, btn, !card.classList.contains('split-mode'));
+            setTimeout(() => syncCanvasSize(idx), 50);
         }
 
         // === 悬浮“画中画”看图逻辑 ===
@@ -2454,11 +2131,8 @@
 
         function toggleScratchSpace(idx, btn) {
             const space = document.getElementById('space-' + idx);
-            if (!space) return;
-            const baseH = parseInt(space.dataset.base || '260', 10);
-            const tallH = parseInt(space.dataset.tall || '480', 10);
-            const isTall = space.style.height === (tallH + 'px');
-            space.style.height = (isTall ? baseH : tallH) + 'px';
+            const isTall = space.style.height === '480px';
+            space.style.height = isTall ? '260px' : '480px';
             setTimeout(() => syncCanvasSize(idx), 220);
         }
 

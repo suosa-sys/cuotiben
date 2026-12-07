@@ -21,11 +21,6 @@ import datetime
 from pathlib import Path
 from collections import defaultdict
 
-try:
-    from PIL import Image
-except ImportError:
-    Image = None
-
 BASE_DIR = Path(__file__).resolve().parent.parent
 MISTAKES_DIR = BASE_DIR / "02_Mistakes_MD"
 OUTPUT_DIR = BASE_DIR / "03_Practice_HTML"
@@ -121,38 +116,12 @@ def md_to_html_basic(text):
     return "\n".join(html_lines)
 
 
-def analyze_question_layout(q_text):
-    """智能判断原题排版：标准配图且题干较长时启用“左文右图”并排，宽表格保持通栏居中；同时提取首图路径"""
+def extract_first_image(q_text):
+    """提取原题中的首张配图路径，用于悬浮看图浮窗"""
     if not q_text:
-        return "", False, ""
-
-    imgs = re.findall(r"!\[.*?\]\((.*?)\)", q_text)
-    first_img_src = imgs[0].strip() if imgs else ""
-
-    if len(imgs) == 1 and first_img_src:
-        aspect_ratio = 1.2
-        img_path = (OUTPUT_DIR / first_img_src).resolve()
-        if Image is not None and img_path.is_file():
-            try:
-                with Image.open(img_path) as im:
-                    w, h = im.size
-                    if h > 0:
-                        aspect_ratio = w / h
-            except Exception:
-                pass
-
-        text_only = re.sub(r"!\[.*?\]\(.*?\)", "", q_text).strip()
-        plain_len = len(re.sub(r"\s+", "", text_only))
-
-        if aspect_ratio < 1.75 and plain_len > 35:
-            text_html = md_to_html_basic(text_only)
-            side_html = (
-                f'<div class="q-text-col">{text_html}</div>'
-                f'<div class="q-fig-col"><div class="img-container"><img src="{first_img_src}" /></div></div>'
-            )
-            return side_html, True, first_img_src
-
-    return md_to_html_basic(q_text), False, first_img_src
+        return ""
+    m = re.search(r"!\[.*?\]\((.*?)\)", q_text)
+    return m.group(1).strip() if m else ""
 
 
 def split_variation(var_text):
@@ -226,16 +195,14 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
 
     cards_html = []
     for idx, m in enumerate(mistakes, 1):
-        q_html_main, has_side_fig, first_img_src = analyze_question_layout(m["question"])
-        q_html_stacked = md_to_html_basic(m["question"])
+        q_html = md_to_html_basic(m["question"])
         sol_html = md_to_html_basic(m["solution"])
         diag_html = md_to_html_basic(m["diagnosis"])
         tip_html = md_to_html_basic(m["tips"])
         var_q_html = md_to_html_basic(m["variation_q"])
         var_a_html = md_to_html_basic(m["variation_a"])
+        first_img_src = extract_first_image(m["question"])
         safe_img = first_img_src.replace("'", "\\'")
-        sfkey = f"splitfig_{idx}"
-        spkey = f"splitpad_{idx}"
 
         var_block = ""
         if var_q_html:
@@ -284,136 +251,73 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                 <span class="q-tag q-topic">{m['meta']['topic']}</span>
                 <span class="q-tag q-err">{m['meta']['error_type']}</span>
                 <span class="q-tag q-date">{m['date']}</span>
-                <div class="header-actions no-print">
-                    <button class="btn-split hidden" id="split-btn-{idx}" onclick="toggleSplitMode({idx}, this)" title="左题图 + 右草稿双栏分屏">
-                        📖 左右分屏
-                    </button>
-                    <button class="btn-fullscreen" id="fs-btn-{idx}" onclick="toggleFullscreenCard({idx}, this)" title="全屏沉浸作答">
-                        🖥️ 全屏
-                    </button>
-                    <button class="btn-mastery" onclick="toggleMastery('{m['id']}', this)" title="点击标记掌握状态">
-                        ⬜ 待复习
-                    </button>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard({idx}, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('{m['id']}', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen({idx}, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen({idx}, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen({idx}, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter({idx}, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser({idx}, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase({idx}, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove({idx}, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize({idx}, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize({idx}, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize({idx}, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas({idx})" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas({idx})" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas({idx})" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace({idx}, this)" title="加高草稿区">↕️</button>
+                    {f'<span class="tool-sep">|</span><button class="tool-btn pin-fig-btn" onclick="openPinFigure(\'{safe_img}\', \'第 {idx} 题配图\')" title="悬浮画中画看图（写步骤/看解析不丢图）">📌 浮窗</button>' if first_img_src else ''}
                 </div>
             </div>
 
-            <!-- 普通/单栏手写工作区 -->
-            <div class="normal-work-area" id="normal-area-{idx}">
-                <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
-                <div class="scratchpad-toolbar no-print">
-                    <span class="toolbar-label">✏️ 批注</span>
-                    <div class="toolbar-tools">
-                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen({idx}, '#1e293b', this)" title="黑笔">⚫</button>
-                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen({idx}, '#dc2626', this)" title="红笔">🔴</button>
-                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen({idx}, '#2563eb', this)" title="蓝笔">🔵</button>
-                        <button class="tool-btn" onclick="setHighlighter({idx}, this)" title="荧光笔划重点">🖍️</button>
-                        <button class="tool-btn" onclick="setEraser({idx}, this)" title="整笔橡皮擦">🧹</button>
-                        <button class="tool-btn" onclick="setLassoErase({idx}, this)" title="画圈擦除">⭕</button>
-                        <button class="tool-btn" onclick="setLassoMove({idx}, this)" title="套索拖动挪位置">🧲</button>
-                        <span class="tool-sep">|</span>
-                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize({idx}, 2.0, this)" title="细笔">细</button>
-                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize({idx}, 3.2, this)" title="中笔">中</button>
-                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize({idx}, 5.0, this)" title="粗笔">粗</button>
-                        <span class="tool-sep">|</span>
-                        <button class="tool-btn" onclick="undoCanvas({idx})" title="撤销">↩️</button>
-                        <button class="tool-btn" onclick="redoCanvas({idx})" title="重做">↪️</button>
-                        <button class="tool-btn" onclick="clearCanvas({idx})" title="清空">🗑️</button>
-                        <button class="tool-btn" onclick="toggleScratchSpace({idx}, this)" title="加高草稿区">↕️</button>
-                        {f'<span class="tool-sep">|</span><button class="tool-btn pin-fig-btn" onclick="openPinFigure(\'{safe_img}\', \'第 {idx} 题配图\')" title="悬浮画中画看图（写步骤/看解析不丢图）">📌 浮窗</button>' if first_img_src else ''}
-                    </div>
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-{idx}">
+                <div class="problem-body">
+                    {q_html}
                 </div>
-
-                <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
-                <div class="drawable-zone" id="zone-{idx}">
-                    <div class="problem-body{' has-side-fig' if has_side_fig else ''}">
-                        {q_html_main}
-                    </div>
-                    <div class="scratch-space" id="space-{idx}"></div>
-                    <svg class="scratch-canvas no-print" id="canvas-{idx}" data-id="{m['id']}"></svg>
-                </div>
+                <div class="scratch-space" id="space-{idx}"></div>
+                <svg class="scratch-canvas no-print" id="canvas-{idx}" data-id="{m['id']}"></svg>
             </div>
 
-            <!-- 全屏双栏分屏工作区（左题图 + 右草稿与解析） -->
-            <div class="split-work-area hidden" id="split-area-{idx}">
-                <div class="split-pane split-left">
-                    <div class="scratchpad-toolbar no-print">
-                        <span class="toolbar-label">📐 原题与配图</span>
-                        <div class="toolbar-tools">
-                            <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('{sfkey}', '#1e293b', this)" title="黑笔">⚫</button>
-                            <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('{sfkey}', '#dc2626', this)" title="红笔">🔴</button>
-                            <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('{sfkey}', '#2563eb', this)" title="蓝笔">🔵</button>
-                            <button class="tool-btn" onclick="setHighlighter('{sfkey}', this)" title="荧光笔">🖍️</button>
-                            <button class="tool-btn" onclick="setEraser('{sfkey}', this)" title="橡皮擦">🧹</button>
-                            <button class="tool-btn" onclick="setLassoErase('{sfkey}', this)" title="画圈擦除">⭕</button>
-                            <button class="tool-btn" onclick="undoCanvas('{sfkey}')" title="撤销">↩️</button>
-                            <button class="tool-btn" onclick="clearCanvas('{sfkey}')" title="清空">🗑️</button>
-                        </div>
-                    </div>
-                    <div class="drawable-zone split-fig-zone" id="zone-{sfkey}">
-                        <div class="problem-body">
-                            {q_html_stacked}
-                        </div>
-                        <div class="scratch-space split-fig-space" id="space-{sfkey}" data-base="40" data-tall="160"></div>
-                        <svg class="scratch-canvas no-print" id="canvas-{sfkey}" data-id="{m['id']}_splitfig"></svg>
-                    </div>
-                </div>
-                <div class="split-pane split-right" id="split-right-{idx}">
-                    <div class="scratchpad-toolbar no-print">
-                        <span class="toolbar-label">📝 独立草稿纸</span>
-                        <div class="toolbar-tools">
-                            <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('{spkey}', '#1e293b', this)" title="黑笔">⚫</button>
-                            <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('{spkey}', '#dc2626', this)" title="红笔">🔴</button>
-                            <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('{spkey}', '#2563eb', this)" title="蓝笔">🔵</button>
-                            <button class="tool-btn" onclick="setHighlighter('{spkey}', this)" title="荧光笔">🖍️</button>
-                            <button class="tool-btn" onclick="setEraser('{spkey}', this)" title="整笔橡皮擦">🧹</button>
-                            <button class="tool-btn" onclick="setLassoErase('{spkey}', this)" title="画圈擦除">⭕</button>
-                            <button class="tool-btn" onclick="setLassoMove('{spkey}', this)" title="套索拖动挪位置">🧲</button>
-                            <span class="tool-sep">|</span>
-                            <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('{spkey}', 2.0, this)" title="细笔">细</button>
-                            <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('{spkey}', 3.2, this)" title="中笔">中</button>
-                            <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('{spkey}', 5.0, this)" title="粗笔">粗</button>
-                            <span class="tool-sep">|</span>
-                            <button class="tool-btn" onclick="undoCanvas('{spkey}')" title="撤销">↩️</button>
-                            <button class="tool-btn" onclick="redoCanvas('{spkey}')" title="重做">↪️</button>
-                            <button class="tool-btn" onclick="clearCanvas('{spkey}')" title="清空">🗑️</button>
-                            <button class="tool-btn" onclick="toggleScratchSpace('{spkey}', this)" title="加高草稿纸">↕️</button>
-                        </div>
-                    </div>
-                    <div class="drawable-zone split-pad-zone" id="zone-{spkey}">
-                        <div class="scratch-space split-pad-space" id="space-{spkey}" data-base="480" data-tall="920"></div>
-                        <svg class="scratch-canvas no-print" id="canvas-{spkey}" data-id="{m['id']}_splitpad"></svg>
-                    </div>
-                </div>
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" onclick="toggleSolution({idx}, this)">👁️ 查看错因与解析</button>
+                {f'<button class="btn btn-accent" onclick="toggleVariation({idx}, this)">🔥 做一道变式题</button>' if var_q_html else ''}
             </div>
 
-            <div class="card-extras" id="extras-{idx}">
-                <!-- 交互操作按钮 -->
-                <div class="action-bar no-print">
-                    <button class="btn btn-primary" onclick="toggleSolution({idx}, this)">👁️ 查看错因与解析</button>
-                    {f'<button class="btn btn-accent" onclick="toggleVariation({idx}, this)">🔥 做一道变式题</button>' if var_q_html else ''}
+            <!-- 默认隐藏的解析与诊断区 -->
+            <div class="solution-panel hidden" id="sol-{idx}">
+                <div class="solution-section">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content">{diag_html}</div>
                 </div>
-
-                <!-- 默认隐藏的解析与诊断区 -->
-                <div class="solution-panel hidden" id="sol-{idx}">
-                    <div class="solution-section">
-                        <div class="sec-title error-title">【错因复盘】</div>
-                        <div class="sec-content">{diag_html}</div>
+                <div class="solution-section">
+                    <div class="sec-title sol-title">
+                        <span>【标准解析】</span>
+                        {f'<button class="btn-mini-pin no-print" onclick="openPinFigure(\'{safe_img}\', \'第 {idx} 题配图\')">📌 浮窗对照原图</button>' if first_img_src else ''}
                     </div>
-                    <div class="solution-section">
-                        <div class="sec-title sol-title">
-                            <span>【标准解析】</span>
-                            {f'<button class="btn-mini-pin no-print" onclick="openPinFigure(\'{safe_img}\', \'第 {idx} 题配图\')">📌 浮窗对照原图</button>' if first_img_src else ''}
-                        </div>
-                        <div class="sec-content">{sol_html}</div>
-                    </div>
-                    {f'''<div class="solution-section">
-                        <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
-                        <div class="sec-content">{tip_html}</div>
-                    </div>''' if tip_html else ''}
+                    <div class="sec-content">{sol_html}</div>
                 </div>
-
-                {var_block}
+                {f'''<div class="solution-section">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content">{tip_html}</div>
+                </div>''' if tip_html else ''}
             </div>
+
+            {var_block}
         </div>
         """
         cards_html.append(card)
@@ -599,14 +503,8 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
         .q-err {{ background: #fee2e2; color: #b91c1c; }}
         .q-date {{ background: #f1f5f9; color: #64748b; }}
 
-        .header-actions {{
+        .btn-fullscreen {{
             margin-left: auto;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }}
-        .btn-fullscreen, .btn-split {{
             padding: 5px 10px;
             border-radius: 6px;
             border: 1px solid #cbd5e1;
@@ -620,47 +518,6 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             background: #1e3a5f;
             color: #fff;
             border-color: #1e3a5f;
-        }}
-        .btn-split.is-split {{
-            background: #0f766e;
-            color: #fff;
-            border-color: #0f766e;
-        }}
-        /* 全屏双栏分屏（左题图 + 右草稿） */
-        .problem-card.fullscreen-mode.split-mode {{
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-            height: 100dvh;
-            overflow: hidden;
-            padding: 12px 18px 14px 18px;
-        }}
-        .problem-card.fullscreen-mode.split-mode .problem-header {{
-            flex: 0 0 auto;
-        }}
-        .split-work-area {{
-            display: grid;
-            grid-template-columns: 44% 56%;
-            gap: 16px;
-            flex: 1 1 auto;
-            min-height: 0;
-            overflow: hidden;
-        }}
-        .split-pane {{
-            overflow-y: auto;
-            min-height: 0;
-            height: 100%;
-            padding-right: 4px;
-            -webkit-overflow-scrolling: touch;
-        }}
-        .split-fig-space {{ height: 40px; }}
-        .split-pad-space {{ height: 480px; }}
-        @media (max-width: 767px) {{
-            .split-work-area {{
-                grid-template-columns: 1fr;
-                grid-template-rows: 42% 58%;
-                gap: 10px;
-            }}
         }}
         .btn-mastery {{
             padding: 5px 12px;
@@ -812,37 +669,6 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             border-radius: 4px;
             font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
             font-size: 0.92em;
-        }}
-        .problem-body.has-side-fig {{
-            display: flex;
-            align-items: flex-start;
-            gap: 18px;
-        }}
-        .problem-body.has-side-fig .q-text-col {{
-            flex: 1 1 56%;
-            min-width: 0;
-        }}
-        .problem-body.has-side-fig .q-fig-col {{
-            flex: 0 0 40%;
-            max-width: 340px;
-        }}
-        .problem-body.has-side-fig .q-fig-col .img-container {{
-            margin: 4px 0;
-        }}
-        .problem-body.has-side-fig .q-fig-col .img-container img {{
-            max-width: 100%;
-            max-height: 290px;
-        }}
-        @media (max-width: 680px) {{
-            .problem-body.has-side-fig {{
-                flex-direction: column;
-                gap: 8px;
-            }}
-            .problem-body.has-side-fig .q-fig-col {{
-                flex: none;
-                width: 100%;
-                max-width: 100%;
-            }}
         }}
         .img-container {{
             text-align: center;
@@ -1900,59 +1726,11 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
 
         function toggleFullscreenCard(idx, btn) {{
             const card = document.getElementById('card-' + idx);
-            const splitBtn = document.getElementById('split-btn-' + idx);
             const isFs = card.classList.toggle('fullscreen-mode');
             btn.classList.toggle('is-fs', isFs);
             btn.textContent = isFs ? '✖️ 退出全屏' : '🖥️ 全屏';
-            if (isFs) {{
-                if (splitBtn) splitBtn.classList.remove('hidden');
-            }} else {{
-                if (card.classList.contains('split-mode')) {{
-                    setSplitMode(idx, splitBtn, false);
-                }}
-                if (splitBtn) splitBtn.classList.add('hidden');
-            }}
             document.body.style.overflow = isFs ? 'hidden' : '';
-            setTimeout(() => syncCanvasSize(idx), 60);
-        }}
-
-        function setSplitMode(idx, btn, enable) {{
-            const card = document.getElementById('card-' + idx);
-            if (!card) return;
-            if (enable && !card.classList.contains('fullscreen-mode')) return;
-            const normalArea = document.getElementById('normal-area-' + idx);
-            const splitArea = document.getElementById('split-area-' + idx);
-            const splitRight = document.getElementById('split-right-' + idx);
-            const extras = document.getElementById('extras-' + idx);
-            card.classList.toggle('split-mode', enable);
-            if (btn) {{
-                btn.classList.toggle('is-split', enable);
-                btn.textContent = enable ? '📄 返回单栏' : '📖 左右分屏';
-            }}
-
-            if (enable) {{
-                if (normalArea) normalArea.classList.add('hidden');
-                if (splitArea) splitArea.classList.remove('hidden');
-                if (splitRight && extras) splitRight.appendChild(extras);
-                if (window.MathJax && MathJax.typesetPromise && splitArea) {{
-                    MathJax.typesetPromise([splitArea]).catch(() => {{}});
-                }}
-                setTimeout(() => {{
-                    syncCanvasSize('splitfig_' + idx);
-                    syncCanvasSize('splitpad_' + idx);
-                }}, 60);
-            }} else {{
-                if (extras && card) card.appendChild(extras);
-                if (splitArea) splitArea.classList.add('hidden');
-                if (normalArea) normalArea.classList.remove('hidden');
-                setTimeout(() => syncCanvasSize(idx), 60);
-            }}
-        }}
-
-        function toggleSplitMode(idx, btn) {{
-            const card = document.getElementById('card-' + idx);
-            if (!card) return;
-            setSplitMode(idx, btn, !card.classList.contains('split-mode'));
+            setTimeout(() => syncCanvasSize(idx), 50);
         }}
 
         // === 悬浮“画中画”看图逻辑 ===
@@ -2249,11 +2027,8 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
 
         function toggleScratchSpace(idx, btn) {{
             const space = document.getElementById('space-' + idx);
-            if (!space) return;
-            const baseH = parseInt(space.dataset.base || '260', 10);
-            const tallH = parseInt(space.dataset.tall || '480', 10);
-            const isTall = space.style.height === (tallH + 'px');
-            space.style.height = (isTall ? baseH : tallH) + 'px';
+            const isTall = space.style.height === '480px';
+            space.style.height = isTall ? '260px' : '480px';
             setTimeout(() => syncCanvasSize(idx), 220);
         }}
 
@@ -2636,8 +2411,6 @@ def generate_static_index_and_pwa(by_subject, by_date, all_mistakes):
                     if (globalMastery[qid]) mastered++;
                     if (
                         localStorage.getItem('stroke_v2_' + qid) ||
-                        localStorage.getItem('stroke_v2_' + qid + '_splitpad') ||
-                        localStorage.getItem('stroke_v2_' + qid + '_splitfig') ||
                         localStorage.getItem('stroke_v2_' + qid + '_var')
                     ) {{
                         strokes++;
