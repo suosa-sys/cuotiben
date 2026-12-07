@@ -280,6 +280,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                     <button class="tool-btn" onclick="clearCanvas({idx})" title="清空">🗑️</button>
                     <button class="tool-btn" onclick="toggleScratchSpace({idx}, this)" title="加高草稿区">↕️</button>
                     {f'<span class="tool-sep">|</span><button class="tool-btn pin-fig-btn" onclick="openPinFigure(\'{safe_img}\', \'第 {idx} 题配图\')" title="悬浮画中画看图（写步骤/看解析不丢图）">📌 浮窗</button>' if first_img_src else ''}
+                    <button class="tool-btn sol-tool-btn" id="sol-tool-btn-{idx}" onclick="toggleSolution({idx})" title="在右侧抽屉打开错因与解析">👁️ 解析</button>
                 </div>
             </div>
 
@@ -294,24 +295,25 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
 
             <!-- 交互操作按钮 -->
             <div class="action-bar no-print">
-                <button class="btn btn-primary" onclick="toggleSolution({idx}, this)">👁️ 查看错因与解析</button>
+                <button class="btn btn-primary" id="sol-btn-{idx}" onclick="toggleSolution({idx})">👁️ 查看错因与解析</button>
                 {f'<button class="btn btn-accent" onclick="toggleVariation({idx}, this)">🔥 做一道变式题</button>' if var_q_html else ''}
             </div>
 
-            <!-- 默认隐藏的解析与诊断区 -->
-            <div class="solution-panel hidden" id="sol-{idx}">
-                <div class="solution-section">
+            <!-- 解析原位锚点（在右侧抽屉打开期间移入抽屉，关闭后原样归位） -->
+            <div class="sol-anchor" id="sol-anchor-{idx}"></div>
+            <div class="solution-panel hidden" id="sol-{idx}" data-idx="{idx}" data-qid="{m['id']}" data-img="{safe_img}" data-has-tip="{'1' if tip_html else '0'}">
+                <div class="solution-section" data-sec="error">
                     <div class="sec-title error-title">【错因复盘】</div>
                     <div class="sec-content">{diag_html}</div>
                 </div>
-                <div class="solution-section">
+                <div class="solution-section" data-sec="sol">
                     <div class="sec-title sol-title">
                         <span>【标准解析】</span>
                         {f'<button class="btn-mini-pin no-print" onclick="openPinFigure(\'{safe_img}\', \'第 {idx} 题配图\')">📌 浮窗对照原图</button>' if first_img_src else ''}
                     </div>
                     <div class="sec-content">{sol_html}</div>
                 </div>
-                {f'''<div class="solution-section">
+                {f'''<div class="solution-section" data-sec="tip">
                     <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
                     <div class="sec-content">{tip_html}</div>
                 </div>''' if tip_html else ''}
@@ -345,6 +347,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <style>
         @page {{ size: A4; margin: 15mm; }}
+        :root {{ --drawer-w: 410px; --drawer-h: 52vh; }}
         * {{ box-sizing: border-box; }}
         body {{
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -859,6 +862,173 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             pointer-events: auto;
             cursor: crosshair;
         }}
+
+        /* 右侧滑出式“对答案抽屉”（宽屏右侧固定、窄屏底部半屏，不挤压原题画板零错位） */
+        .sol-drawer {{
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: var(--drawer-w);
+            max-width: 92vw;
+            background: #ffffff;
+            border-left: 1.5px solid #cbd5e1;
+            box-shadow: -8px 0 28px rgba(15, 23, 42, 0.16);
+            z-index: 10002;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(105%);
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), width 0.2s ease;
+        }}
+        .sol-drawer.open {{ transform: translateX(0); }}
+        .sol-drawer-header {{
+            background: #1e3a5f;
+            color: #ffffff;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-shrink: 0;
+        }}
+        .sol-drawer-title {{
+            font-size: 14px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }}
+        .sol-drawer-actions {{
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }}
+        .drawer-hdr-btn {{
+            padding: 3px 8px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.28);
+            border-radius: 5px;
+            background: rgba(255,255,255,0.14);
+            color: #fff;
+            cursor: pointer;
+        }}
+        .drawer-hdr-btn:hover {{ background: rgba(255,255,255,0.28); }}
+        .sol-drawer-tabs {{
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            flex-shrink: 0;
+            overflow-x: auto;
+        }}
+        .drawer-tab {{
+            padding: 4px 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #475569;
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            border-radius: 999px;
+            cursor: pointer;
+            white-space: nowrap;
+        }}
+        .drawer-tab:hover {{ background: #e2e8f0; }}
+        .drawer-tab.active {{
+            background: #2563eb;
+            color: #fff;
+            border-color: #2563eb;
+        }}
+        .sol-drawer-body {{
+            flex: 1 1 auto;
+            overflow-y: auto;
+            padding: 14px 16px 24px 16px;
+            -webkit-overflow-scrolling: touch;
+        }}
+        .sol-drawer-body .solution-panel {{
+            margin-top: 0;
+            padding: 0;
+            background: transparent;
+            border-left: none;
+        }}
+        .sol-drawer-body .solution-section {{
+            background: #f8fafc;
+            border-left: 4px solid #2563eb;
+            border-radius: 8px;
+            padding: 11px 13px;
+            margin-bottom: 12px;
+        }}
+        .sol-drawer-body .solution-section[data-sec="error"] {{
+            background: #fef2f2;
+            border-left-color: #dc2626;
+        }}
+        .sol-drawer-body .solution-section[data-sec="tip"] {{
+            background: #fffbeb;
+            border-left-color: #d97706;
+        }}
+        .sol-drawer-footer {{
+            padding: 9px 14px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-shrink: 0;
+        }}
+        .drawer-foot-btn {{
+            flex: 1;
+            padding: 7px 10px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 7px;
+            cursor: pointer;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            color: #334155;
+        }}
+        .btn-redpen {{
+            background: #fef2f2;
+            color: #b91c1c;
+            border-color: #fca5a5;
+        }}
+        .btn-redpen:hover {{ background: #fee2e2; }}
+        .btn-drawer-mastery.is-done {{
+            background: #16a34a;
+            color: #fff;
+            border-color: #16a34a;
+        }}
+        @media (min-width: 900px) {{
+            body.drawer-open .page-container {{
+                margin-left: max(12px, calc((100vw - var(--drawer-w) - 920px) / 2));
+                margin-right: auto;
+            }}
+            body.drawer-open .problem-card.fullscreen-mode {{
+                padding-left: max(12px, calc((100% - var(--drawer-w) - 838px) / 2));
+                padding-right: max(12px, calc(100% - 838px - max(12px, (100% - var(--drawer-w) - 838px) / 2)));
+            }}
+        }}
+        @media (max-width: 768px) {{
+            .sol-drawer {{
+                top: auto;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                width: 100% !important;
+                max-width: 100%;
+                height: var(--drawer-h);
+                border-left: none;
+                border-top: 2px solid #94a3b8;
+                border-radius: 14px 14px 0 0;
+                box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.20);
+                transform: translateY(105%);
+            }}
+            .sol-drawer.open {{ transform: translateY(0); }}
+            body.drawer-open {{ padding-bottom: 56vh; }}
+        }}
         .sec-content {{ padding-left: 6px; }}
         p {{ margin: 4px 0; }}
         li {{ margin-left: 18px; }}
@@ -957,6 +1127,29 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             </div>
         </div>
     </div>
+
+    <!-- 右侧滑出式“对答案抽屉”（宽屏右侧固定、窄屏底部半屏，不挤压原题画板零错位） -->
+    <aside class="sol-drawer no-print" id="solution-drawer" aria-hidden="true">
+        <div class="sol-drawer-header">
+            <span class="sol-drawer-title" id="sol-drawer-title">📋 错因与标准解析</span>
+            <div class="sol-drawer-actions">
+                <button class="drawer-hdr-btn hidden" id="drawer-pin-btn" onclick="openDrawerFigure()" title="浮窗对照原图">📌 原图</button>
+                <button class="drawer-hdr-btn" id="drawer-size-btn" onclick="cycleDrawerWidth()" title="切换抽屉大小">↔️</button>
+                <button class="drawer-hdr-btn" onclick="closeSolutionDrawer()" title="关闭解析抽屉 (Esc)">✖️</button>
+            </div>
+        </div>
+        <div class="sol-drawer-tabs" id="sol-drawer-tabs">
+            <button class="drawer-tab active" data-tab="all" onclick="setDrawerTab('all', this)">全部</button>
+            <button class="drawer-tab" data-tab="error" onclick="setDrawerTab('error', this)">错因复盘</button>
+            <button class="drawer-tab" data-tab="sol" onclick="setDrawerTab('sol', this)">标准解析</button>
+            <button class="drawer-tab" data-tab="tip" id="drawer-tab-tip" onclick="setDrawerTab('tip', this)">秒杀技巧</button>
+        </div>
+        <div class="sol-drawer-body" id="sol-drawer-body"></div>
+        <div class="sol-drawer-footer">
+            <button class="drawer-foot-btn btn-redpen" onclick="quickRedPenFromDrawer()">🔴 切红笔订正</button>
+            <button class="drawer-foot-btn btn-drawer-mastery" id="drawer-mastery-btn" onclick="toggleMasteryFromDrawer()">⬜ 标记已掌握</button>
+        </div>
+    </aside>
 
     <script>
         const EXAM_NAME = "{exam_name}";
@@ -1913,7 +2106,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             localStorage.setItem('pen_pref_color', color);
             clearSelection(idx);
             const bar = btn.parentElement;
-            bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => b.classList.remove('active'));
+            bar.querySelectorAll('.tool-btn:not(.size-btn):not(.sol-tool-btn):not(.pin-fig-btn)').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
         }}
 
@@ -1925,7 +2118,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             st.lassoMove = false;
             clearSelection(idx);
             const bar = btn.parentElement;
-            bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => b.classList.remove('active'));
+            bar.querySelectorAll('.tool-btn:not(.size-btn):not(.sol-tool-btn):not(.pin-fig-btn)').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
         }}
 
@@ -1942,7 +2135,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                 st.lassoErase = false;
                 st.lassoMove = false;
                 clearSelection(idx);
-                bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => {{
+                bar.querySelectorAll('.tool-btn:not(.size-btn):not(.sol-tool-btn):not(.pin-fig-btn)').forEach(b => {{
                     b.classList.toggle('active', b.classList.contains('pen-btn') && b.dataset.color === st.color);
                 }});
             }}
@@ -1956,7 +2149,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             st.lassoMove = false;
             clearSelection(idx);
             const bar = btn.parentElement;
-            bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => b.classList.remove('active'));
+            bar.querySelectorAll('.tool-btn:not(.size-btn):not(.sol-tool-btn):not(.pin-fig-btn)').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
         }}
 
@@ -1968,7 +2161,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             st.highlighter = false;
             clearSelection(idx);
             const bar = btn.parentElement;
-            bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => b.classList.remove('active'));
+            bar.querySelectorAll('.tool-btn:not(.size-btn):not(.sol-tool-btn):not(.pin-fig-btn)').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
         }}
 
@@ -1979,7 +2172,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             st.eraser = false;
             st.highlighter = false;
             const bar = btn.parentElement;
-            bar.querySelectorAll('.tool-btn:not(.size-btn)').forEach(b => b.classList.remove('active'));
+            bar.querySelectorAll('.tool-btn:not(.size-btn):not(.sol-tool-btn):not(.pin-fig-btn)').forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
         }}
 
@@ -2032,12 +2225,149 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
             setTimeout(() => syncCanvasSize(idx), 220);
         }}
 
-        function toggleSolution(idx, btn) {{
-            const el = document.getElementById('sol-' + idx);
-            const isHidden = el.classList.contains('hidden');
-            el.classList.toggle('hidden');
-            btn.textContent = isHidden ? '🙈 收起解析' : '👁️ 查看错因与解析';
+        // === 右侧滑出式“对答案抽屉”逻辑 ===
+        let activeDrawerIdx = null;
+        const DRAWER_WIDTHS = [360, 410, 500];
+        let drawerWidthIdx = 1;
+        const DRAWER_HEIGHTS = ['48vh', '62vh', '76vh'];
+        let drawerHeightIdx = 0;
+
+        function syncDrawerMasteryBtn() {{
+            const btn = document.getElementById('drawer-mastery-btn');
+            if (!btn || activeDrawerIdx === null) return;
+            const solEl = document.getElementById('sol-' + activeDrawerIdx);
+            const qid = solEl ? solEl.dataset.qid : '';
+            const done = !!(qid && masteryMap[qid]);
+            btn.classList.toggle('is-done', done);
+            btn.textContent = done ? '✅ 已掌握' : '⬜ 标记已掌握';
         }}
+
+        function restoreDrawerSolution() {{
+            if (activeDrawerIdx === null) return;
+            const solEl = document.getElementById('sol-' + activeDrawerIdx);
+            const anchor = document.getElementById('sol-anchor-' + activeDrawerIdx);
+            const cardBtn = document.getElementById('sol-btn-' + activeDrawerIdx);
+            const toolBtn = document.getElementById('sol-tool-btn-' + activeDrawerIdx);
+            if (solEl) {{
+                solEl.querySelectorAll('.solution-section').forEach(s => s.classList.remove('hidden'));
+                solEl.classList.add('hidden');
+                if (anchor && anchor.parentNode) {{
+                    anchor.parentNode.insertBefore(solEl, anchor.nextSibling);
+                }}
+            }}
+            if (cardBtn) cardBtn.textContent = '👁️ 查看错因与解析';
+            if (toolBtn) toolBtn.classList.remove('active');
+        }}
+
+        function openSolutionDrawer(idx) {{
+            restoreDrawerSolution();
+            const solEl = document.getElementById('sol-' + idx);
+            const body = document.getElementById('sol-drawer-body');
+            const drawer = document.getElementById('solution-drawer');
+            if (!solEl || !body || !drawer) return;
+
+            body.innerHTML = '';
+            body.appendChild(solEl);
+            solEl.classList.remove('hidden');
+            body.scrollTop = 0;
+
+            activeDrawerIdx = idx;
+            const titleEl = document.getElementById('sol-drawer-title');
+            if (titleEl) titleEl.textContent = `📋 第 ${{idx}} 题 · 错因与解析`;
+
+            const pinBtn = document.getElementById('drawer-pin-btn');
+            if (pinBtn) pinBtn.classList.toggle('hidden', !solEl.dataset.img);
+
+            const tipTab = document.getElementById('drawer-tab-tip');
+            if (tipTab) tipTab.classList.toggle('hidden', solEl.dataset.hasTip !== '1');
+
+            const allTab = document.querySelector('#sol-drawer-tabs .drawer-tab[data-tab="all"]');
+            setDrawerTab('all', allTab);
+
+            const cardBtn = document.getElementById('sol-btn-' + idx);
+            const toolBtn = document.getElementById('sol-tool-btn-' + idx);
+            if (cardBtn) cardBtn.textContent = '🙈 收起解析';
+            if (toolBtn) toolBtn.classList.add('active');
+
+            drawer.classList.add('open');
+            drawer.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('drawer-open');
+            syncDrawerMasteryBtn();
+
+            if (window.MathJax && MathJax.typesetPromise) {{
+                MathJax.typesetPromise([solEl]).catch(() => {{}});
+            }}
+        }}
+
+        function closeSolutionDrawer() {{
+            restoreDrawerSolution();
+            activeDrawerIdx = null;
+            const drawer = document.getElementById('solution-drawer');
+            if (drawer) {{
+                drawer.classList.remove('open');
+                drawer.setAttribute('aria-hidden', 'true');
+            }}
+            document.body.classList.remove('drawer-open');
+        }}
+
+        function toggleSolution(idx) {{
+            const drawer = document.getElementById('solution-drawer');
+            if (activeDrawerIdx === idx && drawer && drawer.classList.contains('open')) {{
+                closeSolutionDrawer();
+            }} else {{
+                openSolutionDrawer(idx);
+            }}
+        }}
+
+        function setDrawerTab(tab, btn) {{
+            document.querySelectorAll('#sol-drawer-tabs .drawer-tab').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            document.querySelectorAll('#sol-drawer-body .solution-section').forEach(sec => {{
+                sec.classList.toggle('hidden', tab !== 'all' && sec.dataset.sec !== tab);
+            }});
+        }}
+
+        function cycleDrawerWidth() {{
+            if (window.innerWidth <= 768) {{
+                drawerHeightIdx = (drawerHeightIdx + 1) % DRAWER_HEIGHTS.length;
+                document.documentElement.style.setProperty('--drawer-h', DRAWER_HEIGHTS[drawerHeightIdx]);
+            }} else {{
+                drawerWidthIdx = (drawerWidthIdx + 1) % DRAWER_WIDTHS.length;
+                document.documentElement.style.setProperty('--drawer-w', DRAWER_WIDTHS[drawerWidthIdx] + 'px');
+            }}
+        }}
+
+        function openDrawerFigure() {{
+            if (activeDrawerIdx === null) return;
+            const solEl = document.getElementById('sol-' + activeDrawerIdx);
+            if (solEl && solEl.dataset.img) {{
+                openPinFigure(solEl.dataset.img, `第 ${{activeDrawerIdx}} 题配图`);
+            }}
+        }}
+
+        function quickRedPenFromDrawer() {{
+            if (activeDrawerIdx === null) return;
+            const card = document.getElementById('card-' + activeDrawerIdx);
+            const redBtn = card ? card.querySelector('.scratchpad-toolbar .pen-btn[data-color="#dc2626"]') : null;
+            if (redBtn) {{
+                setPen(activeDrawerIdx, '#dc2626', redBtn);
+                showSaveToast('🔴 已切红笔，直接在左侧订正');
+            }}
+        }}
+
+        function toggleMasteryFromDrawer() {{
+            if (activeDrawerIdx === null) return;
+            const solEl = document.getElementById('sol-' + activeDrawerIdx);
+            if (solEl && solEl.dataset.qid) {{
+                toggleMastery(solEl.dataset.qid);
+            }}
+        }}
+
+        document.addEventListener('keydown', (e) => {{
+            if (e.key === 'Escape' && activeDrawerIdx !== null) {{
+                closeSolutionDrawer();
+            }}
+        }});
 
         function toggleVariation(idx, btn) {{
             const el = document.getElementById('var-' + idx);
@@ -2088,6 +2418,7 @@ def generate_html_exam(mistakes, output_path, subtitle_text, date_label):
                 }}
             }});
             document.getElementById('progress-text').textContent = `已掌握 ${{doneCount}} / ${{cards.length}}`;
+            syncDrawerMasteryBtn();
         }}
 
         function getFilteredCards() {{
@@ -2365,6 +2696,29 @@ def generate_static_index_and_pwa(by_subject, by_date, all_mistakes):
 
         {summary_html}
     </div>
+
+    <!-- 右侧滑出式“对答案抽屉”（宽屏右侧固定、窄屏底部半屏，不挤压原题画板零错位） -->
+    <aside class="sol-drawer no-print" id="solution-drawer" aria-hidden="true">
+        <div class="sol-drawer-header">
+            <span class="sol-drawer-title" id="sol-drawer-title">📋 错因与标准解析</span>
+            <div class="sol-drawer-actions">
+                <button class="drawer-hdr-btn hidden" id="drawer-pin-btn" onclick="openDrawerFigure()" title="浮窗对照原图">📌 原图</button>
+                <button class="drawer-hdr-btn" id="drawer-size-btn" onclick="cycleDrawerWidth()" title="切换抽屉大小">↔️</button>
+                <button class="drawer-hdr-btn" onclick="closeSolutionDrawer()" title="关闭解析抽屉 (Esc)">✖️</button>
+            </div>
+        </div>
+        <div class="sol-drawer-tabs" id="sol-drawer-tabs">
+            <button class="drawer-tab active" data-tab="all" onclick="setDrawerTab('all', this)">全部</button>
+            <button class="drawer-tab" data-tab="error" onclick="setDrawerTab('error', this)">错因复盘</button>
+            <button class="drawer-tab" data-tab="sol" onclick="setDrawerTab('sol', this)">标准解析</button>
+            <button class="drawer-tab" data-tab="tip" id="drawer-tab-tip" onclick="setDrawerTab('tip', this)">秒杀技巧</button>
+        </div>
+        <div class="sol-drawer-body" id="sol-drawer-body"></div>
+        <div class="sol-drawer-footer">
+            <button class="drawer-foot-btn btn-redpen" onclick="quickRedPenFromDrawer()">🔴 切红笔订正</button>
+            <button class="drawer-foot-btn btn-drawer-mastery" id="drawer-mastery-btn" onclick="toggleMasteryFromDrawer()">⬜ 标记已掌握</button>
+        </div>
+    </aside>
 
     <script>
         function filterTab(mode, btn) {{

@@ -139,6 +139,29 @@
         
     </div>
 
+    <!-- 右侧滑出式“对答案抽屉”（宽屏右侧固定、窄屏底部半屏，不挤压原题画板零错位） -->
+    <aside class="sol-drawer no-print" id="solution-drawer" aria-hidden="true">
+        <div class="sol-drawer-header">
+            <span class="sol-drawer-title" id="sol-drawer-title">📋 错因与标准解析</span>
+            <div class="sol-drawer-actions">
+                <button class="drawer-hdr-btn hidden" id="drawer-pin-btn" onclick="openDrawerFigure()" title="浮窗对照原图">📌 原图</button>
+                <button class="drawer-hdr-btn" id="drawer-size-btn" onclick="cycleDrawerWidth()" title="切换抽屉大小">↔️</button>
+                <button class="drawer-hdr-btn" onclick="closeSolutionDrawer()" title="关闭解析抽屉 (Esc)">✖️</button>
+            </div>
+        </div>
+        <div class="sol-drawer-tabs" id="sol-drawer-tabs">
+            <button class="drawer-tab active" data-tab="all" onclick="setDrawerTab('all', this)">全部</button>
+            <button class="drawer-tab" data-tab="error" onclick="setDrawerTab('error', this)">错因复盘</button>
+            <button class="drawer-tab" data-tab="sol" onclick="setDrawerTab('sol', this)">标准解析</button>
+            <button class="drawer-tab" data-tab="tip" id="drawer-tab-tip" onclick="setDrawerTab('tip', this)">秒杀技巧</button>
+        </div>
+        <div class="sol-drawer-body" id="sol-drawer-body"></div>
+        <div class="sol-drawer-footer">
+            <button class="drawer-foot-btn btn-redpen" onclick="quickRedPenFromDrawer()">🔴 切红笔订正</button>
+            <button class="drawer-foot-btn btn-drawer-mastery" id="drawer-mastery-btn" onclick="toggleMasteryFromDrawer()">⬜ 标记已掌握</button>
+        </div>
+    </aside>
+
     <script>
         function filterTab(mode, btn) {
             document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
