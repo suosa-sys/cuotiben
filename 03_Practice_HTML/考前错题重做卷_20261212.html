@@ -1848,7 +1848,7 @@
         }
 
         function isScribbleGesture(pts) {
-            if (!pts || pts.length < 10) return false;
+            if (!pts || pts.length < 18) return false;
             let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
             let totalLen = 0, reversals = 0;
             let prevVec = null;
@@ -1863,9 +1863,10 @@
 
                 const dx = p.x - anchor.x, dy = p.y - anchor.y;
                 const segLen = Math.hypot(dx, dy);
-                if (segLen >= 7) {
+                // 过滤连笔小折角，仅统计长度 >= 10px 且接近 180° 往返折返（夹角 > 133°）的来回涂抹
+                if (segLen >= 10) {
                     const vx = dx / segLen, vy = dy / segLen;
-                    if (prevVec && (vx * prevVec.x + vy * prevVec.y) < -0.35) {
+                    if (prevVec && (vx * prevVec.x + vy * prevVec.y) < -0.68) {
                         reversals++;
                     }
                     prevVec = { x: vx, y: vy };
@@ -1873,7 +1874,8 @@
                 }
             }
             const diag = Math.hypot(maxX - minX, maxY - minY);
-            return reversals >= 4 && diag >= 16 && totalLen > diag * 2.5;
+            // 需满足：至少 6 次大幅来回折返 + 涂抹尺寸足够 + 路径总长高度密集折叠（避免连笔汉字误触发）
+            return reversals >= 6 && diag >= 26 && totalLen > diag * 3.8;
         }
 
         function strokesOverlapScribble(targetStroke, scribblePts) {
@@ -1884,11 +1886,11 @@
                 if (p.x > maxX) maxX = p.x;
                 if (p.y > maxY) maxY = p.y;
             }
-            minX -= 8; minY -= 8; maxX += 8; maxY += 8;
+            minX -= 5; minY -= 5; maxX += 5; maxY += 5;
             for (const tp of targetStroke.points) {
                 if (tp.x >= minX && tp.x <= maxX && tp.y >= minY && tp.y <= maxY) {
                     for (let j = 0; j < scribblePts.length; j += 2) {
-                        if (Math.hypot(tp.x - scribblePts[j].x, tp.y - scribblePts[j].y) <= 12) return true;
+                        if (Math.hypot(tp.x - scribblePts[j].x, tp.y - scribblePts[j].y) <= 8) return true;
                     }
                 }
             }
