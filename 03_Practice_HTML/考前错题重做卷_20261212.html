@@ -1,0 +1,2682 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>无纸化错题重做 · 2026年12月12日</title>
+    <script>
+    window.MathJax = {
+        tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']],
+            displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        },
+        svg: { fontCache: 'global' }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        @page { size: A4; margin: 15mm; }
+        :root { --drawer-w: 410px; --drawer-h: 52vh; }
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+            color: #1f2937;
+            line-height: 1.65;
+            margin: 0;
+            padding: 12px;
+            background-color: #f0f4f8;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .page-container {
+            max-width: 920px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 20px 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+        .home-link {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 6px;
+            background: #eff6ff;
+            display: none;
+        }
+        .sync-badge {
+            font-size: 12px;
+            color: #64748b;
+        }
+        .exam-title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e3a5f;
+            margin-bottom: 4px;
+        }
+        .exam-subtitle {
+            text-align: center;
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        /* 顶部交互控制栏 */
+        .control-bar {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .filter-group, .mode-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .filter-select {
+            padding: 6px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 13px;
+            background: #fff;
+            color: #334155;
+        }
+        .palm-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            color: #475569;
+        }
+        .palm-btn.active {
+            background: #0f766e;
+            color: #fff;
+            border-color: #0f766e;
+        }
+        .progress-pill {
+            font-size: 12.5px;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+
+        /* 卡片样式 */
+        .problem-card {
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 22px;
+            background: #fff;
+            transition: border-color 0.2s;
+            page-break-inside: avoid;
+        }
+        .problem-card.mastered {
+            border-color: #86efac;
+            background: #f0fdf4;
+        }
+        /* 单题全屏沉浸模式（精确对齐非全屏 #zone 宽度 838px，零漂移） */
+        .problem-card.fullscreen-mode {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            margin: 0;
+            border-radius: 0;
+            border: none;
+            overflow-y: auto;
+            scrollbar-gutter: stable;
+            padding: 16px max(16px, calc((100% - 838px) / 2)) 48px max(16px, calc((100% - 838px) / 2));
+            background: #ffffff;
+        }
+        .problem-header {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed #e5e7eb;
+        }
+        .q-num {
+            font-weight: 700;
+            font-size: 16px;
+            color: #1e3a5f;
+        }
+        .q-tag {
+            font-size: 11.5px;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        .q-subj { background: #dbeafe; color: #1d4ed8; font-weight: 600; }
+        .q-topic { background: #dcfce7; color: #15803d; }
+        .q-err { background: #fee2e2; color: #b91c1c; }
+        .q-date { background: #f1f5f9; color: #64748b; }
+
+        .btn-fullscreen {
+            margin-left: auto;
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            font-size: 12.5px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #334155;
+        }
+        .btn-fullscreen.is-fs {
+            background: #1e3a5f;
+            color: #fff;
+            border-color: #1e3a5f;
+        }
+        .btn-mastery {
+            padding: 5px 12px;
+            border-radius: 999px;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            font-size: 12.5px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #475569;
+        }
+        .btn-mastery.is-done {
+            background: #16a34a;
+            color: #fff;
+            border-color: #16a34a;
+        }
+
+        /* 顶部吸顶画笔工具栏 */
+        .scratchpad-toolbar {
+            background: #f1f5f9;
+            padding: 7px 10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid #cbd5e1;
+            border-bottom: none;
+            border-radius: 8px 8px 0 0;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+        .toolbar-label {
+            font-size: 12px;
+            color: #475569;
+            font-weight: 600;
+        }
+        .save-toast {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            background: rgba(15, 23, 42, 0.78);
+            color: #fff;
+            font-size: 12px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            z-index: 10000;
+        }
+        .save-toast.show {
+            opacity: 1;
+        }
+        .toolbar-tools {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px;
+        }
+        .tool-sep {
+            color: #cbd5e1;
+            margin: 0 2px;
+            font-size: 12px;
+        }
+        .tool-btn {
+            padding: 5px 9px;
+            font-size: 12.5px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            background: #fff;
+            cursor: pointer;
+            color: #334155;
+        }
+        .tool-btn:hover { background: #e2e8f0; }
+        .tool-btn.active {
+            background: #1e3a5f;
+            color: #fff;
+            border-color: #1e3a5f;
+        }
+
+        /* 整题可手写区域：支持 4 种纸张底纹模板 */
+        .drawable-zone {
+            position: relative;
+            border: 1px solid #cbd5e1;
+            border-radius: 0 0 8px 8px;
+            padding: 16px 16px 0 16px;
+            margin-bottom: 14px;
+            background-color: #fffdf9;
+            background-image: radial-gradient(#d8dee9 1px, transparent 1px);
+            background-size: 20px 20px;
+            overflow: hidden;
+        }
+        .drawable-zone.paper-lined {
+            background-color: #fffdf9;
+            background-image: linear-gradient(to bottom, transparent 31px, #e2e8f0 32px);
+            background-size: 100% 32px;
+        }
+        .drawable-zone.paper-grid {
+            background-color: #fffdf9;
+            background-image:
+                linear-gradient(to right, #e5e7eb 1px, transparent 1px),
+                linear-gradient(to bottom, #e5e7eb 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+        .drawable-zone.paper-plain {
+            background-color: #ffffff;
+            background-image: none;
+        }
+        .problem-body {
+            position: relative;
+            z-index: 1;
+            font-size: 15.5px;
+            line-height: 1.9;
+            pointer-events: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .problem-body p.dictation-line {
+            line-height: 2.35;
+            margin: 10px 0;
+        }
+        .blank-line {
+            display: inline-block;
+            border-bottom: 1.6px solid #475569;
+            height: 1.2em;
+            vertical-align: -2px;
+            margin: 0 4px;
+        }
+        .blank-word { width: 120px; }
+        .blank-phrase { width: 195px; }
+        .blank-sentence {
+            display: block;
+            width: 100%;
+            height: 36px;
+            margin: 8px 0 14px 0;
+        }
+        .pos-tag {
+            font-style: italic;
+            color: #64748b;
+            font-size: 0.92em;
+            margin: 0 2px;
+        }
+        .inline-code {
+            background: #f1f5f9;
+            color: #0f172a;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.92em;
+        }
+        .img-container {
+            text-align: center;
+            margin: 12px 0;
+        }
+        .img-container img {
+            max-width: 92%;
+            max-height: 300px;
+            height: auto;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            background: #fff;
+        }
+        .scratch-space {
+            height: 260px;
+            transition: height 0.2s;
+        }
+        .scratch-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            cursor: crosshair;
+            touch-action: none;
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+            background: transparent;
+        }
+
+        /* 按钮区 */
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn:hover { opacity: 0.92; }
+        .btn-primary { background: #2563eb; color: #fff; }
+        .btn-accent { background: #ea580c; color: #fff; }
+        .btn-secondary { background: #475569; color: #fff; }
+        .btn-outline { background: #fff; color: #2563eb; border: 1px solid #2563eb; }
+        .btn-sm { padding: 5px 12px; font-size: 13px; margin-top: 8px; }
+
+        /* 答案与变式题折叠区 */
+        .hidden { display: none !important; }
+        .solution-panel, .var-panel {
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: 8px;
+        }
+        .solution-panel {
+            background: #f8fafc;
+            border-left: 4px solid #2563eb;
+        }
+        .var-panel {
+            background: #fff7ed;
+            border-left: 4px solid #ea580c;
+        }
+        .var-header {
+            font-weight: 700;
+            color: #c2410c;
+            margin-bottom: 8px;
+        }
+        .var-ans {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #fdba74;
+            font-size: 14px;
+        }
+        .solution-section { margin-bottom: 10px; font-size: 14.5px; }
+        .sec-title { font-weight: 700; margin-bottom: 4px; }
+        .error-title { color: #dc2626; }
+        .sol-title {
+            color: #1d4ed8;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .btn-mini-pin {
+            padding: 3px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #1e3a5f;
+            background: #e0f2fe;
+            border: 1px solid #7dd3fc;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+        .btn-mini-pin:hover { background: #bae6fd; }
+        .tip-title { color: #d97706; }
+
+        /* 悬浮画中画看图窗 */
+        .pin-modal {
+            position: fixed;
+            top: 72px;
+            right: 20px;
+            width: 320px;
+            max-width: calc(100vw - 24px);
+            background: #ffffff;
+            border: 1.5px solid #94a3b8;
+            border-radius: 10px;
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.24);
+            z-index: 10005;
+            overflow: hidden;
+        }
+        .pin-modal-header {
+            background: #1e3a5f;
+            color: #ffffff;
+            padding: 7px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .pin-modal-header:active { cursor: grabbing; }
+        .pin-modal-title {
+            font-size: 12.5px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .pin-modal-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .pin-btn {
+            padding: 2px 7px;
+            font-size: 12px;
+            border: 1px solid rgba(255,255,255,0.28);
+            border-radius: 4px;
+            background: rgba(255,255,255,0.14);
+            color: #fff;
+            cursor: pointer;
+        }
+        .pin-btn:hover { background: rgba(255,255,255,0.28); }
+        .pin-btn.active {
+            background: #ef4444;
+            border-color: #ef4444;
+        }
+        .pin-modal-body {
+            padding: 8px;
+            max-height: 62vh;
+            overflow: auto;
+            background: #fff;
+        }
+        .pin-img-wrap {
+            position: relative;
+            display: block;
+            width: 100%;
+        }
+        .pin-img-wrap img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+        .pin-svg-layer {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            touch-action: none;
+        }
+        .pin-svg-layer.drawing-enabled {
+            pointer-events: auto;
+            cursor: crosshair;
+        }
+
+        /* 右侧滑出式“对答案抽屉”（宽屏右侧固定、窄屏底部半屏，不挤压原题画板零错位） */
+        .sol-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: var(--drawer-w);
+            max-width: 92vw;
+            background: #ffffff;
+            border-left: 1.5px solid #cbd5e1;
+            box-shadow: -8px 0 28px rgba(15, 23, 42, 0.16);
+            z-index: 10002;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(105%);
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), width 0.2s ease;
+        }
+        .sol-drawer.open { transform: translateX(0); }
+        .sol-drawer-header {
+            background: #1e3a5f;
+            color: #ffffff;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .sol-drawer-title {
+            font-size: 14px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .sol-drawer-actions {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+        .drawer-hdr-btn {
+            padding: 3px 8px;
+            font-size: 12px;
+            font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.28);
+            border-radius: 5px;
+            background: rgba(255,255,255,0.14);
+            color: #fff;
+            cursor: pointer;
+        }
+        .drawer-hdr-btn:hover { background: rgba(255,255,255,0.28); }
+        .sol-drawer-tabs {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            flex-shrink: 0;
+            overflow-x: auto;
+        }
+        .drawer-tab {
+            padding: 4px 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #475569;
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            border-radius: 999px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .drawer-tab:hover { background: #e2e8f0; }
+        .drawer-tab.active {
+            background: #2563eb;
+            color: #fff;
+            border-color: #2563eb;
+        }
+        .sol-drawer-body {
+            flex: 1 1 auto;
+            overflow-y: auto;
+            padding: 14px 16px 24px 16px;
+            -webkit-overflow-scrolling: touch;
+        }
+        .sol-drawer-body .solution-panel {
+            margin-top: 0;
+            padding: 0;
+            background: transparent;
+            border-left: none;
+        }
+        .sol-drawer-body .solution-section {
+            background: #f8fafc;
+            border-left: 4px solid #2563eb;
+            border-radius: 8px;
+            padding: 11px 13px;
+            margin-bottom: 12px;
+        }
+        .sol-drawer-body .solution-section[data-sec="error"] {
+            background: #fef2f2;
+            border-left-color: #dc2626;
+        }
+        .sol-drawer-body .solution-section[data-sec="tip"] {
+            background: #fffbeb;
+            border-left-color: #d97706;
+        }
+        .sol-drawer-footer {
+            padding: 9px 14px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .drawer-foot-btn {
+            flex: 1;
+            padding: 7px 10px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 7px;
+            cursor: pointer;
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            color: #334155;
+        }
+        .btn-redpen {
+            background: #fef2f2;
+            color: #b91c1c;
+            border-color: #fca5a5;
+        }
+        .btn-redpen:hover { background: #fee2e2; }
+        .btn-drawer-mastery.is-done {
+            background: #16a34a;
+            color: #fff;
+            border-color: #16a34a;
+        }
+        @media (min-width: 900px) {
+            body.drawer-open .page-container {
+                margin-left: max(12px, calc((100vw - var(--drawer-w) - 920px) / 2));
+                margin-right: auto;
+            }
+            body.drawer-open .problem-card.fullscreen-mode {
+                padding-left: max(12px, calc((100% - var(--drawer-w) - 838px) / 2));
+                padding-right: max(12px, calc(100% - 838px - max(12px, (100% - var(--drawer-w) - 838px) / 2)));
+            }
+        }
+        @media (max-width: 768px) {
+            .sol-drawer {
+                top: auto;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                width: 100% !important;
+                max-width: 100%;
+                height: var(--drawer-h);
+                border-left: none;
+                border-top: 2px solid #94a3b8;
+                border-radius: 14px 14px 0 0;
+                box-shadow: 0 -8px 28px rgba(15, 23, 42, 0.20);
+                transform: translateY(105%);
+            }
+            .sol-drawer.open { transform: translateY(0); }
+            body.drawer-open { padding-bottom: 56vh; }
+        }
+        .sec-content { padding-left: 6px; }
+        p { margin: 4px 0; }
+        li { margin-left: 18px; }
+
+        .single-nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-top: 16px;
+            padding: 12px;
+            background: #f8fafc;
+            border-radius: 8px;
+        }
+
+        @media print {
+            body { background: #fff; padding: 0; }
+            .page-container { box-shadow: none; padding: 0; max-width: 100%; }
+            .no-print { display: none !important; }
+            .solution-panel { display: block !important; }
+            .drawable-zone { border: none; background: #fff; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="top-nav no-print">
+            <a href="../index.html" class="home-link" id="home-link">⬅️ 返回错题本目录</a>
+            <span class="sync-badge" id="sync-mode-badge"></span>
+        </div>
+
+        <div class="exam-title">无纸化错题重做本 · 2026年12月12日</div>
+        <div class="exam-subtitle">录入批次：2026年12月12日 当日专属交互重做本  |  支持全屏作答 & 直接在题干/配图上画辅助线</div>
+
+        <!-- 顶部交互控制栏 -->
+        <div class="control-bar no-print">
+            <div class="filter-group">
+                <select class="filter-select" id="filter-subject" onchange="applyFilters()">
+                    <option value="ALL">全部科目</option>
+                    <option value="物理">物理</option>
+                </select>
+                <select class="filter-select" id="filter-error" onchange="applyFilters()">
+                    <option value="ALL">全部错因</option>
+                    <option value="审题遗漏">审题遗漏</option><option value="概念不清">概念不清</option>
+                </select>
+                <label style="font-size:13px; color:#475569; cursor:pointer; display:flex; align-items:center; gap:4px;">
+                    <input type="checkbox" id="hide-mastered" onchange="applyFilters()"> 隐藏已掌握
+                </label>
+                <button class="palm-btn" id="palm-btn" onclick="togglePalmRejection()" title="开启后仅 Apple Pencil 可写字，手掌/手指防误触且可滑屏">
+                    🖐️ 防误触：关
+                </button>
+                <button class="palm-btn" id="paper-btn" onclick="cyclePaperTemplate()" title="切换纸张底纹：点阵 / 横线 / 方格 / 纯白">
+                    📄 纸张：点阵
+                </button>
+            </div>
+            <div class="mode-group">
+                <span class="progress-pill" id="progress-text">已掌握 0 / 4</span>
+                <button class="btn btn-secondary" style="padding:6px 12px; font-size:13px;" id="mode-btn" onclick="toggleFocusMode()">🎯 单题专注模式</button>
+            </div>
+        </div>
+
+        <!-- 试题列表 -->
+        <div id="problems-container">
+            
+        <div class="problem-card" id="card-1" data-idx="1" data-id="q_8168c3a0dc" data-subject="物理" data-error="概念不清">
+            <div class="problem-header">
+                <span class="q-num">第 1 题</span>
+                <span class="q-tag q-subj">物理</span>
+                <span class="q-tag q-topic">凸透镜成像规律实验操作（像距测量方法）</span>
+                <span class="q-tag q-err">概念不清</span>
+                <span class="q-tag q-date">2026-12-12</span>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(1, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_8168c3a0dc', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(1, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(1, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(1, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(1, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(1, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(1, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(1, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(1, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(1, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(1, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(1)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(1)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(1)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(1, this)" title="加高草稿区">↕️</button>
+                    
+                    <button class="tool-btn sol-tool-btn" id="sol-tool-btn-1" onclick="toggleSolution(1)" title="在右侧抽屉打开错因与解析">👁️ 解析</button>
+                </div>
+            </div>
+
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-1">
+                <div class="problem-body">
+                    <p class="dictation-line">28. 在光具座上找像时，应固定透镜位置，前后移动 <span class="blank-line blank-word"></span>，直到屏上出现清晰的像，此时光屏到透镜的距离才是像距。</p>
+                </div>
+                <div class="scratch-space" id="space-1"></div>
+                <svg class="scratch-canvas no-print" id="canvas-1" data-id="q_8168c3a0dc"></svg>
+            </div>
+
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" id="sol-btn-1" onclick="toggleSolution(1)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(1, this)">🔥 做一道变式题</button>
+            </div>
+
+            <!-- 解析原位锚点（在右侧抽屉打开期间移入抽屉，关闭后原样归位） -->
+            <div class="sol-anchor" id="sol-anchor-1"></div>
+            <div class="solution-panel hidden" id="sol-1" data-idx="1" data-qid="q_8168c3a0dc" data-img="" data-has-tip="1">
+                <div class="solution-section" data-sec="error">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>你在空格中填写了 <strong><code class="inline-code">蜡烛</code></strong>。本题考察的是<strong>探究某一特定物距 $u$ 下的成像规律</strong>时的标准操作：此时“蜡烛到透镜的物距 $u$”是已经设定好的已知量（例如先固定蜡烛与透镜位置），如果要寻找最清晰的像并测出对应的像距 $v$，必须移动<strong>光屏</strong>来承接实像。若反而去前后移动蜡烛，物距 $u$ 就会发生改变，无法测量当前物距对应的像距。</p></div>
+                </div>
+                <div class="solution-section" data-sec="sol">
+                    <div class="sec-title sol-title">
+                        <span>【标准解析】</span>
+                        
+                    </div>
+                    <div class="sec-content"><li>实验中研究“物距确定时像的性质与像距”，需保持<strong>蜡烛和凸透镜的位置固定不变</strong>（即控制物距 $u$ 不变）；</li>
+<li><strong>前后移动光屏</strong>，不断调整光屏与透镜间的距离，直到光屏上出现<strong>最清晰的实像</strong>；</li>
+<li>此时光屏到凸透镜光心的距离，才是该物距下对应的<strong>像距 $v$</strong>。</li>
+<li><strong>正确答案：<code class="inline-code">光屏</code></strong>。</li></div>
+                </div>
+                <div class="solution-section" data-sec="tip">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><li><strong>定物定镜找像</strong>：找像永远<strong>动光屏</strong>；只有先调好三者共轴等高、把物距 $u$ 固定后，移动光屏才能测出真正的像距 $v$！</li></div>
+                </div>
+            </div>
+
+            
+            <div class="var-panel hidden" id="var-1">
+                <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式批注</span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_1', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_1', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_1', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter('var_1', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('var_1', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('var_1', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('var_1', this)" title="套索拖动挪位置">🧲</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_1', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_1', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_1', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('var_1')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('var_1')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_1')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_1', this)" title="加高草稿区">↕️</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-var_1">
+                    <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
+<p>在“探究凸透镜成像规律”的实验中，某同学将焦距为 $10\text{ cm}$ 的凸透镜固定在光具座 $50\text{ cm}$ 刻度线处，点燃的蜡烛放在 $25\text{ cm}$ 刻度线处。为了在光屏上找到清晰的像，接下来的操作和判断正确的是 ( )</p>
+<p>A. 固定透镜和光屏，前后移动蜡烛直到光屏出现清晰像，此时测量的是物距规律</p>
+<p>B. 固定蜡烛和透镜，前后移动光屏，直到光屏上出现最清晰的像，光屏应在 $60\text{ cm}\sim 70\text{ cm}$ 刻度之间</p>
+<p>C. 当光屏上出现稍微模糊的像时，直接记录此时光屏位置即可得到像距</p>
+<p>D. 此时光屏上能成正立、放大的实像</p></div>
+                    <div class="scratch-space" id="space-var_1"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-var_1" data-id="q_8168c3a0dc_var"></svg>
+                </div>
+                
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(1, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-1"><p><strong>变式题解析</strong>：</p>
+<p>物距 $u = 50\text{ cm} - 25\text{ cm} = 25\text{ cm} > 2f$（$2f = 20\text{ cm}$），成<strong>倒立、缩小的实像</strong>，D 错误；</p>
+<p>测量某一物距对应的像距时，应<strong>固定蜡烛和透镜，前后移动光屏</strong>找<strong>最清晰</strong>的像，A、C 错误；</p>
+<p>此时像距满足 $f < v < 2f$，即 $10\text{ cm} < v < 20\text{ cm}$，凸透镜在 $50\text{ cm}$ 处，因此光屏应在 $60\text{ cm}\sim 70\text{ cm}$ 刻度之间，<strong>B 正确</strong>。</p></div>
+                
+            </div>
+            
+        </div>
+        
+        <div class="problem-card" id="card-2" data-idx="2" data-id="q_9ccb62283a" data-subject="物理" data-error="审题遗漏">
+            <div class="problem-header">
+                <span class="q-num">第 2 题</span>
+                <span class="q-tag q-subj">物理</span>
+                <span class="q-tag q-topic">凸透镜成像实验表格数据分析（$u > 2f$ 像的大小判断）</span>
+                <span class="q-tag q-err">审题遗漏</span>
+                <span class="q-tag q-date">2026-12-12</span>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(2, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_9ccb62283a', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(2, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(2, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(2, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(2, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(2, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(2, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(2, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(2, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(2, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(2, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(2)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(2)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(2)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(2, this)" title="加高草稿区">↕️</button>
+                    
+                    <button class="tool-btn sol-tool-btn" id="sol-tool-btn-2" onclick="toggleSolution(2)" title="在右侧抽屉打开错因与解析">👁️ 解析</button>
+                </div>
+            </div>
+
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-2">
+                <div class="problem-body">
+                    <p>29. 某小组探究物距大于二倍焦距时的成像情况，测得数据如下（表二：物距大于二倍焦距时的成像数据，<strong>物高 $2.0\text{ cm}$</strong>）：</p>
+<li><strong>第 1 次</strong>：物距 $u = 40\text{ cm}$，像距 $v = 13.3\text{ cm}$，像高 $h' = 0.7\text{ cm}$</li>
+<li><strong>第 2 次</strong>：物距 $u = 30\text{ cm}$，像距 $v = 15.0\text{ cm}$，像高 $h' = 1.0\text{ cm}$</li>
+<li><strong>第 3 次</strong>：物距 $u = 24\text{ cm}$，像距 $v = 17.1\text{ cm}$，像高 $h' = 1.4\text{ cm}$</li>
+<div class='spacer'></div>
+<p>请回答下列问题：</p>
+<p class="dictation-line">(1) 由数据可知，物距大于二倍焦距时，所成的像是 <span class="blank-line blank-word"></span> 立的 <span class="blank-line blank-word"></span> 像。</p>
+<p class="dictation-line">(2) 物距由 $40\text{ cm}$ 减小到 $24\text{ cm}$ 的过程中，像距 <span class="blank-line blank-word"></span>，像高 <span class="blank-line blank-word"></span>。</p>
+<p class="dictation-line">(3) 表中像高都小于物高 $2.0\text{ cm}$，说明此时像比物 <span class="blank-line blank-word"></span>。</p>
+                </div>
+                <div class="scratch-space" id="space-2"></div>
+                <svg class="scratch-canvas no-print" id="canvas-2" data-id="q_9ccb62283a"></svg>
+            </div>
+
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" id="sol-btn-2" onclick="toggleSolution(2)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(2, this)">🔥 做一道变式题</button>
+            </div>
+
+            <!-- 解析原位锚点（在右侧抽屉打开期间移入抽屉，关闭后原样归位） -->
+            <div class="sol-anchor" id="sol-anchor-2"></div>
+            <div class="solution-panel hidden" id="sol-2" data-idx="2" data-qid="q_9ccb62283a" data-img="" data-has-tip="1">
+                <div class="solution-section" data-sec="error">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>你在第 (1)、(2) 问都答得很好，但在第 (3) 问先写了 <code class="inline-code">增大</code>，划掉后又改成了 <strong><code class="inline-code">大</code></strong>！这是典型的<strong>把第 (2) 问的“变化趋势（逐渐变大）”误代入到第 (3) 问的“绝对大小比较（像高 vs 物高）”中</strong>。虽然像高从 $0.7\text{ cm}$ 增大到了 $1.4\text{ cm}$，但它们<strong>全部都小于物高 $2.0\text{ cm}$</strong>，比较结果必然是“像比物<strong>小</strong>”。</p></div>
+                </div>
+                <div class="solution-section" data-sec="sol">
+                    <div class="sec-title sol-title">
+                        <span>【标准解析】</span>
+                        
+                    </div>
+                    <div class="sec-content"><li><strong>(1)</strong> 在光屏上承接的是实像，且 $u > 2f$ 时成<strong>倒</strong>立的<strong>实</strong>像；</li>
+<li><strong>(2)</strong> 从表格第 1 次到第 3 次，物距 $u$ 从 $40\text{ cm}$ 减小到 $24\text{ cm}$，像距 $v$ 从 $13.3\text{ cm}$ 增大到 $17.1\text{ cm}$，像高 $h'$ 从 $0.7\text{ cm}$ 增大到 $1.4\text{ cm}$，即像距<strong>变大</strong>，像高<strong>变大</strong>；</li>
+<li><strong>(3)</strong> 比较绝对数值：$0.7\text{ cm} < 2.0\text{ cm}$，$1.0\text{ cm} < 2.0\text{ cm}$，$1.4\text{ cm} < 2.0\text{ cm}$，表中三次的<strong>像高均小于物高</strong>，说明此时像比物<strong>小</strong>（成缩小像）。</li>
+<li><strong>第 (3) 问正确答案：<code class="inline-code">小</code></strong>。</li></div>
+                </div>
+                <div class="solution-section" data-sec="tip">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><li><strong>看清“在变大”还是“比物小”</strong>：成实像且 $u > 2f$ 时，虽然随着物近，像在“逐渐变大”，但只要没跨过 $2f$，像始终<strong>小于</strong>物体！填空前把“像高都<strong>小于</strong>物高”圈出来再写反义词检验。</li></div>
+                </div>
+            </div>
+
+            
+            <div class="var-panel hidden" id="var-2">
+                <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式批注</span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_2', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_2', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_2', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter('var_2', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('var_2', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('var_2', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('var_2', this)" title="套索拖动挪位置">🧲</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_2', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_2', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_2', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('var_2')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('var_2')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_2')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_2', this)" title="加高草稿区">↕️</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-var_2">
+                    <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
+<p class="dictation-line">在“探究凸透镜成像规律”实验中，保持物体高度 $h = 3.0\text{ cm}$ 不变，测得当物距 $u$ 从 $18\text{ cm}$ 减小到 $13\text{ cm}$（焦距 $f = 10\text{ cm}$）时，光屏上像的高度 $h'$ 从 $3.8\text{ cm}$ 变化到 $10.0\text{ cm}$。则在此过程中，像的大小变化是 <span class="blank-line blank-word"></span>（选填“变大”或“变小”），且所成的像比物体 <span class="blank-line blank-word"></span>（选填“大”或“小”）。</p></div>
+                    <div class="scratch-space" id="space-var_2"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-var_2" data-id="q_9ccb62283a_var"></svg>
+                </div>
+                
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(2, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-2"><p><strong>变式题解析</strong>：</p>
+<p>物距从 $18\text{ cm}$ 减小到 $13\text{ cm}$ 的过程中，像高从 $3.8\text{ cm}$ 增加到 $10.0\text{ cm}$，说明像的大小在<strong>变大</strong>；</p>
+<p>同时 $3.8\text{ cm} > 3.0\text{ cm}$ 且 $10.0\text{ cm} > 3.0\text{ cm}$（因为 $f < u < 2f$），所以此时所成的像比物体<strong>大</strong>。</p></div>
+                
+            </div>
+            
+        </div>
+        
+        <div class="problem-card" id="card-3" data-idx="3" data-id="q_f91b635f5c" data-subject="物理" data-error="概念不清">
+            <div class="problem-header">
+                <span class="q-num">第 3 题</span>
+                <span class="q-tag q-subj">物理</span>
+                <span class="q-tag q-topic">凸透镜成像动态调节（照相机物距与像距联动变化）</span>
+                <span class="q-tag q-err">概念不清</span>
+                <span class="q-tag q-date">2026-12-12</span>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(3, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_f91b635f5c', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(3, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(3, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(3, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(3, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(3, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(3, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(3, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(3, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(3, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(3, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(3)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(3)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(3)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(3, this)" title="加高草稿区">↕️</button>
+                    
+                    <button class="tool-btn sol-tool-btn" id="sol-tool-btn-3" onclick="toggleSolution(3)" title="在右侧抽屉打开错因与解析">👁️ 解析</button>
+                </div>
+            </div>
+
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-3">
+                <div class="problem-body">
+                    <p>32. 用照相机拍全身像时，要使底片上的像变大，应该 ( )</p>
+<p>A. 照相机靠近人，镜头向前伸</p>
+<p>B. 照相机靠近人，镜头向后缩</p>
+<p>C. 照相机远离人，镜头向前伸</p>
+<p>D. 照相机远离人，镜头向后缩</p>
+                </div>
+                <div class="scratch-space" id="space-3"></div>
+                <svg class="scratch-canvas no-print" id="canvas-3" data-id="q_f91b635f5c"></svg>
+            </div>
+
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" id="sol-btn-3" onclick="toggleSolution(3)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(3, this)">🔥 做一道变式题</button>
+            </div>
+
+            <!-- 解析原位锚点（在右侧抽屉打开期间移入抽屉，关闭后原样归位） -->
+            <div class="sol-anchor" id="sol-anchor-3"></div>
+            <div class="solution-panel hidden" id="sol-3" data-idx="3" data-qid="q_f91b635f5c" data-img="" data-has-tip="1">
+                <div class="solution-section" data-sec="error">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>你在原卷上圈出了题号 32 并误选了 <strong><code class="inline-code">D. 照相机远离人，镜头向后缩</code></strong>——两个方向正好全部想反了！</p>
+<li><strong>误区所在</strong>：把“照相机取景框里的画面/视角变大”或“镜头往回缩”直觉混淆了。实际上照相机底片上的像属于<strong>实像</strong>，必须严格套用实像动态口诀<strong>“物近像远像变大”</strong>（想让像变大，不仅物体与相机要拉近，而且镜头与底片之间的像距必须拉大，即镜头要往<strong>前伸</strong>）。</li></div>
+                </div>
+                <div class="solution-section" data-sec="sol">
+                    <div class="sec-title sol-title">
+                        <span>【标准解析】</span>
+                        
+                    </div>
+                    <div class="sec-content"><p>1. 照相机成倒立、缩小的<strong>实像</strong>；</p>
+<p>2. 要使底片上的<strong>像变大</strong>，必须遵循实像规律：<strong>“物近像远像变大”</strong>；</p>
+<p>3. <strong>物距变化（物近）</strong>：减小人和镜头的距离 $\rightarrow$ <strong>照相机靠近人</strong>；</p>
+<p>4. <strong>像距变化（像远）</strong>：增大镜头到胶片（底片）的距离 $\rightarrow$ <strong>镜头向前伸</strong>（远离底片）。</p>
+<li><strong>正确答案：<code class="inline-code">A</code></strong>。</li></div>
+                </div>
+                <div class="solution-section" data-sec="tip">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><li><strong>照相机调焦口诀</strong>：“<strong>想拍特写（像变大） $\rightarrow$ 人镜拉近、镜头前伸；想拍全景（像变小） $\rightarrow$ 人镜拉远、镜头后缩。</strong>”（底片在机身后面，所以镜头<strong>向前伸 = 像距变大</strong>！）</li></div>
+                </div>
+            </div>
+
+            
+            <div class="var-panel hidden" id="var-3">
+                <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式批注</span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_3', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_3', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_3', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter('var_3', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('var_3', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('var_3', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('var_3', this)" title="套索拖动挪位置">🧲</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_3', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_3', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_3', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('var_3')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('var_3')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_3')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_3', this)" title="加高草稿区">↕️</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-var_3">
+                    <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
+<p>小明用镜头焦距不变的照相机先给校园雕塑拍了一张清晰的照片，接着他想<strong>换个角度拍一张视野更广（雕塑的像变小一些）</strong>的照片，他应该 ( )</p>
+<p>A. 靠近雕塑，同时将镜头向前伸</p>
+<p>B. 靠近雕塑，同时将镜头向后缩</p>
+<p>C. 远离雕塑，同时将镜头向前伸</p>
+<p>D. 远离雕塑，同时将镜头向后缩</p></div>
+                    <div class="scratch-space" id="space-var_3"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-var_3" data-id="q_f91b635f5c_var"></svg>
+                </div>
+                
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(3, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-3"><p><strong>变式题解析</strong>：</p>
+<p>要使照片上的雕塑<strong>像变小</strong>，根据凸透镜成实像规律<strong>“物远像近像变小”</strong>：</p>
+<p>首先应增大物距，即<strong>远离雕塑</strong>；同时像距也要减小（减小镜头到底片的距离），即<strong>将镜头向后缩</strong>。</p>
+<p>故 <strong>D 正确</strong>。</p></div>
+                
+            </div>
+            
+        </div>
+        
+        <div class="problem-card" id="card-4" data-idx="4" data-id="q_13f34cc589" data-subject="物理" data-error="审题遗漏">
+            <div class="problem-header">
+                <span class="q-num">第 4 题</span>
+                <span class="q-tag q-subj">物理</span>
+                <span class="q-tag q-topic">眼睛与视力矫正（晶状体焦距调节机制）</span>
+                <span class="q-tag q-err">审题遗漏</span>
+                <span class="q-tag q-date">2026-12-12</span>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(4, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_13f34cc589', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(4, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(4, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(4, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(4, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(4, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(4, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(4, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(4, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(4, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(4, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(4)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(4)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(4)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(4, this)" title="加高草稿区">↕️</button>
+                    
+                    <button class="tool-btn sol-tool-btn" id="sol-tool-btn-4" onclick="toggleSolution(4)" title="在右侧抽屉打开错因与解析">👁️ 解析</button>
+                </div>
+            </div>
+
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-4">
+                <div class="problem-body">
+                    <p>45. 人眼从看远处的物体转为看近处的物体时，下列说法正确的是 ( )</p>
+<p>A. 晶状体变厚，会聚能力增强</p>
+<p>B. 晶状体变薄，会聚能力减弱</p>
+<p>C. 像仍成在视网膜上，晶状体不变</p>
+<p>D. 像成在视网膜前方</p>
+                </div>
+                <div class="scratch-space" id="space-4"></div>
+                <svg class="scratch-canvas no-print" id="canvas-4" data-id="q_13f34cc589"></svg>
+            </div>
+
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" id="sol-btn-4" onclick="toggleSolution(4)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(4, this)">🔥 做一道变式题</button>
+            </div>
+
+            <!-- 解析原位锚点（在右侧抽屉打开期间移入抽屉，关闭后原样归位） -->
+            <div class="sol-anchor" id="sol-anchor-4"></div>
+            <div class="solution-panel hidden" id="sol-4" data-idx="4" data-qid="q_13f34cc589" data-img="" data-has-tip="1">
+                <div class="solution-section" data-sec="error">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>本题在原卷中<strong>完全空题未作答（漏做）</strong>。结合前后第 44、48 题的答题情况来看，你已经知道“看远处时晶状体变薄”“长期近距离用眼使晶状体变厚、会聚能力变强”，但在第 45 题中因为跳题/漏看未填入答案，需要通过本题把“物近 $\rightarrow$ 折光能力要更强 $\rightarrow$ 晶状体变厚”的因果链条完全打通。</p></div>
+                </div>
+                <div class="solution-section" data-sec="sol">
+                    <div class="sec-title sol-title">
+                        <span>【标准解析】</span>
+                        
+                    </div>
+                    <div class="sec-content"><li>人眼的<strong>视网膜（相当于光屏）到晶状体的距离（像距 $v$）是固定不变的</strong>；</li>
+<li>当人眼从看远处物体转为看<strong>近处</strong>物体时，<strong>物距 $u$ 减小</strong>；</li>
+<li>为了让像依然成在固定位置的视网膜上（不让像距跟着跑大），凸透镜（晶状体）必须具有<strong>更强的会聚（折光）能力</strong>，即焦距 $f$ 变小；</li>
+<li>因此睫状体收缩，使<strong>晶状体变厚，会聚能力增强</strong>，才能将近处物体的像清晰会聚在视网膜上。</li>
+<li><strong>正确答案：<code class="inline-code">A</code></strong>。</li></div>
+                </div>
+                <div class="solution-section" data-sec="tip">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><li><strong>人眼调焦黄金因果链</strong>：像距不变 $\rightarrow$ <strong>看近（物距变小）需强折光</strong> $\rightarrow$ <strong>晶状体变厚、焦距变短、会聚能力增强</strong>；看远则相反（变薄、减弱）。</li></div>
+                </div>
+            </div>
+
+            
+            <div class="var-panel hidden" id="var-4">
+                <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式批注</span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_4', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_4', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_4', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter('var_4', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('var_4', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('var_4', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('var_4', this)" title="套索拖动挪位置">🧲</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_4', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_4', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_4', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('var_4')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('var_4')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_4')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_4', this)" title="加高草稿区">↕️</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-var_4">
+                    <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
+<p>当你抬头看黑板后，立刻低头看桌面上的课本，在把视线从黑板移向课本的过程中，关于人眼的调节，下列描述正确的是 ( )</p>
+<p>A. 晶状体变薄，对光的偏折能力变弱</p>
+<p>B. 晶状体变厚，晶状体的焦距变小</p>
+<p>C. 视网膜上的像变小，晶状体焦距变大</p>
+<p>D. 晶状体厚度不变，视网膜向后移动</p></div>
+                    <div class="scratch-space" id="space-var_4"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-var_4" data-id="q_13f34cc589_var"></svg>
+                </div>
+                
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(4, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-4"><p><strong>变式题解析</strong>：</p>
+<p>从看较远的黑板变为看较近的课本，物距减小而视网膜位置（像距）不变，因此需要<strong>晶状体变厚</strong>、折光（会聚）能力增强，即<strong>晶状体的焦距变小</strong>，<strong>B 正确</strong>，A、C、D 错误。</p></div>
+                
+            </div>
+            
+        </div>
+        
+        </div>
+
+        <!-- 单题专注模式底部导航 -->
+        <div class="single-nav hidden no-print" id="single-nav">
+            <button class="btn btn-outline" onclick="prevCard()">⬅️ 上一题</button>
+            <span id="single-indicator" style="font-size:14px; font-weight:600; color:#334155;">1 / 4</span>
+            <button class="btn btn-outline" onclick="nextCard()">下一题 ➡️</button>
+            <button class="btn btn-accent" onclick="randomCard()">🎲 随机抽一题</button>
+        </div>
+    </div>
+
+    <!-- 无感悬浮保存提示（绝不撑开或抖动页面） -->
+    <div class="save-toast no-print" id="save-toast">✓ 已保存</div>
+
+    <!-- 悬浮“画中画”看图模态框（可拖动、缩放、临时画辅助线） -->
+    <div class="pin-modal hidden no-print" id="pin-figure-modal">
+        <div class="pin-modal-header" id="pin-modal-header">
+            <span class="pin-modal-title" id="pin-modal-title">📌 悬浮配图</span>
+            <div class="pin-modal-actions">
+                <button class="pin-btn" onclick="resizePinFigure(-50)" title="缩小配图">➖</button>
+                <button class="pin-btn" onclick="resizePinFigure(50)" title="放大配图">➕</button>
+                <button class="pin-btn" id="pin-draw-btn" onclick="togglePinDraw()" title="在浮窗图上临时标辅助线">✏️</button>
+                <button class="pin-btn" onclick="clearPinDraw()" title="清空临时标注">🗑️</button>
+                <button class="pin-btn" onclick="closePinFigure()" title="关闭浮窗">✖️</button>
+            </div>
+        </div>
+        <div class="pin-modal-body" id="pin-modal-body">
+            <div class="pin-img-wrap" id="pin-img-wrap">
+                <img id="pin-modal-img" src="" alt="悬浮配图" draggable="false" />
+                <svg class="pin-svg-layer" id="pin-fig-svg"></svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- 右侧滑出式“对答案抽屉”（宽屏右侧固定、窄屏底部半屏，不挤压原题画板零错位） -->
+    <aside class="sol-drawer no-print" id="solution-drawer" aria-hidden="true">
+        <div class="sol-drawer-header">
+            <span class="sol-drawer-title" id="sol-drawer-title">📋 错因与标准解析</span>
+            <div class="sol-drawer-actions">
+                <button class="drawer-hdr-btn hidden" id="drawer-pin-btn" onclick="openDrawerFigure()" title="浮窗对照原图">📌 原图</button>
+                <button class="drawer-hdr-btn" id="drawer-size-btn" onclick="cycleDrawerWidth()" title="切换抽屉大小">↔️</button>
+                <button class="drawer-hdr-btn" onclick="closeSolutionDrawer()" title="关闭解析抽屉 (Esc)">✖️</button>
+            </div>
+        </div>
+        <div class="sol-drawer-tabs" id="sol-drawer-tabs">
+            <button class="drawer-tab active" data-tab="all" onclick="setDrawerTab('all', this)">全部</button>
+            <button class="drawer-tab" data-tab="error" onclick="setDrawerTab('error', this)">错因复盘</button>
+            <button class="drawer-tab" data-tab="sol" onclick="setDrawerTab('sol', this)">标准解析</button>
+            <button class="drawer-tab" data-tab="tip" id="drawer-tab-tip" onclick="setDrawerTab('tip', this)">秒杀技巧</button>
+        </div>
+        <div class="sol-drawer-body" id="sol-drawer-body"></div>
+        <div class="sol-drawer-footer">
+            <button class="drawer-foot-btn btn-redpen" onclick="quickRedPenFromDrawer()">🔴 切红笔订正</button>
+            <button class="drawer-foot-btn btn-drawer-mastery" id="drawer-mastery-btn" onclick="toggleMasteryFromDrawer()">⬜ 标记已掌握</button>
+        </div>
+    </aside>
+
+    <script>
+        const EXAM_NAME = "考前错题重做卷_20261212";
+        const STORAGE_KEY = "mistake_mastery_v2";
+        const LEGACY_STORAGE_KEY = "mistake_mastery_考前错题重做卷_20261212";
+        const IS_HTTP_SERVER = window.location.protocol.startsWith('http');
+        const IS_LAN_SERVER = IS_HTTP_SERVER && window.location.port === '8080';
+        const IS_IPAD = /iPad|Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1;
+        let palmRejection = IS_IPAD;
+        let masteryMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY) || "{}");
+        let serverStrokes = {};
+        let focusMode = false;
+        let currentVisibleIdx = 0;
+        const canvasStates = {};
+        const savedPenColor = localStorage.getItem('pen_pref_color') || '#1e293b';
+        const savedPenSize = parseFloat(localStorage.getItem('pen_pref_size') || '2.0');
+
+        if (IS_LAN_SERVER) {
+            document.getElementById('home-link').style.display = 'inline-block';
+            document.getElementById('sync-mode-badge').textContent = '🟢 局域网同步已连接（整题批注自动保存至电脑）';
+        } else if (IS_HTTP_SERVER) {
+            document.getElementById('home-link').style.display = 'inline-block';
+            document.getElementById('sync-mode-badge').textContent = '☁️ 云端离线模式（笔迹自动保存于本机 iPad）';
+        } else {
+            document.getElementById('sync-mode-badge').textContent = '💾 本地浏览器存储模式';
+        }
+
+        function updatePalmUI() {
+            const btn = document.getElementById('palm-btn');
+            if (palmRejection) {
+                btn.classList.add('active');
+                btn.textContent = '🖊️ 防误触：开 (仅笔书写)';
+            } else {
+                btn.classList.remove('active');
+                btn.textContent = '🖐️ 防误触：关 (手/鼠可写)';
+            }
+            document.querySelectorAll('.scratch-canvas').forEach(c => {
+                c.style.touchAction = palmRejection ? 'pan-x pan-y pinch-zoom' : 'pinch-zoom';
+            });
+        }
+
+        const PAPER_TEMPLATES = [
+            { cls: '', label: '📄 纸张：点阵' },
+            { cls: 'paper-lined', label: '📄 纸张：横线' },
+            { cls: 'paper-grid', label: '📄 纸张：方格' },
+            { cls: 'paper-plain', label: '📄 纸张：纯白' }
+        ];
+        let paperIdx = parseInt(localStorage.getItem('paper_template_idx') || '0', 10) % PAPER_TEMPLATES.length;
+
+        function applyPaperTemplate() {
+            const tpl = PAPER_TEMPLATES[paperIdx];
+            const btn = document.getElementById('paper-btn');
+            if (btn) btn.textContent = tpl.label;
+            document.querySelectorAll('.drawable-zone').forEach(z => {
+                z.classList.remove('paper-lined', 'paper-grid', 'paper-plain');
+                if (tpl.cls) z.classList.add(tpl.cls);
+            });
+        }
+
+        function cyclePaperTemplate() {
+            paperIdx = (paperIdx + 1) % PAPER_TEMPLATES.length;
+            localStorage.setItem('paper_template_idx', String(paperIdx));
+            applyPaperTemplate();
+        }
+
+        function togglePalmRejection() {
+            palmRejection = !palmRejection;
+            updatePalmUI();
+        }
+
+        function getStrokeStorageKey(id) {
+            return `stroke_v2_${id}`;
+        }
+
+        async function loadServerData() {
+            if (!IS_LAN_SERVER) return;
+            try {
+                const [sRes, mRes] = await Promise.all([
+                    fetch(`/api/strokes?exam=shared`),
+                    fetch(`/api/mastery?exam=shared`)
+                ]);
+                if (sRes.ok) serverStrokes = await sRes.json();
+                if (mRes.ok) {
+                    const mData = await mRes.json();
+                    if (Object.keys(mData).length > 0) {
+                        masteryMap = { ...masteryMap, ...mData };
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(masteryMap));
+                    }
+                }
+            } catch (e) {
+                console.warn('Server sync load failed, fallback to localStorage', e);
+            }
+        }
+
+        let toastTimer = null;
+        function showSaveToast(msg) {
+            const el = document.getElementById('save-toast');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.add('show');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove('show'), 1100);
+        }
+
+        function saveStrokeNow(idx, silent) {
+            const st = canvasStates[idx];
+            if (!st) return;
+            if (st.saveTimer) { clearTimeout(st.saveTimer); st.saveTimer = null; }
+            const svg = document.getElementById('canvas-' + idx);
+            if (!svg) return;
+            const id = svg.dataset.id;
+            const payload = JSON.stringify({ v: 2, strokes: st.strokes });
+
+            try {
+                if (st.strokes.length > 0) {
+                    localStorage.setItem(getStrokeStorageKey(id), payload);
+                } else {
+                    localStorage.removeItem(getStrokeStorageKey(id));
+                }
+            } catch (e) {}
+
+            if (IS_LAN_SERVER) {
+                fetch('/api/save_stroke', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ exam: 'shared', id, dataUrl: st.strokes.length > 0 ? payload : '' }),
+                    keepalive: true
+                }).then(r => {
+                    if (r.ok && !silent) showSaveToast('✓ 矢量笔迹已同步电脑');
+                }).catch(() => {});
+            } else if (!silent) {
+                showSaveToast('✓ 矢量笔迹已保存');
+            }
+        }
+
+        function flushAllSaves() {
+            Object.keys(canvasStates).forEach(idx => {
+                if (canvasStates[idx] && canvasStates[idx].saveTimer) {
+                    saveStrokeNow(idx, true);
+                }
+            });
+        }
+
+        window.addEventListener('pagehide', flushAllSaves);
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) flushAllSaves();
+        });
+
+        function scheduleSaveStroke(idx) {
+            const st = canvasStates[idx];
+            if (!st) return;
+            if (st.saveTimer) clearTimeout(st.saveTimer);
+            st.saveTimer = setTimeout(() => saveStrokeNow(idx, false), 900);
+        }
+
+        const SVG_NS = 'http://www.w3.org/2000/svg';
+
+        function buildSmoothPathD(pts) {
+            if (!pts || pts.length === 0) return '';
+            if (pts.length === 1) {
+                const p = pts[0];
+                return `M ${p.x.toFixed(1)} ${p.y.toFixed(1)} L ${(p.x + 0.1).toFixed(1)} ${(p.y + 0.1).toFixed(1)}`;
+            }
+            let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+            for (let i = 1; i < pts.length - 1; i++) {
+                const midX = (pts[i].x + pts[i + 1].x) * 0.5;
+                const midY = (pts[i].y + pts[i + 1].y) * 0.5;
+                d += ` Q ${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)} ${midX.toFixed(1)} ${midY.toFixed(1)}`;
+            }
+            const last = pts[pts.length - 1];
+            d += ` L ${last.x.toFixed(1)} ${last.y.toFixed(1)}`;
+            return d;
+        }
+
+        function createStrokePathEl(stroke) {
+            const path = document.createElementNS(SVG_NS, 'path');
+            path.setAttribute('d', buildSmoothPathD(stroke.points));
+            path.setAttribute('fill', 'none');
+            path.setAttribute('stroke-linecap', 'round');
+            path.setAttribute('stroke-linejoin', 'round');
+            if (stroke.highlighter) {
+                path.setAttribute('stroke', 'rgba(253, 224, 71, 0.48)');
+                path.setAttribute('stroke-width', '16');
+                path.style.mixBlendMode = 'multiply';
+            } else {
+                path.setAttribute('stroke', stroke.color || '#1e293b');
+                path.setAttribute('stroke-width', String(stroke.width || 2.0));
+            }
+            return path;
+        }
+
+        function pointInPolygon(pt, poly) {
+            let inside = false;
+            for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+                const xi = poly[i].x, yi = poly[i].y;
+                const xj = poly[j].x, yj = poly[j].y;
+                const intersect = ((yi > pt.y) !== (yj > pt.y)) &&
+                    (pt.x < (xj - xi) * (pt.y - yi) / ((yj - yi) || 1e-6) + xi);
+                if (intersect) inside = !inside;
+            }
+            return inside;
+        }
+
+        function strokeIntersectsPoint(stroke, x, y, radius) {
+            const pts = stroke.points;
+            if (!pts) return false;
+            const r2 = radius * radius;
+            for (let i = 0; i < pts.length; i++) {
+                const dx = pts[i].x - x;
+                const dy = pts[i].y - y;
+                if (dx * dx + dy * dy <= r2) return true;
+            }
+            return false;
+        }
+
+        function getStrokesBBox(strokes, indices) {
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            for (const i of indices) {
+                const pts = strokes[i] && strokes[i].points;
+                if (!pts) continue;
+                for (const p of pts) {
+                    if (p.x < minX) minX = p.x;
+                    if (p.y < minY) minY = p.y;
+                    if (p.x > maxX) maxX = p.x;
+                    if (p.y > maxY) maxY = p.y;
+                }
+            }
+            if (minX === Infinity) return null;
+            return { minX: minX - 8, minY: minY - 8, maxX: maxX + 8, maxY: maxY + 8 };
+        }
+
+        function isScribbleGesture(pts) {
+            if (!pts || pts.length < 10) return false;
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            let totalLen = 0, reversals = 0;
+            let prevVec = null;
+            let anchor = pts[0];
+            for (let i = 1; i < pts.length; i++) {
+                const p = pts[i];
+                if (p.x < minX) minX = p.x;
+                if (p.y < minY) minY = p.y;
+                if (p.x > maxX) maxX = p.x;
+                if (p.y > maxY) maxY = p.y;
+                totalLen += Math.hypot(p.x - pts[i - 1].x, p.y - pts[i - 1].y);
+
+                const dx = p.x - anchor.x, dy = p.y - anchor.y;
+                const segLen = Math.hypot(dx, dy);
+                if (segLen >= 7) {
+                    const vx = dx / segLen, vy = dy / segLen;
+                    if (prevVec && (vx * prevVec.x + vy * prevVec.y) < -0.35) {
+                        reversals++;
+                    }
+                    prevVec = { x: vx, y: vy };
+                    anchor = p;
+                }
+            }
+            const diag = Math.hypot(maxX - minX, maxY - minY);
+            return reversals >= 4 && diag >= 16 && totalLen > diag * 2.5;
+        }
+
+        function strokesOverlapScribble(targetStroke, scribblePts) {
+            let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+            for (const p of scribblePts) {
+                if (p.x < minX) minX = p.x;
+                if (p.y < minY) minY = p.y;
+                if (p.x > maxX) maxX = p.x;
+                if (p.y > maxY) maxY = p.y;
+            }
+            minX -= 8; minY -= 8; maxX += 8; maxY += 8;
+            for (const tp of targetStroke.points) {
+                if (tp.x >= minX && tp.x <= maxX && tp.y >= minY && tp.y <= maxY) {
+                    for (let j = 0; j < scribblePts.length; j += 2) {
+                        if (Math.hypot(tp.x - scribblePts[j].x, tp.y - scribblePts[j].y) <= 12) return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        function snapEndpoint(startPt, endPt) {
+            const dx = endPt.x - startPt.x;
+            const dy = endPt.y - startPt.y;
+            const angle = Math.atan2(Math.abs(dy), Math.abs(dx)) * 180 / Math.PI;
+            if (angle < 7) return { x: endPt.x, y: startPt.y };
+            if (angle > 83) return { x: startPt.x, y: endPt.y };
+            return { x: endPt.x, y: endPt.y };
+        }
+
+        function redrawCanvas(idx) {
+            const svg = document.getElementById('canvas-' + idx);
+            const st = canvasStates[idx];
+            if (!svg || !st) return;
+
+            while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+            // 向后兼容旧版位图笔迹
+            if (st.legacyImgUrl) {
+                const imgEl = document.createElementNS(SVG_NS, 'image');
+                imgEl.setAttribute('href', st.legacyImgUrl);
+                imgEl.setAttribute('x', '0');
+                imgEl.setAttribute('y', '0');
+                imgEl.setAttribute('width', '100%');
+                imgEl.setAttribute('height', '100%');
+                imgEl.setAttribute('preserveAspectRatio', 'none');
+                svg.appendChild(imgEl);
+            }
+
+            const hlGroup = document.createElementNS(SVG_NS, 'g');
+            const inkGroup = document.createElementNS(SVG_NS, 'g');
+            for (const stroke of st.strokes) {
+                const el = createStrokePathEl(stroke);
+                if (stroke.highlighter) hlGroup.appendChild(el);
+                else inkGroup.appendChild(el);
+            }
+            svg.appendChild(hlGroup);
+            svg.appendChild(inkGroup);
+            st.hlGroup = hlGroup;
+            st.inkGroup = inkGroup;
+
+            // 若当前有套索选中的笔迹，绘制蓝色虚线选框
+            if (st.selectedIndices && st.selectedIndices.length > 0) {
+                const box = getStrokesBBox(st.strokes, st.selectedIndices);
+                if (box) {
+                    const rectEl = document.createElementNS(SVG_NS, 'rect');
+                    rectEl.setAttribute('x', box.minX.toFixed(1));
+                    rectEl.setAttribute('y', box.minY.toFixed(1));
+                    rectEl.setAttribute('width', (box.maxX - box.minX).toFixed(1));
+                    rectEl.setAttribute('height', (box.maxY - box.minY).toFixed(1));
+                    rectEl.setAttribute('rx', '6');
+                    rectEl.setAttribute('fill', 'rgba(37, 99, 235, 0.08)');
+                    rectEl.setAttribute('stroke', '#2563eb');
+                    rectEl.setAttribute('stroke-width', '1.6');
+                    rectEl.setAttribute('stroke-dasharray', '6 4');
+                    svg.appendChild(rectEl);
+                    st.moveBox = box;
+                }
+            } else {
+                st.moveBox = null;
+            }
+        }
+
+        function syncCanvasSize(idx) {
+            const zone = document.getElementById('zone-' + idx);
+            const svg = document.getElementById('canvas-' + idx);
+            if (!zone || !svg) return;
+            const rect = zone.getBoundingClientRect();
+            if (rect.width <= 0 || rect.height <= 0) return;
+            svg.setAttribute('viewBox', `0 0 ${rect.width.toFixed(1)} ${rect.height.toFixed(1)}`);
+        }
+
+        function initCanvases() {
+            document.querySelectorAll('.scratch-canvas').forEach(svg => {
+                const idx = svg.id.replace('canvas-', '');
+                const id = svg.dataset.id;
+                const zone = document.getElementById('zone-' + idx);
+
+                canvasStates[idx] = {
+                    drawing: false,
+                    color: savedPenColor,
+                    baseWidth: savedPenSize,
+                    eraser: false,
+                    highlighter: false,
+                    lassoErase: false,
+                    lassoMove: false,
+                    lassoPoints: [],
+                    lassoEl: null,
+                    selectedIndices: [],
+                    moveBox: null,
+                    draggingSelection: false,
+                    dragLastPt: null,
+                    erasedInDrag: false,
+                    holdTimer: null,
+                    isSnappedLine: false,
+                    strokes: [],
+                    undoStack: [],
+                    redoStack: [],
+                    currentStroke: null,
+                    activePathEl: null,
+                    legacyImgUrl: null,
+                    hlGroup: null,
+                    inkGroup: null,
+                    saveTimer: null
+                };
+
+                // 恢复用户偏好的画笔颜色和粗细高亮
+                const toolbar = zone.previousElementSibling;
+                if (toolbar && toolbar.classList.contains('scratchpad-toolbar')) {
+                    toolbar.querySelectorAll('.pen-btn').forEach(b => {
+                        b.classList.toggle('active', b.dataset.color === savedPenColor);
+                    });
+                    toolbar.querySelectorAll('.size-btn').forEach(b => {
+                        b.classList.toggle('active', parseFloat(b.dataset.size) === savedPenSize);
+                    });
+                }
+
+                syncCanvasSize(idx);
+
+                const savedRaw = (IS_LAN_SERVER && serverStrokes[id]) ? serverStrokes[id] : localStorage.getItem(getStrokeStorageKey(id));
+                if (savedRaw) {
+                    if (savedRaw.startsWith('data:image/')) {
+                        canvasStates[idx].legacyImgUrl = savedRaw;
+                    } else {
+                        try {
+                            const parsed = JSON.parse(savedRaw);
+                            if (parsed && Array.isArray(parsed.strokes)) {
+                                canvasStates[idx].strokes = parsed.strokes;
+                            }
+                        } catch (e) {}
+                    }
+                }
+                redrawCanvas(idx);
+
+                if (window.ResizeObserver) {
+                    new ResizeObserver(() => syncCanvasSize(idx)).observe(zone);
+                }
+
+                // 双指轻点撤销 / 三指轻点重做 + 防双指缩放误画
+                let tapFingers = 0, tapTime = 0, tapMoved = false, tapStartPts = [];
+
+                svg.addEventListener('touchstart', (e) => {
+                    if (e.touches && e.touches.length >= 2) {
+                        const st = canvasStates[idx];
+                        if (st && st.drawing) {
+                            if (st.holdTimer) clearTimeout(st.holdTimer);
+                            st.drawing = false;
+                            st.currentStroke = null;
+                            st.activePathEl = null;
+                            if (st.lassoEl) { st.lassoEl.remove(); st.lassoEl = null; }
+                        }
+                        tapFingers = Math.max(tapFingers, e.touches.length);
+                        tapTime = performance.now();
+                        tapMoved = false;
+                        tapStartPts = Array.from(e.touches).map(t => ({ x: t.clientX, y: t.clientY }));
+                        return;
+                    }
+                    if (palmRejection && e.touches && e.touches[0] && e.touches[0].touchType === 'stylus') {
+                        e.preventDefault();
+                    }
+                }, { passive: false });
+
+                svg.addEventListener('touchmove', (e) => {
+                    if (e.touches && e.touches.length >= 2) {
+                        for (let i = 0; i < Math.min(e.touches.length, tapStartPts.length); i++) {
+                            if (Math.hypot(e.touches[i].clientX - tapStartPts[i].x, e.touches[i].clientY - tapStartPts[i].y) > 12) {
+                                tapMoved = true;
+                            }
+                        }
+                        return;
+                    }
+                    if (palmRejection && e.touches && e.touches[0] && e.touches[0].touchType === 'stylus') {
+                        e.preventDefault();
+                    }
+                }, { passive: false });
+
+                svg.addEventListener('touchend', (e) => {
+                    if (tapFingers >= 2 && (!e.touches || e.touches.length === 0)) {
+                        const dt = performance.now() - tapTime;
+                        if (!tapMoved && dt < 280) {
+                            if (tapFingers === 2) {
+                                undoCanvas(idx);
+                                showSaveToast('↩️ 双指撤销');
+                            } else if (tapFingers >= 3) {
+                                redoCanvas(idx);
+                                showSaveToast('↪️ 三指重做');
+                            }
+                        }
+                        tapFingers = 0;
+                        tapMoved = false;
+                    }
+                });
+
+                function getSvgPoint(ev) {
+                    const rect = svg.getBoundingClientRect();
+                    const vb = svg.viewBox.baseVal;
+                    const scaleX = (vb && vb.width > 0) ? (vb.width / rect.width) : 1;
+                    const scaleY = (vb && vb.height > 0) ? (vb.height / rect.height) : 1;
+                    return {
+                        x: (ev.clientX - rect.left) * scaleX,
+                        y: (ev.clientY - rect.top) * scaleY
+                    };
+                }
+
+                svg.addEventListener('pointerdown', (e) => {
+                    if (e.pointerType === 'pen' && !palmRejection) {
+                        palmRejection = true;
+                        updatePalmUI();
+                    }
+                    if (palmRejection && e.pointerType === 'touch') return;
+                    if (!e.isPrimary) return;
+
+                    e.preventDefault();
+                    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+                    const st = canvasStates[idx];
+                    st.drawing = true;
+                    const pt = getSvgPoint(e);
+
+                    if (st.lassoMove) {
+                        // 若点在已选中的蓝色虚线框内，则进入拖动搬移模式
+                        if (st.moveBox && pt.x >= st.moveBox.minX && pt.x <= st.moveBox.maxX && pt.y >= st.moveBox.minY && pt.y <= st.moveBox.maxY) {
+                            st.draggingSelection = true;
+                            st.dragLastPt = pt;
+                            // 深拷贝一次待撤销快照
+                            st.undoStack.push(st.strokes.map(s => ({ ...s, points: s.points.map(p => ({ ...p })) })));
+                            st.redoStack = [];
+                            return;
+                        }
+                        // 否则重新开始圈选
+                        st.selectedIndices = [];
+                        st.moveBox = null;
+                        redrawCanvas(idx);
+                        st.lassoPoints = [pt];
+                        const poly = document.createElementNS(SVG_NS, 'polygon');
+                        poly.setAttribute('fill', 'rgba(37, 99, 235, 0.10)');
+                        poly.setAttribute('stroke', '#2563eb');
+                        poly.setAttribute('stroke-width', '1.8');
+                        poly.setAttribute('stroke-dasharray', '6 4');
+                        svg.appendChild(poly);
+                        st.lassoEl = poly;
+                        return;
+                    }
+
+                    if (st.lassoErase) {
+                        st.lassoPoints = [pt];
+                        const poly = document.createElementNS(SVG_NS, 'polygon');
+                        poly.setAttribute('fill', 'rgba(239, 68, 68, 0.12)');
+                        poly.setAttribute('stroke', '#ef4444');
+                        poly.setAttribute('stroke-width', '1.8');
+                        poly.setAttribute('stroke-dasharray', '6 4');
+                        svg.appendChild(poly);
+                        st.lassoEl = poly;
+                        return;
+                    }
+
+                    if (st.eraser) {
+                        st.erasedInDrag = false;
+                        const beforeLen = st.strokes.length;
+                        const remaining = st.strokes.filter(s => !strokeIntersectsPoint(s, pt.x, pt.y, 14));
+                        if (remaining.length !== beforeLen) {
+                            st.undoStack.push(st.strokes.slice());
+                            st.redoStack = [];
+                            st.strokes = remaining;
+                            st.erasedInDrag = true;
+                            redrawCanvas(idx);
+                        }
+                        return;
+                    }
+
+                    st.undoStack.push(st.strokes.slice());
+                    if (st.undoStack.length > 40) st.undoStack.shift();
+                    st.redoStack = [];
+
+                    const pWidth = (e.pressure > 0 && e.pressure !== 0.5)
+                        ? +(st.baseWidth * (0.7 + e.pressure * 0.65)).toFixed(2)
+                        : st.baseWidth;
+                    const stroke = {
+                        color: st.color,
+                        width: pWidth,
+                        highlighter: st.highlighter,
+                        points: [pt]
+                    };
+                    st.isSnappedLine = false;
+                    if (st.holdTimer) clearTimeout(st.holdTimer);
+                    st.currentStroke = stroke;
+                    st.strokes.push(stroke);
+
+                    const pathEl = createStrokePathEl(stroke);
+                    if (stroke.highlighter) st.hlGroup.appendChild(pathEl);
+                    else st.inkGroup.appendChild(pathEl);
+                    st.activePathEl = pathEl;
+                });
+
+                svg.addEventListener('pointermove', (e) => {
+                    const st = canvasStates[idx];
+                    if (!st.drawing) return;
+                    if (palmRejection && e.pointerType === 'touch') return;
+                    if (!e.isPrimary) return;
+                    e.preventDefault();
+
+                    const events = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+
+                    if (st.lassoMove) {
+                        const pt = getSvgPoint(e);
+                        if (st.draggingSelection && st.dragLastPt) {
+                            const dx = pt.x - st.dragLastPt.x;
+                            const dy = pt.y - st.dragLastPt.y;
+                            st.dragLastPt = pt;
+                            for (const si of st.selectedIndices) {
+                                for (const p of st.strokes[si].points) {
+                                    p.x += dx;
+                                    p.y += dy;
+                                }
+                            }
+                            redrawCanvas(idx);
+                            return;
+                        }
+                        const lp = st.lassoPoints;
+                        const prev = lp[lp.length - 1];
+                        if (prev && Math.hypot(pt.x - prev.x, pt.y - prev.y) < 2.5) return;
+                        lp.push(pt);
+                        if (st.lassoEl) {
+                            st.lassoEl.setAttribute('points', lp.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '));
+                        }
+                        return;
+                    }
+
+                    if (st.lassoErase) {
+                        const pt = getSvgPoint(e);
+                        const lp = st.lassoPoints;
+                        const prev = lp[lp.length - 1];
+                        if (prev && Math.hypot(pt.x - prev.x, pt.y - prev.y) < 2.5) return;
+                        lp.push(pt);
+                        if (st.lassoEl) {
+                            st.lassoEl.setAttribute('points', lp.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' '));
+                        }
+                        return;
+                    }
+
+                    if (st.eraser) {
+                        for (const ev of events) {
+                            const pt = getSvgPoint(ev);
+                            const beforeLen = st.strokes.length;
+                            const remaining = st.strokes.filter(s => !strokeIntersectsPoint(s, pt.x, pt.y, 14));
+                            if (remaining.length !== beforeLen) {
+                                if (!st.erasedInDrag) {
+                                    st.undoStack.push(st.strokes.slice());
+                                    st.redoStack = [];
+                                    st.erasedInDrag = true;
+                                }
+                                st.strokes = remaining;
+                                redrawCanvas(idx);
+                            }
+                        }
+                        return;
+                    }
+
+                    if (!st.currentStroke || !st.activePathEl) return;
+                    const pts = st.currentStroke.points;
+
+                    // 若已触发“停顿拉直”，继续移动则实时调整直线终点
+                    if (st.isSnappedLine) {
+                        const pt = getSvgPoint(e);
+                        const endSnapped = snapEndpoint(pts[0], pt);
+                        st.currentStroke.points = [pts[0], endSnapped];
+                        st.activePathEl.setAttribute('d', buildSmoothPathD(st.currentStroke.points));
+                        return;
+                    }
+
+                    let added = false;
+                    let movedDist = 0;
+                    for (const ev of events) {
+                        const pt = getSvgPoint(ev);
+                        const prev = pts[pts.length - 1];
+                        const d = Math.hypot(pt.x - prev.x, pt.y - prev.y);
+                        if (d < 1.0) continue;
+                        movedDist += d;
+                        pts.push(pt);
+                        added = true;
+                    }
+                    if (added) {
+                        st.activePathEl.setAttribute('d', buildSmoothPathD(pts));
+                        // 重置“画线停顿 420ms 自动拉直”定时器
+                        if (movedDist > 2.5) {
+                            if (st.holdTimer) clearTimeout(st.holdTimer);
+                            st.holdTimer = setTimeout(() => {
+                                if (!st.drawing || !st.currentStroke || st.isSnappedLine) return;
+                                const curPts = st.currentStroke.points;
+                                if (curPts.length < 4) return;
+                                const startP = curPts[0];
+                                const endP = curPts[curPts.length - 1];
+                                const direct = Math.hypot(endP.x - startP.x, endP.y - startP.y);
+                                if (direct < 28) return;
+                                let pathLen = 0;
+                                for (let k = 1; k < curPts.length; k++) {
+                                    pathLen += Math.hypot(curPts[k].x - curPts[k - 1].x, curPts[k].y - curPts[k - 1].y);
+                                }
+                                if (pathLen / direct < 1.32) {
+                                    st.isSnappedLine = true;
+                                    const snappedEnd = snapEndpoint(startP, endP);
+                                    st.currentStroke.points = [startP, snappedEnd];
+                                    st.activePathEl.setAttribute('d', buildSmoothPathD(st.currentStroke.points));
+                                    showSaveToast('📏 已自动拉直');
+                                }
+                            }, 420);
+                        }
+                    }
+                });
+
+                const stopDraw = () => {
+                    const st = canvasStates[idx];
+                    if (!st.drawing) return;
+                    st.drawing = false;
+                    if (st.holdTimer) { clearTimeout(st.holdTimer); st.holdTimer = null; }
+
+                    if (st.lassoMove) {
+                        if (st.draggingSelection) {
+                            st.draggingSelection = false;
+                            st.dragLastPt = null;
+                            scheduleSaveStroke(idx);
+                            return;
+                        }
+                        if (st.lassoEl) { st.lassoEl.remove(); st.lassoEl = null; }
+                        if (st.lassoPoints && st.lassoPoints.length >= 3) {
+                            const poly = st.lassoPoints;
+                            const hit = [];
+                            st.strokes.forEach((s, i) => {
+                                if (s.points && s.points.some(p => pointInPolygon(p, poly))) hit.push(i);
+                            });
+                            st.selectedIndices = hit;
+                            redrawCanvas(idx);
+                            if (hit.length > 0) showSaveToast(`🧲 已选中 ${hit.length} 笔，拖动蓝框即可移动`);
+                        }
+                        st.lassoPoints = [];
+                        return;
+                    }
+
+                    if (st.lassoErase) {
+                        if (st.lassoEl) { st.lassoEl.remove(); st.lassoEl = null; }
+                        if (st.lassoPoints && st.lassoPoints.length >= 3) {
+                            const poly = st.lassoPoints;
+                            const remaining = st.strokes.filter(s => !s.points.some(p => pointInPolygon(p, poly)));
+                            if (remaining.length !== st.strokes.length) {
+                                st.undoStack.push(st.strokes.slice());
+                                st.redoStack = [];
+                                st.strokes = remaining;
+                                redrawCanvas(idx);
+                                scheduleSaveStroke(idx);
+                            }
+                        }
+                        st.lassoPoints = [];
+                        return;
+                    }
+
+                    if (st.eraser) {
+                        if (st.erasedInDrag) scheduleSaveStroke(idx);
+                        st.erasedInDrag = false;
+                        return;
+                    }
+
+                    // 涂抹擦除识别（Scribble to Erase）：仅针对普通笔迹且未拉直
+                    if (st.currentStroke && !st.currentStroke.highlighter && !st.isSnappedLine) {
+                        const curPts = st.currentStroke.points;
+                        if (isScribbleGesture(curPts) && st.strokes.length > 1) {
+                            const prevStrokes = st.strokes.slice(0, -1);
+                            const remaining = prevStrokes.filter(s => !strokesOverlapScribble(s, curPts));
+                            if (remaining.length < prevStrokes.length) {
+                                st.strokes = remaining;
+                                st.currentStroke = null;
+                                st.activePathEl = null;
+                                redrawCanvas(idx);
+                                scheduleSaveStroke(idx);
+                                showSaveToast('✨ 涂抹擦除');
+                                return;
+                            }
+                        }
+                    }
+
+                    st.currentStroke = null;
+                    st.activePathEl = null;
+                    st.isSnappedLine = false;
+                    scheduleSaveStroke(idx);
+                };
+                svg.addEventListener('pointerup', stopDraw);
+                svg.addEventListener('pointercancel', stopDraw);
+            });
+            updatePalmUI();
+        }
+
+        function toggleFullscreenCard(idx, btn) {
+            const card = document.getElementById('card-' + idx);
+            const isFs = card.classList.toggle('fullscreen-mode');
+            btn.classList.toggle('is-fs', isFs);
+            btn.textContent = isFs ? '✖️ 退出全屏' : '🖥️ 全屏';
+            document.body.style.overflow = isFs ? 'hidden' : '';
+            setTimeout(() => syncCanvasSize(idx), 50);
+        }
+
+        // === 悬浮“画中画”看图逻辑 ===
+        let pinCurrentSrc = '';
+        let pinDrawEnabled = false;
+        let pinDrawing = false;
+        let pinCurPts = [];
+        let pinCurPath = null;
+
+        function syncPinSvgViewBox() {
+            const img = document.getElementById('pin-modal-img');
+            const svg = document.getElementById('pin-fig-svg');
+            if (!img || !svg) return;
+            if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+                const vbH = (400 * img.naturalHeight / img.naturalWidth).toFixed(1);
+                svg.setAttribute('viewBox', `0 0 400 ${vbH}`);
+            }
+        }
+
+        function clampPinModal() {
+            const modal = document.getElementById('pin-figure-modal');
+            if (!modal || modal.classList.contains('hidden')) return;
+            const rect = modal.getBoundingClientRect();
+            const maxLeft = Math.max(8, window.innerWidth - rect.width - 8);
+            const maxTop = Math.max(8, window.innerHeight - 44);
+            if (modal.style.left) {
+                const curLeft = parseFloat(modal.style.left) || 8;
+                const curTop = parseFloat(modal.style.top) || 72;
+                modal.style.left = Math.min(Math.max(8, curLeft), maxLeft) + 'px';
+                modal.style.top = Math.min(Math.max(8, curTop), maxTop) + 'px';
+            }
+        }
+
+        function openPinFigure(src, title) {
+            const modal = document.getElementById('pin-figure-modal');
+            const img = document.getElementById('pin-modal-img');
+            const titleEl = document.getElementById('pin-modal-title');
+            if (!modal || !img) return;
+            if (src !== pinCurrentSrc) {
+                clearPinDraw();
+                pinCurrentSrc = src;
+                img.onload = syncPinSvgViewBox;
+                img.src = src;
+            }
+            if (titleEl) titleEl.textContent = '📌 ' + (title || '悬浮配图');
+            modal.classList.remove('hidden');
+            if (img.complete && img.naturalWidth > 0) syncPinSvgViewBox();
+            clampPinModal();
+        }
+
+        function closePinFigure() {
+            const modal = document.getElementById('pin-figure-modal');
+            if (modal) modal.classList.add('hidden');
+            pinDrawEnabled = false;
+            const svg = document.getElementById('pin-fig-svg');
+            const btn = document.getElementById('pin-draw-btn');
+            if (svg) svg.classList.remove('drawing-enabled');
+            if (btn) btn.classList.remove('active');
+        }
+
+        function resizePinFigure(delta) {
+            const modal = document.getElementById('pin-figure-modal');
+            if (!modal) return;
+            const curW = modal.getBoundingClientRect().width || 320;
+            const maxW = Math.min(580, window.innerWidth - 24);
+            const nextW = Math.min(maxW, Math.max(220, curW + delta));
+            modal.style.width = nextW + 'px';
+            clampPinModal();
+        }
+
+        function togglePinDraw() {
+            pinDrawEnabled = !pinDrawEnabled;
+            const svg = document.getElementById('pin-fig-svg');
+            const btn = document.getElementById('pin-draw-btn');
+            if (svg) svg.classList.toggle('drawing-enabled', pinDrawEnabled);
+            if (btn) btn.classList.toggle('active', pinDrawEnabled);
+            if (pinDrawEnabled) showSaveToast('✏️ 浮窗红笔标注已开启');
+        }
+
+        function clearPinDraw() {
+            const svg = document.getElementById('pin-fig-svg');
+            if (!svg) return;
+            while (svg.firstChild) svg.removeChild(svg.firstChild);
+        }
+
+        function initPinModalInteractions() {
+            const modal = document.getElementById('pin-figure-modal');
+            const header = document.getElementById('pin-modal-header');
+            const svg = document.getElementById('pin-fig-svg');
+            if (!modal || !header || !svg) return;
+
+            let dragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
+            header.addEventListener('pointerdown', (e) => {
+                if (e.target.closest('button')) return;
+                e.preventDefault();
+                try { header.setPointerCapture(e.pointerId); } catch (err) {}
+                dragging = true;
+                const rect = modal.getBoundingClientRect();
+                origLeft = rect.left;
+                origTop = rect.top;
+                startX = e.clientX;
+                startY = e.clientY;
+                modal.style.right = 'auto';
+                modal.style.left = origLeft + 'px';
+                modal.style.top = origTop + 'px';
+            });
+            header.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                const rect = modal.getBoundingClientRect();
+                const nextL = Math.min(Math.max(8, origLeft + (e.clientX - startX)), Math.max(8, window.innerWidth - rect.width - 8));
+                const nextT = Math.min(Math.max(8, origTop + (e.clientY - startY)), Math.max(8, window.innerHeight - 44));
+                modal.style.left = nextL + 'px';
+                modal.style.top = nextT + 'px';
+            });
+            const stopDrag = () => { dragging = false; };
+            header.addEventListener('pointerup', stopDrag);
+            header.addEventListener('pointercancel', stopDrag);
+
+            function getPinPt(ev) {
+                const rect = svg.getBoundingClientRect();
+                const vb = svg.viewBox.baseVal;
+                const sx = (vb && vb.width > 0) ? (vb.width / rect.width) : 1;
+                const sy = (vb && vb.height > 0) ? (vb.height / rect.height) : 1;
+                return { x: (ev.clientX - rect.left) * sx, y: (ev.clientY - rect.top) * sy };
+            }
+            svg.addEventListener('pointerdown', (e) => {
+                if (!pinDrawEnabled) return;
+                if (palmRejection && e.pointerType === 'touch') return;
+                if (!e.isPrimary) return;
+                e.preventDefault();
+                try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+                syncPinSvgViewBox();
+                pinDrawing = true;
+                const pt = getPinPt(e);
+                pinCurPts = [pt];
+                const path = document.createElementNS(SVG_NS, 'path');
+                path.setAttribute('fill', 'none');
+                path.setAttribute('stroke', '#dc2626');
+                path.setAttribute('stroke-width', '2.5');
+                path.setAttribute('stroke-linecap', 'round');
+                path.setAttribute('stroke-linejoin', 'round');
+                path.setAttribute('d', buildSmoothPathD(pinCurPts));
+                svg.appendChild(path);
+                pinCurPath = path;
+            });
+            svg.addEventListener('pointermove', (e) => {
+                if (!pinDrawing || !pinCurPath) return;
+                e.preventDefault();
+                const pt = getPinPt(e);
+                const prev = pinCurPts[pinCurPts.length - 1];
+                if (prev && Math.hypot(pt.x - prev.x, pt.y - prev.y) < 1.2) return;
+                pinCurPts.push(pt);
+                pinCurPath.setAttribute('d', buildSmoothPathD(pinCurPts));
+            });
+            const stopPinDraw = () => {
+                pinDrawing = false;
+                pinCurPts = [];
+                pinCurPath = null;
+            };
+            svg.addEventListener('pointerup', stopPinDraw);
+            svg.addEventListener('pointercancel', stopPinDraw);
+        }
+
+        function clearSelection(idx) {
+            const st = canvasStates[idx];
+            if (st && st.selectedIndices && st.selectedIndices.length > 0) {
+                st.selectedIndices = [];
+                st.moveBox = null;
+                redrawCanvas(idx);
+            }
+        }
+
+        function setPen(idx, color, btn) {
+            const st = canvasStates[idx];
+            st.color = color;
+            st.eraser = false;
+            st.highlighter = false;
+            st.lassoErase = false;
+            st.lassoMove = false;
+            localStorage.setItem('pen_pref_color', color);
+            clearSelection(idx);
+            const bar = btn.parentElement;
+            bar.querySelectorAll('.tool-btn:not(.size-btn):not(.sol-tool-btn):not(.pin-fig-btn)').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function setHighlighter(idx, btn) {
+            const st = canvasStates[idx];
+            st.highlighter = true;
+            st.eraser = false;
+            st.lassoErase = false;
+            st.lassoMove = false;
+            clearSelection(idx);
+            const bar = btn.parentElement;
+            bar.querySelectorAll('.tool-btn:not(.size-btn):not(.sol-tool-btn):not(.pin-fig-btn)').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function setSize(idx, width, btn) {
+            const st = canvasStates[idx];
+            st.baseWidth = width;
+            localStorage.setItem('pen_pref_size', String(width));
+            const bar = btn.parentElement;
+            bar.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            // 若此前在橡皮/套索模式下切粗细，自动切回画笔并同步按钮高亮
+            if (st.eraser || st.lassoErase || st.lassoMove) {
+                st.eraser = false;
+                st.lassoErase = false;
+                st.lassoMove = false;
+                clearSelection(idx);
+                bar.querySelectorAll('.tool-btn:not(.size-btn):not(.sol-tool-btn):not(.pin-fig-btn)').forEach(b => {
+                    b.classList.toggle('active', b.classList.contains('pen-btn') && b.dataset.color === st.color);
+                });
+            }
+        }
+
+        function setEraser(idx, btn) {
+            const st = canvasStates[idx];
+            st.eraser = true;
+            st.highlighter = false;
+            st.lassoErase = false;
+            st.lassoMove = false;
+            clearSelection(idx);
+            const bar = btn.parentElement;
+            bar.querySelectorAll('.tool-btn:not(.size-btn):not(.sol-tool-btn):not(.pin-fig-btn)').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function setLassoErase(idx, btn) {
+            const st = canvasStates[idx];
+            st.lassoErase = true;
+            st.lassoMove = false;
+            st.eraser = false;
+            st.highlighter = false;
+            clearSelection(idx);
+            const bar = btn.parentElement;
+            bar.querySelectorAll('.tool-btn:not(.size-btn):not(.sol-tool-btn):not(.pin-fig-btn)').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function setLassoMove(idx, btn) {
+            const st = canvasStates[idx];
+            st.lassoMove = true;
+            st.lassoErase = false;
+            st.eraser = false;
+            st.highlighter = false;
+            const bar = btn.parentElement;
+            bar.querySelectorAll('.tool-btn:not(.size-btn):not(.sol-tool-btn):not(.pin-fig-btn)').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function undoCanvas(idx) {
+            const st = canvasStates[idx];
+            if (st.undoStack && st.undoStack.length > 0) {
+                st.redoStack.push(st.strokes.slice());
+                st.strokes = st.undoStack.pop();
+                redrawCanvas(idx);
+                scheduleSaveStroke(idx);
+            }
+        }
+
+        function redoCanvas(idx) {
+            const st = canvasStates[idx];
+            if (st.redoStack && st.redoStack.length > 0) {
+                st.undoStack.push(st.strokes.slice());
+                st.strokes = st.redoStack.pop();
+                redrawCanvas(idx);
+                scheduleSaveStroke(idx);
+            }
+        }
+
+        function clearCanvas(idx) {
+            if (!confirm('确定要清空本题的所有手写笔迹吗？')) return;
+            const svg = document.getElementById('canvas-' + idx);
+            const id = svg.dataset.id;
+            const st = canvasStates[idx];
+            if (st.saveTimer) clearTimeout(st.saveTimer);
+            st.undoStack.push(st.strokes.slice());
+            st.strokes = [];
+            st.redoStack = [];
+            st.legacyImgUrl = null;
+            redrawCanvas(idx);
+            localStorage.removeItem(getStrokeStorageKey(id));
+            if (IS_LAN_SERVER) {
+                fetch('/api/save_stroke', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ exam: 'shared', id, dataUrl: '' })
+                }).catch(() => {});
+            }
+            showSaveToast('🗑️ 画板已清空');
+        }
+
+        function toggleScratchSpace(idx, btn) {
+            const space = document.getElementById('space-' + idx);
+            const isTall = space.style.height === '480px';
+            space.style.height = isTall ? '260px' : '480px';
+            setTimeout(() => syncCanvasSize(idx), 220);
+        }
+
+        // === 右侧滑出式“对答案抽屉”逻辑 ===
+        let activeDrawerIdx = null;
+        const DRAWER_WIDTHS = [360, 410, 500];
+        let drawerWidthIdx = 1;
+        const DRAWER_HEIGHTS = ['48vh', '62vh', '76vh'];
+        let drawerHeightIdx = 0;
+
+        function syncDrawerMasteryBtn() {
+            const btn = document.getElementById('drawer-mastery-btn');
+            if (!btn || activeDrawerIdx === null) return;
+            const solEl = document.getElementById('sol-' + activeDrawerIdx);
+            const qid = solEl ? solEl.dataset.qid : '';
+            const done = !!(qid && masteryMap[qid]);
+            btn.classList.toggle('is-done', done);
+            btn.textContent = done ? '✅ 已掌握' : '⬜ 标记已掌握';
+        }
+
+        function restoreDrawerSolution() {
+            if (activeDrawerIdx === null) return;
+            const solEl = document.getElementById('sol-' + activeDrawerIdx);
+            const anchor = document.getElementById('sol-anchor-' + activeDrawerIdx);
+            const cardBtn = document.getElementById('sol-btn-' + activeDrawerIdx);
+            const toolBtn = document.getElementById('sol-tool-btn-' + activeDrawerIdx);
+            if (solEl) {
+                solEl.querySelectorAll('.solution-section').forEach(s => s.classList.remove('hidden'));
+                solEl.classList.add('hidden');
+                if (anchor && anchor.parentNode) {
+                    anchor.parentNode.insertBefore(solEl, anchor.nextSibling);
+                }
+            }
+            if (cardBtn) cardBtn.textContent = '👁️ 查看错因与解析';
+            if (toolBtn) toolBtn.classList.remove('active');
+        }
+
+        function openSolutionDrawer(idx) {
+            restoreDrawerSolution();
+            const solEl = document.getElementById('sol-' + idx);
+            const body = document.getElementById('sol-drawer-body');
+            const drawer = document.getElementById('solution-drawer');
+            if (!solEl || !body || !drawer) return;
+
+            body.innerHTML = '';
+            body.appendChild(solEl);
+            solEl.classList.remove('hidden');
+            body.scrollTop = 0;
+
+            activeDrawerIdx = idx;
+            const titleEl = document.getElementById('sol-drawer-title');
+            if (titleEl) titleEl.textContent = `📋 第 ${idx} 题 · 错因与解析`;
+
+            const pinBtn = document.getElementById('drawer-pin-btn');
+            if (pinBtn) pinBtn.classList.toggle('hidden', !solEl.dataset.img);
+
+            const tipTab = document.getElementById('drawer-tab-tip');
+            if (tipTab) tipTab.classList.toggle('hidden', solEl.dataset.hasTip !== '1');
+
+            const allTab = document.querySelector('#sol-drawer-tabs .drawer-tab[data-tab="all"]');
+            setDrawerTab('all', allTab);
+
+            const cardBtn = document.getElementById('sol-btn-' + idx);
+            const toolBtn = document.getElementById('sol-tool-btn-' + idx);
+            if (cardBtn) cardBtn.textContent = '🙈 收起解析';
+            if (toolBtn) toolBtn.classList.add('active');
+
+            drawer.classList.add('open');
+            drawer.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('drawer-open');
+            syncDrawerMasteryBtn();
+
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise([solEl]).catch(() => {});
+            }
+        }
+
+        function closeSolutionDrawer() {
+            restoreDrawerSolution();
+            activeDrawerIdx = null;
+            const drawer = document.getElementById('solution-drawer');
+            if (drawer) {
+                drawer.classList.remove('open');
+                drawer.setAttribute('aria-hidden', 'true');
+            }
+            document.body.classList.remove('drawer-open');
+        }
+
+        function toggleSolution(idx) {
+            const drawer = document.getElementById('solution-drawer');
+            if (activeDrawerIdx === idx && drawer && drawer.classList.contains('open')) {
+                closeSolutionDrawer();
+            } else {
+                openSolutionDrawer(idx);
+            }
+        }
+
+        function setDrawerTab(tab, btn) {
+            document.querySelectorAll('#sol-drawer-tabs .drawer-tab').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            document.querySelectorAll('#sol-drawer-body .solution-section').forEach(sec => {
+                sec.classList.toggle('hidden', tab !== 'all' && sec.dataset.sec !== tab);
+            });
+        }
+
+        function cycleDrawerWidth() {
+            if (window.innerWidth <= 768) {
+                drawerHeightIdx = (drawerHeightIdx + 1) % DRAWER_HEIGHTS.length;
+                document.documentElement.style.setProperty('--drawer-h', DRAWER_HEIGHTS[drawerHeightIdx]);
+            } else {
+                drawerWidthIdx = (drawerWidthIdx + 1) % DRAWER_WIDTHS.length;
+                document.documentElement.style.setProperty('--drawer-w', DRAWER_WIDTHS[drawerWidthIdx] + 'px');
+            }
+        }
+
+        function openDrawerFigure() {
+            if (activeDrawerIdx === null) return;
+            const solEl = document.getElementById('sol-' + activeDrawerIdx);
+            if (solEl && solEl.dataset.img) {
+                openPinFigure(solEl.dataset.img, `第 ${activeDrawerIdx} 题配图`);
+            }
+        }
+
+        function quickRedPenFromDrawer() {
+            if (activeDrawerIdx === null) return;
+            const card = document.getElementById('card-' + activeDrawerIdx);
+            const redBtn = card ? card.querySelector('.scratchpad-toolbar .pen-btn[data-color="#dc2626"]') : null;
+            if (redBtn) {
+                setPen(activeDrawerIdx, '#dc2626', redBtn);
+                showSaveToast('🔴 已切红笔，直接在左侧订正');
+            }
+        }
+
+        function toggleMasteryFromDrawer() {
+            if (activeDrawerIdx === null) return;
+            const solEl = document.getElementById('sol-' + activeDrawerIdx);
+            if (solEl && solEl.dataset.qid) {
+                toggleMastery(solEl.dataset.qid);
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && activeDrawerIdx !== null) {
+                closeSolutionDrawer();
+            }
+        });
+
+        function toggleVariation(idx, btn) {
+            const el = document.getElementById('var-' + idx);
+            const isHidden = el.classList.contains('hidden');
+            el.classList.toggle('hidden');
+            btn.textContent = isHidden ? '收起变式题' : '🔥 做一道变式题';
+            if (isHidden) {
+                setTimeout(() => syncCanvasSize('var_' + idx), 30);
+            }
+        }
+
+        function toggleVarAns(idx, btn) {
+            const el = document.getElementById('var-ans-' + idx);
+            const isHidden = el.classList.contains('hidden');
+            el.classList.toggle('hidden');
+            btn.textContent = isHidden ? '隐藏变式解析' : '查看变式题解析';
+        }
+
+        function toggleMastery(id, btn) {
+            masteryMap[id] = !masteryMap[id];
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(masteryMap));
+            if (IS_LAN_SERVER) {
+                fetch('/api/mastery', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ exam: 'shared', mastery: masteryMap })
+                }).catch(() => {});
+            }
+            renderMasteryUI();
+            if (document.getElementById('hide-mastered').checked) applyFilters();
+        }
+
+        function renderMasteryUI() {
+            const cards = document.querySelectorAll('.problem-card');
+            let doneCount = 0;
+            cards.forEach(card => {
+                const id = card.dataset.id;
+                const btn = card.querySelector('.btn-mastery');
+                if (masteryMap[id]) {
+                    doneCount++;
+                    card.classList.add('mastered');
+                    btn.classList.add('is-done');
+                    btn.textContent = '✅ 已掌握';
+                } else {
+                    card.classList.remove('mastered');
+                    btn.classList.remove('is-done');
+                    btn.textContent = '⬜ 待复习';
+                }
+            });
+            document.getElementById('progress-text').textContent = `已掌握 ${doneCount} / ${cards.length}`;
+            syncDrawerMasteryBtn();
+        }
+
+        function getFilteredCards() {
+            const subj = document.getElementById('filter-subject').value;
+            const err = document.getElementById('filter-error').value;
+            const hideDone = document.getElementById('hide-mastered').checked;
+            return Array.from(document.querySelectorAll('.problem-card')).filter(card => {
+                if (subj !== 'ALL' && card.dataset.subject !== subj) return false;
+                if (err !== 'ALL' && card.dataset.error !== err) return false;
+                if (hideDone && masteryMap[card.dataset.id]) return false;
+                return true;
+            });
+        }
+
+        function applyFilters() {
+            const all = document.querySelectorAll('.problem-card');
+            const visible = getFilteredCards();
+            all.forEach(c => c.classList.add('hidden'));
+
+            if (!focusMode) {
+                visible.forEach(c => {
+                    c.classList.remove('hidden');
+                    syncCanvasSize(c.dataset.idx);
+                });
+                document.getElementById('single-nav').classList.add('hidden');
+            } else {
+                if (visible.length > 0) {
+                    if (currentVisibleIdx >= visible.length) currentVisibleIdx = 0;
+                    const activeCard = visible[currentVisibleIdx];
+                    activeCard.classList.remove('hidden');
+                    syncCanvasSize(activeCard.dataset.idx);
+                    document.getElementById('single-indicator').textContent = `${currentVisibleIdx + 1} / ${visible.length}`;
+                } else {
+                    document.getElementById('single-indicator').textContent = '0 / 0';
+                }
+                document.getElementById('single-nav').classList.remove('hidden');
+            }
+        }
+
+        function toggleFocusMode() {
+            focusMode = !focusMode;
+            currentVisibleIdx = 0;
+            const btn = document.getElementById('mode-btn');
+            btn.textContent = focusMode ? '📋 全部列表模式' : '🎯 单题专注模式';
+            applyFilters();
+        }
+
+        function prevCard() {
+            const visible = getFilteredCards();
+            if (visible.length === 0) return;
+            currentVisibleIdx = (currentVisibleIdx - 1 + visible.length) % visible.length;
+            applyFilters();
+        }
+
+        function nextCard() {
+            const visible = getFilteredCards();
+            if (visible.length === 0) return;
+            currentVisibleIdx = (currentVisibleIdx + 1) % visible.length;
+            applyFilters();
+        }
+
+        function randomCard() {
+            const visible = getFilteredCards();
+            if (visible.length <= 1) return;
+            let next;
+            do {
+                next = Math.floor(Math.random() * visible.length);
+            } while (next === currentVisibleIdx);
+            currentVisibleIdx = next;
+            applyFilters();
+        }
+
+        window.addEventListener('load', async () => {
+            await loadServerData();
+            if (window.MathJax && MathJax.startup) {
+                try { await MathJax.startup.promise; } catch (e) {}
+            }
+            initCanvases();
+            initPinModalInteractions();
+            applyPaperTemplate();
+            renderMasteryUI();
+        });
+    </script>
+</body>
+</html>
+    

@@ -733,7 +733,7 @@
         </div>
 
         <div class="exam-title">无纸化错题重做本 · 全量待复习汇总</div>
-        <div class="exam-subtitle">汇总生成日期：2026年12月07日  |  支持全屏作答 & 直接在题干/配图上画辅助线</div>
+        <div class="exam-subtitle">汇总生成日期：2026年12月12日  |  支持全屏作答 & 直接在题干/配图上画辅助线</div>
 
         <!-- 顶部交互控制栏 -->
         <div class="control-bar no-print">
@@ -744,7 +744,7 @@
                 </select>
                 <select class="filter-select" id="filter-error" onchange="applyFilters()">
                     <option value="ALL">全部错因</option>
-                    <option value="思路卡壳">思路卡壳</option><option value="思路卡壳 / 审题遗漏">思路卡壳 / 审题遗漏</option><option value="思路卡壳 / 计算失误">思路卡壳 / 计算失误</option><option value="概念不清">概念不清</option>
+                    <option value="审题遗漏">审题遗漏</option><option value="思路卡壳">思路卡壳</option><option value="思路卡壳 / 审题遗漏">思路卡壳 / 审题遗漏</option><option value="思路卡壳 / 计算失误">思路卡壳 / 计算失误</option><option value="概念不清">概念不清</option>
                 </select>
                 <label style="font-size:13px; color:#475569; cursor:pointer; display:flex; align-items:center; gap:4px;">
                     <input type="checkbox" id="hide-mastered" onchange="applyFilters()"> 隐藏已掌握
@@ -757,7 +757,7 @@
                 </button>
             </div>
             <div class="mode-group">
-                <span class="progress-pill" id="progress-text">已掌握 0 / 6</span>
+                <span class="progress-pill" id="progress-text">已掌握 0 / 10</span>
                 <button class="btn btn-secondary" style="padding:6px 12px; font-size:13px;" id="mode-btn" onclick="toggleFocusMode()">🎯 单题专注模式</button>
             </div>
         </div>
@@ -1348,17 +1348,17 @@
             
         </div>
         
-        <div class="problem-card" id="card-5" data-idx="5" data-id="q_0af3bf0d1c" data-subject="英语" data-error="概念不清">
+        <div class="problem-card" id="card-5" data-idx="5" data-id="q_8168c3a0dc" data-subject="物理" data-error="概念不清">
             <div class="problem-header">
                 <span class="q-num">第 5 题</span>
-                <span class="q-tag q-subj">英语</span>
-                <span class="q-tag q-topic">Unit 6 Section A 重点单词、短语与句型全套默写</span>
+                <span class="q-tag q-subj">物理</span>
+                <span class="q-tag q-topic">凸透镜成像规律实验操作（像距测量方法）</span>
                 <span class="q-tag q-err">概念不清</span>
-                <span class="q-tag q-date">2026-12-05</span>
+                <span class="q-tag q-date">2026-12-12</span>
                 <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(5, this)" title="全屏沉浸作答">
                     🖥️ 全屏
                 </button>
-                <button class="btn-mastery no-print" onclick="toggleMastery('q_0af3bf0d1c', this)" title="点击标记掌握状态">
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_8168c3a0dc', this)" title="点击标记掌握状态">
                     ⬜ 待复习
                 </button>
             </div>
@@ -1390,6 +1390,510 @@
 
             <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
             <div class="drawable-zone" id="zone-5">
+                <div class="problem-body">
+                    <p class="dictation-line">28. 在光具座上找像时，应固定透镜位置，前后移动 <span class="blank-line blank-word"></span>，直到屏上出现清晰的像，此时光屏到透镜的距离才是像距。</p>
+                </div>
+                <div class="scratch-space" id="space-5"></div>
+                <svg class="scratch-canvas no-print" id="canvas-5" data-id="q_8168c3a0dc"></svg>
+            </div>
+
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" id="sol-btn-5" onclick="toggleSolution(5)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(5, this)">🔥 做一道变式题</button>
+            </div>
+
+            <!-- 解析原位锚点（在右侧抽屉打开期间移入抽屉，关闭后原样归位） -->
+            <div class="sol-anchor" id="sol-anchor-5"></div>
+            <div class="solution-panel hidden" id="sol-5" data-idx="5" data-qid="q_8168c3a0dc" data-img="" data-has-tip="1">
+                <div class="solution-section" data-sec="error">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>你在空格中填写了 <strong><code class="inline-code">蜡烛</code></strong>。本题考察的是<strong>探究某一特定物距 $u$ 下的成像规律</strong>时的标准操作：此时“蜡烛到透镜的物距 $u$”是已经设定好的已知量（例如先固定蜡烛与透镜位置），如果要寻找最清晰的像并测出对应的像距 $v$，必须移动<strong>光屏</strong>来承接实像。若反而去前后移动蜡烛，物距 $u$ 就会发生改变，无法测量当前物距对应的像距。</p></div>
+                </div>
+                <div class="solution-section" data-sec="sol">
+                    <div class="sec-title sol-title">
+                        <span>【标准解析】</span>
+                        
+                    </div>
+                    <div class="sec-content"><li>实验中研究“物距确定时像的性质与像距”，需保持<strong>蜡烛和凸透镜的位置固定不变</strong>（即控制物距 $u$ 不变）；</li>
+<li><strong>前后移动光屏</strong>，不断调整光屏与透镜间的距离，直到光屏上出现<strong>最清晰的实像</strong>；</li>
+<li>此时光屏到凸透镜光心的距离，才是该物距下对应的<strong>像距 $v$</strong>。</li>
+<li><strong>正确答案：<code class="inline-code">光屏</code></strong>。</li></div>
+                </div>
+                <div class="solution-section" data-sec="tip">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><li><strong>定物定镜找像</strong>：找像永远<strong>动光屏</strong>；只有先调好三者共轴等高、把物距 $u$ 固定后，移动光屏才能测出真正的像距 $v$！</li></div>
+                </div>
+            </div>
+
+            
+            <div class="var-panel hidden" id="var-5">
+                <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式批注</span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_5', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_5', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_5', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter('var_5', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('var_5', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('var_5', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('var_5', this)" title="套索拖动挪位置">🧲</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_5', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_5', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_5', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('var_5')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('var_5')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_5')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_5', this)" title="加高草稿区">↕️</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-var_5">
+                    <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
+<p>在“探究凸透镜成像规律”的实验中，某同学将焦距为 $10\text{ cm}$ 的凸透镜固定在光具座 $50\text{ cm}$ 刻度线处，点燃的蜡烛放在 $25\text{ cm}$ 刻度线处。为了在光屏上找到清晰的像，接下来的操作和判断正确的是 ( )</p>
+<p>A. 固定透镜和光屏，前后移动蜡烛直到光屏出现清晰像，此时测量的是物距规律</p>
+<p>B. 固定蜡烛和透镜，前后移动光屏，直到光屏上出现最清晰的像，光屏应在 $60\text{ cm}\sim 70\text{ cm}$ 刻度之间</p>
+<p>C. 当光屏上出现稍微模糊的像时，直接记录此时光屏位置即可得到像距</p>
+<p>D. 此时光屏上能成正立、放大的实像</p></div>
+                    <div class="scratch-space" id="space-var_5"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-var_5" data-id="q_8168c3a0dc_var"></svg>
+                </div>
+                
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(5, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-5"><p><strong>变式题解析</strong>：</p>
+<p>物距 $u = 50\text{ cm} - 25\text{ cm} = 25\text{ cm} > 2f$（$2f = 20\text{ cm}$），成<strong>倒立、缩小的实像</strong>，D 错误；</p>
+<p>测量某一物距对应的像距时，应<strong>固定蜡烛和透镜，前后移动光屏</strong>找<strong>最清晰</strong>的像，A、C 错误；</p>
+<p>此时像距满足 $f < v < 2f$，即 $10\text{ cm} < v < 20\text{ cm}$，凸透镜在 $50\text{ cm}$ 处，因此光屏应在 $60\text{ cm}\sim 70\text{ cm}$ 刻度之间，<strong>B 正确</strong>。</p></div>
+                
+            </div>
+            
+        </div>
+        
+        <div class="problem-card" id="card-6" data-idx="6" data-id="q_9ccb62283a" data-subject="物理" data-error="审题遗漏">
+            <div class="problem-header">
+                <span class="q-num">第 6 题</span>
+                <span class="q-tag q-subj">物理</span>
+                <span class="q-tag q-topic">凸透镜成像实验表格数据分析（$u > 2f$ 像的大小判断）</span>
+                <span class="q-tag q-err">审题遗漏</span>
+                <span class="q-tag q-date">2026-12-12</span>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(6, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_9ccb62283a', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(6, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(6, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(6, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(6, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(6, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(6, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(6, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(6, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(6, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(6, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(6)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(6)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(6)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(6, this)" title="加高草稿区">↕️</button>
+                    
+                    <button class="tool-btn sol-tool-btn" id="sol-tool-btn-6" onclick="toggleSolution(6)" title="在右侧抽屉打开错因与解析">👁️ 解析</button>
+                </div>
+            </div>
+
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-6">
+                <div class="problem-body">
+                    <p>29. 某小组探究物距大于二倍焦距时的成像情况，测得数据如下（表二：物距大于二倍焦距时的成像数据，<strong>物高 $2.0\text{ cm}$</strong>）：</p>
+<li><strong>第 1 次</strong>：物距 $u = 40\text{ cm}$，像距 $v = 13.3\text{ cm}$，像高 $h' = 0.7\text{ cm}$</li>
+<li><strong>第 2 次</strong>：物距 $u = 30\text{ cm}$，像距 $v = 15.0\text{ cm}$，像高 $h' = 1.0\text{ cm}$</li>
+<li><strong>第 3 次</strong>：物距 $u = 24\text{ cm}$，像距 $v = 17.1\text{ cm}$，像高 $h' = 1.4\text{ cm}$</li>
+<div class='spacer'></div>
+<p>请回答下列问题：</p>
+<p class="dictation-line">(1) 由数据可知，物距大于二倍焦距时，所成的像是 <span class="blank-line blank-word"></span> 立的 <span class="blank-line blank-word"></span> 像。</p>
+<p class="dictation-line">(2) 物距由 $40\text{ cm}$ 减小到 $24\text{ cm}$ 的过程中，像距 <span class="blank-line blank-word"></span>，像高 <span class="blank-line blank-word"></span>。</p>
+<p class="dictation-line">(3) 表中像高都小于物高 $2.0\text{ cm}$，说明此时像比物 <span class="blank-line blank-word"></span>。</p>
+                </div>
+                <div class="scratch-space" id="space-6"></div>
+                <svg class="scratch-canvas no-print" id="canvas-6" data-id="q_9ccb62283a"></svg>
+            </div>
+
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" id="sol-btn-6" onclick="toggleSolution(6)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(6, this)">🔥 做一道变式题</button>
+            </div>
+
+            <!-- 解析原位锚点（在右侧抽屉打开期间移入抽屉，关闭后原样归位） -->
+            <div class="sol-anchor" id="sol-anchor-6"></div>
+            <div class="solution-panel hidden" id="sol-6" data-idx="6" data-qid="q_9ccb62283a" data-img="" data-has-tip="1">
+                <div class="solution-section" data-sec="error">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>你在第 (1)、(2) 问都答得很好，但在第 (3) 问先写了 <code class="inline-code">增大</code>，划掉后又改成了 <strong><code class="inline-code">大</code></strong>！这是典型的<strong>把第 (2) 问的“变化趋势（逐渐变大）”误代入到第 (3) 问的“绝对大小比较（像高 vs 物高）”中</strong>。虽然像高从 $0.7\text{ cm}$ 增大到了 $1.4\text{ cm}$，但它们<strong>全部都小于物高 $2.0\text{ cm}$</strong>，比较结果必然是“像比物<strong>小</strong>”。</p></div>
+                </div>
+                <div class="solution-section" data-sec="sol">
+                    <div class="sec-title sol-title">
+                        <span>【标准解析】</span>
+                        
+                    </div>
+                    <div class="sec-content"><li><strong>(1)</strong> 在光屏上承接的是实像，且 $u > 2f$ 时成<strong>倒</strong>立的<strong>实</strong>像；</li>
+<li><strong>(2)</strong> 从表格第 1 次到第 3 次，物距 $u$ 从 $40\text{ cm}$ 减小到 $24\text{ cm}$，像距 $v$ 从 $13.3\text{ cm}$ 增大到 $17.1\text{ cm}$，像高 $h'$ 从 $0.7\text{ cm}$ 增大到 $1.4\text{ cm}$，即像距<strong>变大</strong>，像高<strong>变大</strong>；</li>
+<li><strong>(3)</strong> 比较绝对数值：$0.7\text{ cm} < 2.0\text{ cm}$，$1.0\text{ cm} < 2.0\text{ cm}$，$1.4\text{ cm} < 2.0\text{ cm}$，表中三次的<strong>像高均小于物高</strong>，说明此时像比物<strong>小</strong>（成缩小像）。</li>
+<li><strong>第 (3) 问正确答案：<code class="inline-code">小</code></strong>。</li></div>
+                </div>
+                <div class="solution-section" data-sec="tip">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><li><strong>看清“在变大”还是“比物小”</strong>：成实像且 $u > 2f$ 时，虽然随着物近，像在“逐渐变大”，但只要没跨过 $2f$，像始终<strong>小于</strong>物体！填空前把“像高都<strong>小于</strong>物高”圈出来再写反义词检验。</li></div>
+                </div>
+            </div>
+
+            
+            <div class="var-panel hidden" id="var-6">
+                <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式批注</span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_6', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_6', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_6', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter('var_6', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('var_6', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('var_6', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('var_6', this)" title="套索拖动挪位置">🧲</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_6', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_6', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_6', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('var_6')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('var_6')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_6')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_6', this)" title="加高草稿区">↕️</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-var_6">
+                    <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
+<p class="dictation-line">在“探究凸透镜成像规律”实验中，保持物体高度 $h = 3.0\text{ cm}$ 不变，测得当物距 $u$ 从 $18\text{ cm}$ 减小到 $13\text{ cm}$（焦距 $f = 10\text{ cm}$）时，光屏上像的高度 $h'$ 从 $3.8\text{ cm}$ 变化到 $10.0\text{ cm}$。则在此过程中，像的大小变化是 <span class="blank-line blank-word"></span>（选填“变大”或“变小”），且所成的像比物体 <span class="blank-line blank-word"></span>（选填“大”或“小”）。</p></div>
+                    <div class="scratch-space" id="space-var_6"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-var_6" data-id="q_9ccb62283a_var"></svg>
+                </div>
+                
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(6, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-6"><p><strong>变式题解析</strong>：</p>
+<p>物距从 $18\text{ cm}$ 减小到 $13\text{ cm}$ 的过程中，像高从 $3.8\text{ cm}$ 增加到 $10.0\text{ cm}$，说明像的大小在<strong>变大</strong>；</p>
+<p>同时 $3.8\text{ cm} > 3.0\text{ cm}$ 且 $10.0\text{ cm} > 3.0\text{ cm}$（因为 $f < u < 2f$），所以此时所成的像比物体<strong>大</strong>。</p></div>
+                
+            </div>
+            
+        </div>
+        
+        <div class="problem-card" id="card-7" data-idx="7" data-id="q_f91b635f5c" data-subject="物理" data-error="概念不清">
+            <div class="problem-header">
+                <span class="q-num">第 7 题</span>
+                <span class="q-tag q-subj">物理</span>
+                <span class="q-tag q-topic">凸透镜成像动态调节（照相机物距与像距联动变化）</span>
+                <span class="q-tag q-err">概念不清</span>
+                <span class="q-tag q-date">2026-12-12</span>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(7, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_f91b635f5c', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(7, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(7, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(7, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(7, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(7, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(7, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(7, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(7, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(7, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(7, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(7)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(7)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(7)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(7, this)" title="加高草稿区">↕️</button>
+                    
+                    <button class="tool-btn sol-tool-btn" id="sol-tool-btn-7" onclick="toggleSolution(7)" title="在右侧抽屉打开错因与解析">👁️ 解析</button>
+                </div>
+            </div>
+
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-7">
+                <div class="problem-body">
+                    <p>32. 用照相机拍全身像时，要使底片上的像变大，应该 ( )</p>
+<p>A. 照相机靠近人，镜头向前伸</p>
+<p>B. 照相机靠近人，镜头向后缩</p>
+<p>C. 照相机远离人，镜头向前伸</p>
+<p>D. 照相机远离人，镜头向后缩</p>
+                </div>
+                <div class="scratch-space" id="space-7"></div>
+                <svg class="scratch-canvas no-print" id="canvas-7" data-id="q_f91b635f5c"></svg>
+            </div>
+
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" id="sol-btn-7" onclick="toggleSolution(7)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(7, this)">🔥 做一道变式题</button>
+            </div>
+
+            <!-- 解析原位锚点（在右侧抽屉打开期间移入抽屉，关闭后原样归位） -->
+            <div class="sol-anchor" id="sol-anchor-7"></div>
+            <div class="solution-panel hidden" id="sol-7" data-idx="7" data-qid="q_f91b635f5c" data-img="" data-has-tip="1">
+                <div class="solution-section" data-sec="error">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>你在原卷上圈出了题号 32 并误选了 <strong><code class="inline-code">D. 照相机远离人，镜头向后缩</code></strong>——两个方向正好全部想反了！</p>
+<li><strong>误区所在</strong>：把“照相机取景框里的画面/视角变大”或“镜头往回缩”直觉混淆了。实际上照相机底片上的像属于<strong>实像</strong>，必须严格套用实像动态口诀<strong>“物近像远像变大”</strong>（想让像变大，不仅物体与相机要拉近，而且镜头与底片之间的像距必须拉大，即镜头要往<strong>前伸</strong>）。</li></div>
+                </div>
+                <div class="solution-section" data-sec="sol">
+                    <div class="sec-title sol-title">
+                        <span>【标准解析】</span>
+                        
+                    </div>
+                    <div class="sec-content"><p>1. 照相机成倒立、缩小的<strong>实像</strong>；</p>
+<p>2. 要使底片上的<strong>像变大</strong>，必须遵循实像规律：<strong>“物近像远像变大”</strong>；</p>
+<p>3. <strong>物距变化（物近）</strong>：减小人和镜头的距离 $\rightarrow$ <strong>照相机靠近人</strong>；</p>
+<p>4. <strong>像距变化（像远）</strong>：增大镜头到胶片（底片）的距离 $\rightarrow$ <strong>镜头向前伸</strong>（远离底片）。</p>
+<li><strong>正确答案：<code class="inline-code">A</code></strong>。</li></div>
+                </div>
+                <div class="solution-section" data-sec="tip">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><li><strong>照相机调焦口诀</strong>：“<strong>想拍特写（像变大） $\rightarrow$ 人镜拉近、镜头前伸；想拍全景（像变小） $\rightarrow$ 人镜拉远、镜头后缩。</strong>”（底片在机身后面，所以镜头<strong>向前伸 = 像距变大</strong>！）</li></div>
+                </div>
+            </div>
+
+            
+            <div class="var-panel hidden" id="var-7">
+                <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式批注</span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_7', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_7', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_7', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter('var_7', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('var_7', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('var_7', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('var_7', this)" title="套索拖动挪位置">🧲</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_7', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_7', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_7', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('var_7')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('var_7')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_7')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_7', this)" title="加高草稿区">↕️</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-var_7">
+                    <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
+<p>小明用镜头焦距不变的照相机先给校园雕塑拍了一张清晰的照片，接着他想<strong>换个角度拍一张视野更广（雕塑的像变小一些）</strong>的照片，他应该 ( )</p>
+<p>A. 靠近雕塑，同时将镜头向前伸</p>
+<p>B. 靠近雕塑，同时将镜头向后缩</p>
+<p>C. 远离雕塑，同时将镜头向前伸</p>
+<p>D. 远离雕塑，同时将镜头向后缩</p></div>
+                    <div class="scratch-space" id="space-var_7"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-var_7" data-id="q_f91b635f5c_var"></svg>
+                </div>
+                
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(7, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-7"><p><strong>变式题解析</strong>：</p>
+<p>要使照片上的雕塑<strong>像变小</strong>，根据凸透镜成实像规律<strong>“物远像近像变小”</strong>：</p>
+<p>首先应增大物距，即<strong>远离雕塑</strong>；同时像距也要减小（减小镜头到底片的距离），即<strong>将镜头向后缩</strong>。</p>
+<p>故 <strong>D 正确</strong>。</p></div>
+                
+            </div>
+            
+        </div>
+        
+        <div class="problem-card" id="card-8" data-idx="8" data-id="q_13f34cc589" data-subject="物理" data-error="审题遗漏">
+            <div class="problem-header">
+                <span class="q-num">第 8 题</span>
+                <span class="q-tag q-subj">物理</span>
+                <span class="q-tag q-topic">眼睛与视力矫正（晶状体焦距调节机制）</span>
+                <span class="q-tag q-err">审题遗漏</span>
+                <span class="q-tag q-date">2026-12-12</span>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(8, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_13f34cc589', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(8, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(8, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(8, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(8, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(8, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(8, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(8, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(8, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(8, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(8, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(8)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(8)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(8)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(8, this)" title="加高草稿区">↕️</button>
+                    
+                    <button class="tool-btn sol-tool-btn" id="sol-tool-btn-8" onclick="toggleSolution(8)" title="在右侧抽屉打开错因与解析">👁️ 解析</button>
+                </div>
+            </div>
+
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-8">
+                <div class="problem-body">
+                    <p>45. 人眼从看远处的物体转为看近处的物体时，下列说法正确的是 ( )</p>
+<p>A. 晶状体变厚，会聚能力增强</p>
+<p>B. 晶状体变薄，会聚能力减弱</p>
+<p>C. 像仍成在视网膜上，晶状体不变</p>
+<p>D. 像成在视网膜前方</p>
+                </div>
+                <div class="scratch-space" id="space-8"></div>
+                <svg class="scratch-canvas no-print" id="canvas-8" data-id="q_13f34cc589"></svg>
+            </div>
+
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" id="sol-btn-8" onclick="toggleSolution(8)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(8, this)">🔥 做一道变式题</button>
+            </div>
+
+            <!-- 解析原位锚点（在右侧抽屉打开期间移入抽屉，关闭后原样归位） -->
+            <div class="sol-anchor" id="sol-anchor-8"></div>
+            <div class="solution-panel hidden" id="sol-8" data-idx="8" data-qid="q_13f34cc589" data-img="" data-has-tip="1">
+                <div class="solution-section" data-sec="error">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>本题在原卷中<strong>完全空题未作答（漏做）</strong>。结合前后第 44、48 题的答题情况来看，你已经知道“看远处时晶状体变薄”“长期近距离用眼使晶状体变厚、会聚能力变强”，但在第 45 题中因为跳题/漏看未填入答案，需要通过本题把“物近 $\rightarrow$ 折光能力要更强 $\rightarrow$ 晶状体变厚”的因果链条完全打通。</p></div>
+                </div>
+                <div class="solution-section" data-sec="sol">
+                    <div class="sec-title sol-title">
+                        <span>【标准解析】</span>
+                        
+                    </div>
+                    <div class="sec-content"><li>人眼的<strong>视网膜（相当于光屏）到晶状体的距离（像距 $v$）是固定不变的</strong>；</li>
+<li>当人眼从看远处物体转为看<strong>近处</strong>物体时，<strong>物距 $u$ 减小</strong>；</li>
+<li>为了让像依然成在固定位置的视网膜上（不让像距跟着跑大），凸透镜（晶状体）必须具有<strong>更强的会聚（折光）能力</strong>，即焦距 $f$ 变小；</li>
+<li>因此睫状体收缩，使<strong>晶状体变厚，会聚能力增强</strong>，才能将近处物体的像清晰会聚在视网膜上。</li>
+<li><strong>正确答案：<code class="inline-code">A</code></strong>。</li></div>
+                </div>
+                <div class="solution-section" data-sec="tip">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><li><strong>人眼调焦黄金因果链</strong>：像距不变 $\rightarrow$ <strong>看近（物距变小）需强折光</strong> $\rightarrow$ <strong>晶状体变厚、焦距变短、会聚能力增强</strong>；看远则相反（变薄、减弱）。</li></div>
+                </div>
+            </div>
+
+            
+            <div class="var-panel hidden" id="var-8">
+                <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式批注</span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_8', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_8', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_8', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter('var_8', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('var_8', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('var_8', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('var_8', this)" title="套索拖动挪位置">🧲</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_8', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_8', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_8', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('var_8')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('var_8')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_8')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_8', this)" title="加高草稿区">↕️</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-var_8">
+                    <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
+<p>当你抬头看黑板后，立刻低头看桌面上的课本，在把视线从黑板移向课本的过程中，关于人眼的调节，下列描述正确的是 ( )</p>
+<p>A. 晶状体变薄，对光的偏折能力变弱</p>
+<p>B. 晶状体变厚，晶状体的焦距变小</p>
+<p>C. 视网膜上的像变小，晶状体焦距变大</p>
+<p>D. 晶状体厚度不变，视网膜向后移动</p></div>
+                    <div class="scratch-space" id="space-var_8"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-var_8" data-id="q_13f34cc589_var"></svg>
+                </div>
+                
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(8, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-8"><p><strong>变式题解析</strong>：</p>
+<p>从看较远的黑板变为看较近的课本，物距减小而视网膜位置（像距）不变，因此需要<strong>晶状体变厚</strong>、折光（会聚）能力增强，即<strong>晶状体的焦距变小</strong>，<strong>B 正确</strong>，A、C、D 错误。</p></div>
+                
+            </div>
+            
+        </div>
+        
+        <div class="problem-card" id="card-9" data-idx="9" data-id="q_0af3bf0d1c" data-subject="英语" data-error="概念不清">
+            <div class="problem-header">
+                <span class="q-num">第 9 题</span>
+                <span class="q-tag q-subj">英语</span>
+                <span class="q-tag q-topic">Unit 6 Section A 重点单词、短语与句型全套默写</span>
+                <span class="q-tag q-err">概念不清</span>
+                <span class="q-tag q-date">2026-12-05</span>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(9, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_0af3bf0d1c', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(9, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(9, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(9, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(9, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(9, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(9, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(9, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(9, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(9, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(9, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(9)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(9)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(9)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(9, this)" title="加高草稿区">↕️</button>
+                    
+                    <button class="tool-btn sol-tool-btn" id="sol-tool-btn-9" onclick="toggleSolution(9)" title="在右侧抽屉打开错因与解析">👁️ 解析</button>
+                </div>
+            </div>
+
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-9">
                 <div class="problem-body">
                     <p>请根据中文及词性提示，完成 Unit 6 Section A 全部单词、短语和句型的默写：</p>
 <div class='spacer'></div>
@@ -1444,19 +1948,19 @@
 <p>9. — 你还打算做什么？ — 我也打算了解人工智能。</p>
 <p class="dictation-line"><span class="blank-line blank-sentence"></span></p>
                 </div>
-                <div class="scratch-space" id="space-5"></div>
-                <svg class="scratch-canvas no-print" id="canvas-5" data-id="q_0af3bf0d1c"></svg>
+                <div class="scratch-space" id="space-9"></div>
+                <svg class="scratch-canvas no-print" id="canvas-9" data-id="q_0af3bf0d1c"></svg>
             </div>
 
             <!-- 交互操作按钮 -->
             <div class="action-bar no-print">
-                <button class="btn btn-primary" id="sol-btn-5" onclick="toggleSolution(5)">👁️ 查看错因与解析</button>
-                <button class="btn btn-accent" onclick="toggleVariation(5, this)">🔥 做一道变式题</button>
+                <button class="btn btn-primary" id="sol-btn-9" onclick="toggleSolution(9)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(9, this)">🔥 做一道变式题</button>
             </div>
 
             <!-- 解析原位锚点（在右侧抽屉打开期间移入抽屉，关闭后原样归位） -->
-            <div class="sol-anchor" id="sol-anchor-5"></div>
-            <div class="solution-panel hidden" id="sol-5" data-idx="5" data-qid="q_0af3bf0d1c" data-img="" data-has-tip="1">
+            <div class="sol-anchor" id="sol-anchor-9"></div>
+            <div class="solution-panel hidden" id="sol-9" data-idx="9" data-qid="q_0af3bf0d1c" data-img="" data-has-tip="1">
                 <div class="solution-section" data-sec="error">
                     <div class="sec-title error-title">【错因复盘】</div>
                     <div class="sec-content"><p>本次默写需重点攻克以下薄弱环节：</p>
@@ -1519,42 +2023,42 @@
             </div>
 
             
-            <div class="var-panel hidden" id="var-5">
+            <div class="var-panel hidden" id="var-9">
                 <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
                 <div class="scratchpad-toolbar no-print">
                     <span class="toolbar-label">✏️ 变式批注</span>
                     <div class="toolbar-tools">
-                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_5', '#1e293b', this)" title="黑笔">⚫</button>
-                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_5', '#dc2626', this)" title="红笔">🔴</button>
-                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_5', '#2563eb', this)" title="蓝笔">🔵</button>
-                        <button class="tool-btn" onclick="setHighlighter('var_5', this)" title="荧光笔划重点">🖍️</button>
-                        <button class="tool-btn" onclick="setEraser('var_5', this)" title="整笔橡皮擦">🧹</button>
-                        <button class="tool-btn" onclick="setLassoErase('var_5', this)" title="画圈擦除">⭕</button>
-                        <button class="tool-btn" onclick="setLassoMove('var_5', this)" title="套索拖动挪位置">🧲</button>
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_9', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_9', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_9', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter('var_9', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('var_9', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('var_9', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('var_9', this)" title="套索拖动挪位置">🧲</button>
                         <span class="tool-sep">|</span>
-                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_5', 2.0, this)" title="细笔">细</button>
-                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_5', 3.2, this)" title="中笔">中</button>
-                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_5', 5.0, this)" title="粗笔">粗</button>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_9', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_9', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_9', 5.0, this)" title="粗笔">粗</button>
                         <span class="tool-sep">|</span>
-                        <button class="tool-btn" onclick="undoCanvas('var_5')" title="撤销">↩️</button>
-                        <button class="tool-btn" onclick="redoCanvas('var_5')" title="重做">↪️</button>
-                        <button class="tool-btn" onclick="clearCanvas('var_5')" title="清空">🗑️</button>
-                        <button class="tool-btn" onclick="toggleScratchSpace('var_5', this)" title="加高草稿区">↕️</button>
+                        <button class="tool-btn" onclick="undoCanvas('var_9')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('var_9')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_9')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_9', this)" title="加高草稿区">↕️</button>
                     </div>
                 </div>
-                <div class="drawable-zone" id="zone-var_5">
+                <div class="drawable-zone" id="zone-var_9">
                     <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
 <p>根据汉语意思完成句子：</p>
 <p>1. 确保你离开教室前关好门。</p>
 <p class="dictation-line">Make sure you <span class="blank-line blank-word"></span> <span class="blank-line blank-word"></span> the door before leaving.</p>
 <p>2. 我姐姐打算下学期努力学习物理，并了解人工智能。</p>
 <p class="dictation-line">My sister is going to <span class="blank-line blank-word"></span> <span class="blank-line blank-word"></span> <span class="blank-line blank-word"></span> physics and <span class="blank-line blank-word"></span> <span class="blank-line blank-word"></span> AI next term.</p></div>
-                    <div class="scratch-space" id="space-var_5"></div>
-                    <svg class="scratch-canvas no-print" id="canvas-var_5" data-id="q_0af3bf0d1c_var"></svg>
+                    <div class="scratch-space" id="space-var_9"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-var_9" data-id="q_0af3bf0d1c_var"></svg>
                 </div>
                 
-                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(5, this)">查看变式题解析</button>
-                <div class="var-ans hidden" id="var-ans-5"><p><strong>变式题解析</strong>：</p>
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(9, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-9"><p><strong>变式题解析</strong>：</p>
 <p>1. <strong>close / shut</strong></p>
 <p>2. <strong>work hard at</strong>；<strong>learn about</strong></p></div>
                 
@@ -1562,14 +2066,14 @@
             
         </div>
         
-        <div class="problem-card" id="card-6" data-idx="6" data-id="q_2a941e3c1e" data-subject="英语" data-error="概念不清">
+        <div class="problem-card" id="card-10" data-idx="10" data-id="q_2a941e3c1e" data-subject="英语" data-error="概念不清">
             <div class="problem-header">
-                <span class="q-num">第 6 题</span>
+                <span class="q-num">第 10 题</span>
                 <span class="q-tag q-subj">英语</span>
                 <span class="q-tag q-topic">Unit 6 Section B 重点单词、短语与句型全套默写</span>
                 <span class="q-tag q-err">概念不清</span>
                 <span class="q-tag q-date">2026-12-05</span>
-                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(6, this)" title="全屏沉浸作答">
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(10, this)" title="全屏沉浸作答">
                     🖥️ 全屏
                 </button>
                 <button class="btn-mastery no-print" onclick="toggleMastery('q_2a941e3c1e', this)" title="点击标记掌握状态">
@@ -1581,29 +2085,29 @@
             <div class="scratchpad-toolbar no-print">
                 <span class="toolbar-label">✏️ 批注</span>
                 <div class="toolbar-tools">
-                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(6, '#1e293b', this)" title="黑笔">⚫</button>
-                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(6, '#dc2626', this)" title="红笔">🔴</button>
-                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(6, '#2563eb', this)" title="蓝笔">🔵</button>
-                    <button class="tool-btn" onclick="setHighlighter(6, this)" title="荧光笔划重点">🖍️</button>
-                    <button class="tool-btn" onclick="setEraser(6, this)" title="整笔橡皮擦">🧹</button>
-                    <button class="tool-btn" onclick="setLassoErase(6, this)" title="画圈擦除">⭕</button>
-                    <button class="tool-btn" onclick="setLassoMove(6, this)" title="套索拖动挪位置">🧲</button>
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(10, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(10, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(10, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(10, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(10, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(10, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(10, this)" title="套索拖动挪位置">🧲</button>
                     <span class="tool-sep">|</span>
-                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(6, 2.0, this)" title="细笔">细</button>
-                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(6, 3.2, this)" title="中笔">中</button>
-                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(6, 5.0, this)" title="粗笔">粗</button>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(10, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(10, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(10, 5.0, this)" title="粗笔">粗</button>
                     <span class="tool-sep">|</span>
-                    <button class="tool-btn" onclick="undoCanvas(6)" title="撤销">↩️</button>
-                    <button class="tool-btn" onclick="redoCanvas(6)" title="重做">↪️</button>
-                    <button class="tool-btn" onclick="clearCanvas(6)" title="清空">🗑️</button>
-                    <button class="tool-btn" onclick="toggleScratchSpace(6, this)" title="加高草稿区">↕️</button>
+                    <button class="tool-btn" onclick="undoCanvas(10)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(10)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(10)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(10, this)" title="加高草稿区">↕️</button>
                     
-                    <button class="tool-btn sol-tool-btn" id="sol-tool-btn-6" onclick="toggleSolution(6)" title="在右侧抽屉打开错因与解析">👁️ 解析</button>
+                    <button class="tool-btn sol-tool-btn" id="sol-tool-btn-10" onclick="toggleSolution(10)" title="在右侧抽屉打开错因与解析">👁️ 解析</button>
                 </div>
             </div>
 
             <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
-            <div class="drawable-zone" id="zone-6">
+            <div class="drawable-zone" id="zone-10">
                 <div class="problem-body">
                     <p>请根据中文及词性提示，完成 Unit 6 Section B 全部单词、短语和句型的默写：</p>
 <div class='spacer'></div>
@@ -1656,19 +2160,19 @@
 <p>6. 我希望新的一年比今年更好，所以我打算制定三个新年计划（决心）。</p>
 <p class="dictation-line"><span class="blank-line blank-sentence"></span></p>
                 </div>
-                <div class="scratch-space" id="space-6"></div>
-                <svg class="scratch-canvas no-print" id="canvas-6" data-id="q_2a941e3c1e"></svg>
+                <div class="scratch-space" id="space-10"></div>
+                <svg class="scratch-canvas no-print" id="canvas-10" data-id="q_2a941e3c1e"></svg>
             </div>
 
             <!-- 交互操作按钮 -->
             <div class="action-bar no-print">
-                <button class="btn btn-primary" id="sol-btn-6" onclick="toggleSolution(6)">👁️ 查看错因与解析</button>
-                <button class="btn btn-accent" onclick="toggleVariation(6, this)">🔥 做一道变式题</button>
+                <button class="btn btn-primary" id="sol-btn-10" onclick="toggleSolution(10)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(10, this)">🔥 做一道变式题</button>
             </div>
 
             <!-- 解析原位锚点（在右侧抽屉打开期间移入抽屉，关闭后原样归位） -->
-            <div class="sol-anchor" id="sol-anchor-6"></div>
-            <div class="solution-panel hidden" id="sol-6" data-idx="6" data-qid="q_2a941e3c1e" data-img="" data-has-tip="1">
+            <div class="sol-anchor" id="sol-anchor-10"></div>
+            <div class="solution-panel hidden" id="sol-10" data-idx="10" data-qid="q_2a941e3c1e" data-img="" data-has-tip="1">
                 <div class="solution-section" data-sec="error">
                     <div class="sec-title error-title">【错因复盘】</div>
                     <div class="sec-content"><p>本次默写需重点攻克以下薄弱环节：</p>
@@ -1731,41 +2235,41 @@
             </div>
 
             
-            <div class="var-panel hidden" id="var-6">
+            <div class="var-panel hidden" id="var-10">
                 <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
                 <div class="scratchpad-toolbar no-print">
                     <span class="toolbar-label">✏️ 变式批注</span>
                     <div class="toolbar-tools">
-                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_6', '#1e293b', this)" title="黑笔">⚫</button>
-                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_6', '#dc2626', this)" title="红笔">🔴</button>
-                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_6', '#2563eb', this)" title="蓝笔">🔵</button>
-                        <button class="tool-btn" onclick="setHighlighter('var_6', this)" title="荧光笔划重点">🖍️</button>
-                        <button class="tool-btn" onclick="setEraser('var_6', this)" title="整笔橡皮擦">🧹</button>
-                        <button class="tool-btn" onclick="setLassoErase('var_6', this)" title="画圈擦除">⭕</button>
-                        <button class="tool-btn" onclick="setLassoMove('var_6', this)" title="套索拖动挪位置">🧲</button>
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_10', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_10', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_10', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter('var_10', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('var_10', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('var_10', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('var_10', this)" title="套索拖动挪位置">🧲</button>
                         <span class="tool-sep">|</span>
-                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_6', 2.0, this)" title="细笔">细</button>
-                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_6', 3.2, this)" title="中笔">中</button>
-                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_6', 5.0, this)" title="粗笔">粗</button>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_10', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_10', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_10', 5.0, this)" title="粗笔">粗</button>
                         <span class="tool-sep">|</span>
-                        <button class="tool-btn" onclick="undoCanvas('var_6')" title="撤销">↩️</button>
-                        <button class="tool-btn" onclick="redoCanvas('var_6')" title="重做">↪️</button>
-                        <button class="tool-btn" onclick="clearCanvas('var_6')" title="清空">🗑️</button>
-                        <button class="tool-btn" onclick="toggleScratchSpace('var_6', this)" title="加高草稿区">↕️</button>
+                        <button class="tool-btn" onclick="undoCanvas('var_10')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('var_10')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_10')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_10', this)" title="加高草稿区">↕️</button>
                     </div>
                 </div>
-                <div class="drawable-zone" id="zone-var_6">
+                <div class="drawable-zone" id="zone-var_10">
                     <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
 <p>用所给词的适当形式填空：</p>
 <p class="dictation-line">1. Eating more vegetables is good for your <span class="blank-line blank-word"></span> (healthy).</p>
 <p class="dictation-line">2. Our English teacher is always <span class="blank-line blank-word"></span> (energy) in class.</p>
 <p class="dictation-line">3. Let's make our <span class="blank-line blank-word"></span> (New Year) resolutions right now!</p></div>
-                    <div class="scratch-space" id="space-var_6"></div>
-                    <svg class="scratch-canvas no-print" id="canvas-var_6" data-id="q_2a941e3c1e_var"></svg>
+                    <div class="scratch-space" id="space-var_10"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-var_10" data-id="q_2a941e3c1e_var"></svg>
                 </div>
                 
-                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(6, this)">查看变式题解析</button>
-                <div class="var-ans hidden" id="var-ans-6"><p><strong>变式题解析</strong>：</p>
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(10, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-10"><p><strong>变式题解析</strong>：</p>
 <p>1. <strong>health</strong></p>
 <p>2. <strong>energetic</strong></p>
 <p>3. <strong>New Year's</strong></p></div>
@@ -1779,7 +2283,7 @@
         <!-- 单题专注模式底部导航 -->
         <div class="single-nav hidden no-print" id="single-nav">
             <button class="btn btn-outline" onclick="prevCard()">⬅️ 上一题</button>
-            <span id="single-indicator" style="font-size:14px; font-weight:600; color:#334155;">1 / 6</span>
+            <span id="single-indicator" style="font-size:14px; font-weight:600; color:#334155;">1 / 10</span>
             <button class="btn btn-outline" onclick="nextCard()">下一题 ➡️</button>
             <button class="btn btn-accent" onclick="randomCard()">🎲 随机抽一题</button>
         </div>

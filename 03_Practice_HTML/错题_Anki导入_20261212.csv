@@ -1,0 +1,57 @@
+﻿Front,Back,Tags
+"<div style=""font-size: 15px; font-weight: bold; color: #1f4e79; margin-bottom: 8px;"">
+                [物理] 凸透镜成像规律实验操作（像距测量方法） (2026-12-12)
+            </div>
+            <div style=""font-size: 14px; line-height: 1.6;"">
+                <p class=""dictation-line"">28. 在光具座上找像时，应固定透镜位置，前后移动 <span class=""blank-line blank-word""></span>，直到屏上出现清晰的像，此时光屏到透镜的距离才是像距。</p>
+            </div>","<div style=""margin-bottom: 10px; border-left: 3px solid #d9534f; padding-left: 8px;"">
+                <b style=""color: #d9534f;"">【错因复盘】</b><br/><p>你在空格中填写了 <strong><code class=""inline-code"">蜡烛</code></strong>。本题考察的是<strong>探究某一特定物距 $u$ 下的成像规律</strong>时的标准操作：此时“蜡烛到透镜的物距 $u$”是已经设定好的已知量（例如先固定蜡烛与透镜位置），如果要寻找最清晰的像并测出对应的像距 $v$，必须移动<strong>光屏</strong>来承接实像。若反而去前后移动蜡烛，物距 $u$ 就会发生改变，无法测量当前物距对应的像距。</p>
+            </div>
+            <div style=""margin-bottom: 10px; border-left: 3px solid #2e6da4; padding-left: 8px;"">
+                <b style=""color: #2e6da4;"">【标准解析】</b><br/><li>实验中研究“物距确定时像的性质与像距”，需保持<strong>蜡烛和凸透镜的位置固定不变</strong>（即控制物距 $u$ 不变）；</li> <li><strong>前后移动光屏</strong>，不断调整光屏与透镜间的距离，直到光屏上出现<strong>最清晰的实像</strong>；</li> <li>此时光屏到凸透镜光心的距离，才是该物距下对应的<strong>像距 $v$</strong>。</li> <li><strong>正确答案：<code class=""inline-code"">光屏</code></strong>。</li>
+            </div>
+            <div style=""margin-bottom: 10px; border-left: 3px solid #f0ad4e; padding-left: 8px;"">
+                <b style=""color: #f0ad4e;"">【秒杀技巧/核心口诀】</b><br/><li><strong>定物定镜找像</strong>：找像永远<strong>动光屏</strong>；只有先调好三者共轴等高、把物距 $u$ 固定后，移动光屏才能测出真正的像距 $v$！</li>
+            </div>",物理 凸透镜成像规律实验操作（像距测量方法） 概念不清 2026-12-12
+"<div style=""font-size: 15px; font-weight: bold; color: #1f4e79; margin-bottom: 8px;"">
+                [物理] 凸透镜成像实验表格数据分析（$u > 2f$ 像的大小判断） (2026-12-12)
+            </div>
+            <div style=""font-size: 14px; line-height: 1.6;"">
+                <p>29. 某小组探究物距大于二倍焦距时的成像情况，测得数据如下（表二：物距大于二倍焦距时的成像数据，<strong>物高 $2.0\text{ cm}$</strong>）：</p> <li><strong>第 1 次</strong>：物距 $u = 40\text{ cm}$，像距 $v = 13.3\text{ cm}$，像高 $h' = 0.7\text{ cm}$</li> <li><strong>第 2 次</strong>：物距 $u = 30\text{ cm}$，像距 $v = 15.0\text{ cm}$，像高 $h' = 1.0\text{ cm}$</li> <li><strong>第 3 次</strong>：物距 $u = 24\text{ cm}$，像距 $v = 17.1\text{ cm}$，像高 $h' = 1.4\text{ cm}$</li> <div class='spacer'></div> <p>请回答下列问题：</p> <p class=""dictation-line"">(1) 由数据可知，物距大于二倍焦距时，所成的像是 <span class=""blank-line blank-word""></span> 立的 <span class=""blank-line blank-word""></span> 像。</p> <p class=""dictation-line"">(2) 物距由 $40\text{ cm}$ 减小到 $24\text{ cm}$ 的过程中，像距 <span class=""blank-line blank-word""></span>，像高 <span class=""blank-line blank-word""></span>。</p> <p class=""dictation-line"">(3) 表中像高都小于物高 $2.0\text{ cm}$，说明此时像比物 <span class=""blank-line blank-word""></span>。</p>
+            </div>","<div style=""margin-bottom: 10px; border-left: 3px solid #d9534f; padding-left: 8px;"">
+                <b style=""color: #d9534f;"">【错因复盘】</b><br/><p>你在第 (1)、(2) 问都答得很好，但在第 (3) 问先写了 <code class=""inline-code"">增大</code>，划掉后又改成了 <strong><code class=""inline-code"">大</code></strong>！这是典型的<strong>把第 (2) 问的“变化趋势（逐渐变大）”误代入到第 (3) 问的“绝对大小比较（像高 vs 物高）”中</strong>。虽然像高从 $0.7\text{ cm}$ 增大到了 $1.4\text{ cm}$，但它们<strong>全部都小于物高 $2.0\text{ cm}$</strong>，比较结果必然是“像比物<strong>小</strong>”。</p>
+            </div>
+            <div style=""margin-bottom: 10px; border-left: 3px solid #2e6da4; padding-left: 8px;"">
+                <b style=""color: #2e6da4;"">【标准解析】</b><br/><li><strong>(1)</strong> 在光屏上承接的是实像，且 $u > 2f$ 时成<strong>倒</strong>立的<strong>实</strong>像；</li> <li><strong>(2)</strong> 从表格第 1 次到第 3 次，物距 $u$ 从 $40\text{ cm}$ 减小到 $24\text{ cm}$，像距 $v$ 从 $13.3\text{ cm}$ 增大到 $17.1\text{ cm}$，像高 $h'$ 从 $0.7\text{ cm}$ 增大到 $1.4\text{ cm}$，即像距<strong>变大</strong>，像高<strong>变大</strong>；</li> <li><strong>(3)</strong> 比较绝对数值：$0.7\text{ cm} < 2.0\text{ cm}$，$1.0\text{ cm} < 2.0\text{ cm}$，$1.4\text{ cm} < 2.0\text{ cm}$，表中三次的<strong>像高均小于物高</strong>，说明此时像比物<strong>小</strong>（成缩小像）。</li> <li><strong>第 (3) 问正确答案：<code class=""inline-code"">小</code></strong>。</li>
+            </div>
+            <div style=""margin-bottom: 10px; border-left: 3px solid #f0ad4e; padding-left: 8px;"">
+                <b style=""color: #f0ad4e;"">【秒杀技巧/核心口诀】</b><br/><li><strong>看清“在变大”还是“比物小”</strong>：成实像且 $u > 2f$ 时，虽然随着物近，像在“逐渐变大”，但只要没跨过 $2f$，像始终<strong>小于</strong>物体！填空前把“像高都<strong>小于</strong>物高”圈出来再写反义词检验。</li>
+            </div>",物理 凸透镜成像实验表格数据分析（$u > 2f$ 像的大小判断） 审题遗漏 2026-12-12
+"<div style=""font-size: 15px; font-weight: bold; color: #1f4e79; margin-bottom: 8px;"">
+                [物理] 凸透镜成像动态调节（照相机物距与像距联动变化） (2026-12-12)
+            </div>
+            <div style=""font-size: 14px; line-height: 1.6;"">
+                <p>32. 用照相机拍全身像时，要使底片上的像变大，应该 ( )</p> <p>A. 照相机靠近人，镜头向前伸</p> <p>B. 照相机靠近人，镜头向后缩</p> <p>C. 照相机远离人，镜头向前伸</p> <p>D. 照相机远离人，镜头向后缩</p>
+            </div>","<div style=""margin-bottom: 10px; border-left: 3px solid #d9534f; padding-left: 8px;"">
+                <b style=""color: #d9534f;"">【错因复盘】</b><br/><p>你在原卷上圈出了题号 32 并误选了 <strong><code class=""inline-code"">D. 照相机远离人，镜头向后缩</code></strong>——两个方向正好全部想反了！</p> <li><strong>误区所在</strong>：把“照相机取景框里的画面/视角变大”或“镜头往回缩”直觉混淆了。实际上照相机底片上的像属于<strong>实像</strong>，必须严格套用实像动态口诀<strong>“物近像远像变大”</strong>（想让像变大，不仅物体与相机要拉近，而且镜头与底片之间的像距必须拉大，即镜头要往<strong>前伸</strong>）。</li>
+            </div>
+            <div style=""margin-bottom: 10px; border-left: 3px solid #2e6da4; padding-left: 8px;"">
+                <b style=""color: #2e6da4;"">【标准解析】</b><br/><p>1. 照相机成倒立、缩小的<strong>实像</strong>；</p> <p>2. 要使底片上的<strong>像变大</strong>，必须遵循实像规律：<strong>“物近像远像变大”</strong>；</p> <p>3. <strong>物距变化（物近）</strong>：减小人和镜头的距离 $\rightarrow$ <strong>照相机靠近人</strong>；</p> <p>4. <strong>像距变化（像远）</strong>：增大镜头到胶片（底片）的距离 $\rightarrow$ <strong>镜头向前伸</strong>（远离底片）。</p> <li><strong>正确答案：<code class=""inline-code"">A</code></strong>。</li>
+            </div>
+            <div style=""margin-bottom: 10px; border-left: 3px solid #f0ad4e; padding-left: 8px;"">
+                <b style=""color: #f0ad4e;"">【秒杀技巧/核心口诀】</b><br/><li><strong>照相机调焦口诀</strong>：“<strong>想拍特写（像变大） $\rightarrow$ 人镜拉近、镜头前伸；想拍全景（像变小） $\rightarrow$ 人镜拉远、镜头后缩。</strong>”（底片在机身后面，所以镜头<strong>向前伸 = 像距变大</strong>！）</li>
+            </div>",物理 凸透镜成像动态调节（照相机物距与像距联动变化） 概念不清 2026-12-12
+"<div style=""font-size: 15px; font-weight: bold; color: #1f4e79; margin-bottom: 8px;"">
+                [物理] 眼睛与视力矫正（晶状体焦距调节机制） (2026-12-12)
+            </div>
+            <div style=""font-size: 14px; line-height: 1.6;"">
+                <p>45. 人眼从看远处的物体转为看近处的物体时，下列说法正确的是 ( )</p> <p>A. 晶状体变厚，会聚能力增强</p> <p>B. 晶状体变薄，会聚能力减弱</p> <p>C. 像仍成在视网膜上，晶状体不变</p> <p>D. 像成在视网膜前方</p>
+            </div>","<div style=""margin-bottom: 10px; border-left: 3px solid #d9534f; padding-left: 8px;"">
+                <b style=""color: #d9534f;"">【错因复盘】</b><br/><p>本题在原卷中<strong>完全空题未作答（漏做）</strong>。结合前后第 44、48 题的答题情况来看，你已经知道“看远处时晶状体变薄”“长期近距离用眼使晶状体变厚、会聚能力变强”，但在第 45 题中因为跳题/漏看未填入答案，需要通过本题把“物近 $\rightarrow$ 折光能力要更强 $\rightarrow$ 晶状体变厚”的因果链条完全打通。</p>
+            </div>
+            <div style=""margin-bottom: 10px; border-left: 3px solid #2e6da4; padding-left: 8px;"">
+                <b style=""color: #2e6da4;"">【标准解析】</b><br/><li>人眼的<strong>视网膜（相当于光屏）到晶状体的距离（像距 $v$）是固定不变的</strong>；</li> <li>当人眼从看远处物体转为看<strong>近处</strong>物体时，<strong>物距 $u$ 减小</strong>；</li> <li>为了让像依然成在固定位置的视网膜上（不让像距跟着跑大），凸透镜（晶状体）必须具有<strong>更强的会聚（折光）能力</strong>，即焦距 $f$ 变小；</li> <li>因此睫状体收缩，使<strong>晶状体变厚，会聚能力增强</strong>，才能将近处物体的像清晰会聚在视网膜上。</li> <li><strong>正确答案：<code class=""inline-code"">A</code></strong>。</li>
+            </div>
+            <div style=""margin-bottom: 10px; border-left: 3px solid #f0ad4e; padding-left: 8px;"">
+                <b style=""color: #f0ad4e;"">【秒杀技巧/核心口诀】</b><br/><li><strong>人眼调焦黄金因果链</strong>：像距不变 $\rightarrow$ <strong>看近（物距变小）需强折光</strong> $\rightarrow$ <strong>晶状体变厚、焦距变短、会聚能力增强</strong>；看远则相反（变薄、减弱）。</li>
+            </div>",物理 眼睛与视力矫正（晶状体焦距调节机制） 审题遗漏 2026-12-12
