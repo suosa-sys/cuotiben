@@ -733,7 +733,7 @@
         </div>
 
         <div class="exam-title">无纸化错题重做本 · 数学专项</div>
-        <div class="exam-subtitle">科目专项：数学错题本（共 3 题）  |  支持全屏作答 & 直接在题干/配图上画辅助线</div>
+        <div class="exam-subtitle">科目专项：数学错题本（共 5 题）  |  支持全屏作答 & 直接在题干/配图上画辅助线</div>
 
         <!-- 顶部交互控制栏 -->
         <div class="control-bar no-print">
@@ -744,7 +744,7 @@
                 </select>
                 <select class="filter-select" id="filter-error" onchange="applyFilters()">
                     <option value="ALL">全部错因</option>
-                    <option value="思路卡壳">思路卡壳</option><option value="思路卡壳 / 审题遗漏">思路卡壳 / 审题遗漏</option><option value="思路卡壳 / 计算失误">思路卡壳 / 计算失误</option>
+                    <option value="审题遗漏">审题遗漏</option><option value="思路卡壳">思路卡壳</option><option value="思路卡壳 / 审题遗漏">思路卡壳 / 审题遗漏</option><option value="思路卡壳 / 计算失误">思路卡壳 / 计算失误</option>
                 </select>
                 <label style="font-size:13px; color:#475569; cursor:pointer; display:flex; align-items:center; gap:4px;">
                     <input type="checkbox" id="hide-mastered" onchange="applyFilters()"> 隐藏已掌握
@@ -757,7 +757,7 @@
                 </button>
             </div>
             <div class="mode-group">
-                <span class="progress-pill" id="progress-text">已掌握 0 / 3</span>
+                <span class="progress-pill" id="progress-text">已掌握 0 / 5</span>
                 <button class="btn btn-secondary" style="padding:6px 12px; font-size:13px;" id="mode-btn" onclick="toggleFocusMode()">🎯 单题专注模式</button>
             </div>
         </div>
@@ -1202,12 +1202,299 @@
             
         </div>
         
+        <div class="problem-card" id="card-4" data-idx="4" data-id="q_bb0f05a06b" data-subject="数学" data-error="审题遗漏">
+            <div class="problem-header">
+                <span class="q-num">第 4 题</span>
+                <span class="q-tag q-subj">数学</span>
+                <span class="q-tag q-topic">一线三等角全等模型（等腰直角三角形、等边三角形与角平分线综合）</span>
+                <span class="q-tag q-err">审题遗漏</span>
+                <span class="q-tag q-date">2026-12-13</span>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(4, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_bb0f05a06b', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(4, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(4, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(4, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(4, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(4, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(4, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(4, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(4, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(4, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(4, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(4)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(4)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(4)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(4, this)" title="加高草稿区">↕️</button>
+                    <span class="tool-sep">|</span><button class="tool-btn pin-fig-btn" onclick="openPinFigure('../assets/20261213_math_q19_triangles.png', '第 4 题配图')" title="悬浮画中画看图（写步骤/看解析不丢图）">📌 浮窗</button>
+                    <button class="tool-btn sol-tool-btn" id="sol-tool-btn-4" onclick="toggleSolution(4)" title="在右侧抽屉打开错因与解析">👁️ 解析</button>
+                </div>
+            </div>
+
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-4">
+                <div class="problem-body">
+                    <p>19. $\triangle ABC$ 和 $\triangle ECD$ 在线段 $BD$ 的同侧，且边 $BC$ 与 $CD$ 在同一直线上，$AB = CD$，$BC = ED$，连接 $AC$、$EC$、$AE$。</p>
+<div class='spacer'></div>
+<p><div class="img-container"><img src="../assets/20261213_math_q19_triangles.png" /></div></p>
+<div class='spacer'></div>
+<p class="dictation-line">(1) 在图 1 中，$\angle ABC = \angle EDC = 90^\circ$，$\triangle ACE$ 的形状为 <span class="blank-line blank-word"></span>；</p>
+<p>(2) 如图 2，若 $\angle ABC = \angle EDC = 60^\circ$，请判断 $\triangle ACE$ 的形状，并说明理由；</p>
+<p>(3) 如图 3，若 $\angle ABC = \angle EDC = 120^\circ$，$\angle BAC$ 和 $\angle CED$ 的角平分线交于点 $P$，请直接写出 $\angle P$ 的度数。</p>
+                </div>
+                <div class="scratch-space" id="space-4"></div>
+                <svg class="scratch-canvas no-print" id="canvas-4" data-id="q_bb0f05a06b"></svg>
+            </div>
+
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" id="sol-btn-4" onclick="toggleSolution(4)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(4, this)">🔥 做一道变式题</button>
+            </div>
+
+            <!-- 解析原位锚点（在右侧抽屉打开期间移入抽屉，关闭后原样归位） -->
+            <div class="sol-anchor" id="sol-anchor-4"></div>
+            <div class="solution-panel hidden" id="sol-4" data-idx="4" data-qid="q_bb0f05a06b" data-img="../assets/20261213_math_q19_triangles.png" data-has-tip="1">
+                <div class="solution-section" data-sec="error">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>你在原卷中第 (2)、(3) 问都做对了（(2) 证明出等边三角形，(3) 写出 $\angle P = 90^\circ$），但<strong>第 (1) 问只填了 <code class="inline-code">等腰三角形</code>，漏掉了“直角”二字</strong>。遇到“判断三角形形状”的填空题，一定要<strong>同时检查“边关系（等腰/等边）”和“角关系（直角/锐角/钝角）”</strong>，不能只证出 $AC = EC$ 就收笔。</p></div>
+                </div>
+                <div class="solution-section" data-sec="sol">
+                    <div class="sec-title sol-title">
+                        <span>【标准解析】</span>
+                        <button class="btn-mini-pin no-print" onclick="openPinFigure('../assets/20261213_math_q19_triangles.png', '第 4 题配图')">📌 浮窗对照原图</button>
+                    </div>
+                    <div class="sec-content"><li><strong>(1) 图 1 结论：<code class="inline-code">等腰直角三角形</code></strong></li>
+<li>由 $AB = CD$、$\angle B = \angle D = 90^\circ$、$BC = ED$，得 <strong>$\triangle ABC \cong \triangle CDE$ ($\text{SAS}$)</strong>，故 <strong>$AC = EC$</strong> 且 $\angle BAC = \angle ECD$；</li>
+<li>在 $\text{Rt}\triangle ABC$ 中，$\angle BAC + \angle ACB = 90^\circ$，故 $\angle ACB + \angle ECD = 90^\circ$，因此 $\angle ACE = 180^\circ - 90^\circ = \mathbf{90^\circ}$，所以 $\triangle ACE$ 是<strong>等腰直角三角形</strong>。</li>
+<li><strong>(2) 图 2 结论：<code class="inline-code">等边三角形</code></strong></li>
+<li>同理可证 <strong>$\triangle ABC \cong \triangle CDE$ ($\text{SAS}$)</strong>，得 <strong>$AC = EC$</strong> 且 $\angle BAC = \angle ECD$；</li>
+<li>在 $\triangle ABC$ 中，$\angle BAC + \angle ACB = 180^\circ - 60^\circ = 120^\circ$，故 $\angle ACB + \angle ECD = 120^\circ$，从而 $\angle ACE = 180^\circ - 120^\circ = \mathbf{60^\circ}$；</li>
+<li><strong>有一个角为 $60^\circ$ 的等腰三角形是等边三角形</strong>。</li>
+<li><strong>(3) 图 3 结论：$\angle P = \mathbf{90^\circ}$</strong></li>
+<li>同理 $\triangle ABC \cong \triangle CDE$ ($\text{SAS}$)，得 $AC = EC$，设 $\angle BAC = \angle ECD = \alpha$，$\angle ACB = \angle CED = \beta$；</li>
+<li>则 $\alpha + \beta = 180^\circ - 120^\circ = 60^\circ$，从而 $\angle ACE = 180^\circ - (\beta + \alpha) = 120^\circ$；</li>
+<li>在等腰 $\triangle ACE$ 中，$\angle CAE = \angle CEA = \frac{180^\circ - 120^\circ}{2} = 30^\circ$；</li>
+<li>又 $AP$、$EP$ 分别平分 $\angle BAC$、$\angle CED$，故在 $\triangle APE$ 中：</li>
+<p>$$\angle PAE + \angle PEA = \left(\frac{1}{2}\alpha + 30^\circ\right) + \left(\frac{1}{2}\beta + 30^\circ\right) = \frac{1}{2}(\alpha + \beta) + 60^\circ = 30^\circ + 60^\circ = 90^\circ$$</p>
+<li>因此 <strong>$\angle P = 180^\circ - 90^\circ = 90^\circ$</strong>。</li></div>
+                </div>
+                <div class="solution-section" data-sec="tip">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><li><strong>一线三等角通法</strong>：只要 $\angle B = \angle D = \theta$ 且 $AB = CD,\ BC = ED$，必有 $\triangle ABC \cong \triangle CDE$，进而必有 <strong>$AC = EC$ 且顶角 $\angle ACE = \theta$</strong>！所以图 1（$90^\circ$）是<strong>等腰直角</strong>，图 2（$60^\circ$）是<strong>等边</strong>，图 3（$120^\circ$）是<strong>顶角 $120^\circ$ 的等腰</strong>，判断形状永远“边角双查”！</li></div>
+                </div>
+            </div>
+
+            
+            <div class="var-panel hidden" id="var-4">
+                <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式批注</span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_4', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_4', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_4', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter('var_4', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('var_4', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('var_4', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('var_4', this)" title="套索拖动挪位置">🧲</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_4', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_4', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_4', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('var_4')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('var_4')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_4')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_4', this)" title="加高草稿区">↕️</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-var_4">
+                    <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
+<p>在如图 1 的“一线三直角”模型中，已知 $\angle ABC = \angle EDC = 90^\circ$，$B, C, D$ 三点共线，且 $AC \perp CE$，$AB = 3$，$BC = 4$，则线段 $AE$ 的长为 ( )</p>
+<p>A. $5$</p>
+<p>B. $5\sqrt{2}$</p>
+<p>C. $7$</p>
+<p>D. $2\sqrt{5}$</p></div>
+                    <div class="scratch-space" id="space-var_4"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-var_4" data-id="q_bb0f05a06b_var"></svg>
+                </div>
+                
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(4, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-4"><p><strong>变式题解析</strong>：</p>
+<p>由 $\angle ABC = \angle EDC = \angle ACE = 90^\circ$ 可证 $\triangle ABC \cong \triangle CDE$（若已知 $AC = CE$）或先算在 $\text{Rt}\triangle ABC$ 中 $AC = \sqrt{3^2 + 4^2} = 5$；</p>
+<p>若题目还满足 $AC = CE$（即 $AB = CD = 3,\ BC = DE = 4$），则 $\triangle ACE$ 为等腰直角三角形，斜边 $AE = \sqrt{5^2 + 5^2} = \mathbf{5\sqrt{2}}$，选 <strong>B</strong>。</p></div>
+                
+            </div>
+            
+        </div>
+        
+        <div class="problem-card" id="card-5" data-idx="5" data-id="q_1b87e488cb" data-subject="数学" data-error="思路卡壳">
+            <div class="problem-header">
+                <span class="q-num">第 5 题</span>
+                <span class="q-tag q-subj">数学</span>
+                <span class="q-tag q-topic">一次函数综合（解析式、铅垂法面积存在性、直角三角形存在性）</span>
+                <span class="q-tag q-err">思路卡壳</span>
+                <span class="q-tag q-date">2026-12-13</span>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(5, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_1b87e488cb', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(5, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(5, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(5, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(5, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(5, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(5, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(5, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(5, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(5, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(5, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(5)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(5)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(5)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(5, this)" title="加高草稿区">↕️</button>
+                    <span class="tool-sep">|</span><button class="tool-btn pin-fig-btn" onclick="openPinFigure('../assets/20261213_math_q20_coords.png', '第 5 题配图')" title="悬浮画中画看图（写步骤/看解析不丢图）">📌 浮窗</button>
+                    <button class="tool-btn sol-tool-btn" id="sol-tool-btn-5" onclick="toggleSolution(5)" title="在右侧抽屉打开错因与解析">👁️ 解析</button>
+                </div>
+            </div>
+
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-5">
+                <div class="problem-body">
+                    <p>20. 如图，在平面直角坐标系中，直线 $AB: y = kx + b$ 与 $x$ 轴交于点 $A(6, 0)$，与 $y$ 轴交于点 $B(0, 6)$，与直线 $CD$ 交于点 $E$。已知点 $D$ 的坐标为 $(0, 2)$，点 $C$ 在 $A$ 的左侧且 $AC = 12$。</p>
+<div class='spacer'></div>
+<p><div class="img-container"><img src="../assets/20261213_math_q20_coords.png" /></div></p>
+<div class='spacer'></div>
+<p>(1) 分别求出直线 $AB$ 和直线 $CD$ 的表达式；</p>
+<p>(2) 在直线 $CD$ 上，是否存在一点 $P$，使得 $S_{\triangle BEP} = 8$，若存在，请求出点 $P$ 的坐标；若不存在，请说明理由；</p>
+<p>(3) 在坐标轴上，是否存在一点 $Q$，使得 $\triangle BEQ$ 是以 $BE$ 为直角边的直角三角形，若存在，请直接写出点 $Q$ 的坐标；若不存在，请说明理由。</p>
+                </div>
+                <div class="scratch-space" id="space-5"></div>
+                <svg class="scratch-canvas no-print" id="canvas-5" data-id="q_1b87e488cb"></svg>
+            </div>
+
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" id="sol-btn-5" onclick="toggleSolution(5)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(5, this)">🔥 做一道变式题</button>
+            </div>
+
+            <!-- 解析原位锚点（在右侧抽屉打开期间移入抽屉，关闭后原样归位） -->
+            <div class="sol-anchor" id="sol-anchor-5"></div>
+            <div class="solution-panel hidden" id="sol-5" data-idx="5" data-qid="q_1b87e488cb" data-img="../assets/20261213_math_q20_coords.png" data-has-tip="1">
+                <div class="solution-section" data-sec="error">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>本题在原卷中<strong>完全未动笔（跳题空白）</strong>，主要卡在两类常见压轴考点上：</p>
+<p>1. <strong>第 (2) 问不会拆面积</strong>：看到 $\triangle BEP$ 的三边都不在坐标轴上，不知道利用<strong>公共直线 $CD$ 上的点 $D(0, 2)$ 与 $B(0, 6)$ 在 $y$ 轴上形成固定底边 $BD = 4$</strong>，直接用水平宽 $|x_P - x_E|$ 一步算出面积；</p>
+<p>2. <strong>第 (3) 问直角三角形分类遗漏</strong>：不会用“<strong>两直线垂直斜率乘积 $k_1 \cdot k_2 = -1$</strong>”或等腰直角三角形几何特征来找垂直点 $Q$。</p></div>
+                </div>
+                <div class="solution-section" data-sec="sol">
+                    <div class="sec-title sol-title">
+                        <span>【标准解析】</span>
+                        <button class="btn-mini-pin no-print" onclick="openPinFigure('../assets/20261213_math_q20_coords.png', '第 5 题配图')">📌 浮窗对照原图</button>
+                    </div>
+                    <div class="sec-content"><li><strong>(1) 求两直线表达式</strong></li>
+<li>直线 $AB$ 过 $A(6, 0)$、$B(0, 6)$，代入 $y = kx + b$ 得 $b = 6$，$6k + 6 = 0 \Rightarrow k = -1$，故直线 $AB$：<strong>$y = -x + 6$</strong>；</li>
+<li>因为点 $C$ 在 $A(6, 0)$ 左侧且 $AC = 12$，所以 $x_C = 6 - 12 = -6$，即 <strong>$C(-6, 0)$</strong>；</li>
+<li>设直线 $CD$ 为 $y = k'x + b'$，代入 $C(-6, 0)$、$D(0, 2)$ 得 $b' = 2$，$-6k' + 2 = 0 \Rightarrow k' = \frac{1}{3}$，故直线 $CD$：<strong>$y = \frac{1}{3}x + 2$</strong>。</li>
+<div class='spacer'></div>
+<li><strong>(2) 求点 $P$ 坐标（使 $S_{\triangle BEP} = 8$）</strong></li>
+<li>联立 $\begin{cases} y = -x + 6 \\ y = \frac{1}{3}x + 2 \end{cases}$，解得 $x = 3,\ y = 3$，故交点 <strong>$E(3, 3)$</strong>；</li>
+<li>点 $B(0, 6)$ 与 $D(0, 2)$ 都在 $y$ 轴上，故 <strong>$BD = 6 - 2 = 4$</strong>；</li>
+<li>设 $P\left(t,\ \frac{1}{3}t + 2\right)$。因为 $D, E, P$ 共线，以 $BD$ 为公共竖直截距差，无论 $P$ 在 $E$ 左侧还是右侧，均有：</li>
+<p>$$S_{\triangle BEP} = \frac{1}{2} \cdot BD \cdot |x_P - x_E| = \frac{1}{2} \times 4 \times |t - 3| = 2|t - 3|$$</p>
+<li>令 $2|t - 3| = 8 \Rightarrow |t - 3| = 4 \Rightarrow t = 7$ 或 $t = -1$：</li>
+<li>当 $t = 7$ 时，$y = \frac{1}{3}\times 7 + 2 = \frac{13}{3} \Rightarrow \mathbf{P_1\left(7,\ \frac{13}{3}\right)}$；</li>
+<li>当 $t = -1$ 时，$y = \frac{1}{3}\times (-1) + 2 = \frac{5}{3} \Rightarrow \mathbf{P_2\left(-1,\ \frac{5}{3}\right)}$。</li>
+<div class='spacer'></div>
+<li><strong>(3) 求坐标轴上点 $Q$（使 $\triangle BEQ$ 以 $BE$ 为直角边）</strong></li>
+<li>由 $B(0, 6)$、$E(3, 3)$，知直线 $BE$ 的斜率 $k_{BE} = -1$。因为 <strong>$BE$ 是直角边</strong>，所以直角顶点只能是 <strong>$B$</strong> 或 <strong>$E$</strong>：</li>
+<li><strong>情况一：$\angle EBQ = 90^\circ$（直角在 $B$）</strong></li>
+<li>$BQ \perp BE$，故 $k_{BQ} = 1$，直线 $BQ$ 为 $y = x + 6$；</li>
+<li>与 $y$ 轴交点即为 $B$ 本身（不能构成三角形，舍去）；与 $x$ 轴交点令 $y = 0 \Rightarrow x = -6$，得 <strong>$\mathbf{Q_1(-6, 0)}$</strong>（即点 $C$）。</li>
+<li><strong>情况二：$\angle BEQ = 90^\circ$（直角在 $E$）</strong></li>
+<li>$EQ \perp BE$，故 $k_{EQ} = 1$，过 $E(3, 3)$ 的直线 $EQ$ 为 $y - 3 = 1\cdot(x - 3) \Rightarrow y = x$；</li>
+<li>直线 $y = x$ 与 $x$ 轴、$y$ 轴的交点均为原点，得 <strong>$\mathbf{Q_2(0, 0)}$</strong>。</li>
+<li><strong>综上，存在点 $Q$，坐标为 $(-6, 0)$ 或 $(0, 0)$</strong>。</li></div>
+                </div>
+                <div class="solution-section" data-sec="tip">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><p>1. <strong>共线动点三角形面积公式</strong>：只要两动点/定点 $E, P$ 在同一条直线上，且第三顶点 $B$ 与该直线和 $y$ 轴交点 $D$ 构成竖直线段 $BD$，直接用 <strong>$S_{\triangle BEP} = \frac{1}{2} \cdot BD \cdot |x_P - x_E|$</strong> 秒杀，永远不会漏掉左右两种情况！</p>
+<p>2. <strong>直角三角形分类口诀</strong>：题说“以 $BE$ 为直角边”，就<strong>画两条过 $B$ 和过 $E$ 垂直于 $BE$ 的直线</strong>（斜率互为负倒数 $k_1 k_2 = -1$），再求它们与坐标轴的交点即可！</p></div>
+                </div>
+            </div>
+
+            
+            <div class="var-panel hidden" id="var-5">
+                <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式批注</span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_5', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_5', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_5', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter('var_5', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('var_5', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('var_5', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('var_5', this)" title="套索拖动挪位置">🧲</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_5', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_5', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_5', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('var_5')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('var_5')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_5')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_5', this)" title="加高草稿区">↕️</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-var_5">
+                    <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
+<p>已知直线 $l_1: y = 2x + 4$ 与 $y$ 轴交于点 $A$，与直线 $l_2: y = -x + 1$ 交于点 $B$，直线 $l_2$ 与 $y$ 轴交于点 $C$。</p>
+<p>(1) 求点 $B$ 的坐标及 $\triangle ABC$ 的面积；</p>
+<p>(2) 若点 $P$ 在直线 $l_2$ 上，且 $S_{\triangle ABP} = 2 S_{\triangle ABC}$，求点 $P$ 的坐标。</p></div>
+                    <div class="scratch-space" id="space-var_5"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-var_5" data-id="q_1b87e488cb_var"></svg>
+                </div>
+                
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(5, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-5"><p><strong>变式题解析</strong>：</p>
+<p>(1) 易得 $A(0, 4)$、$C(0, 1)$，联立 $2x + 4 = -x + 1 \Rightarrow x = -1,\ y = 2$，故 $B(-1, 2)$。</p>
+<p>$AC = 4 - 1 = 3$，$S_{\triangle ABC} = \frac{1}{2} \times 3 \times |-1| = \mathbf{1.5}$；</p>
+<p>(2) 设 $P(t, -t + 1)$ 在 $l_2$ 上，则 $S_{\triangle ABP} = \frac{1}{2} \cdot AC \cdot |x_P - x_B| = \frac{3}{2}|t - (-1)| = 2 \times 1.5 = 3 \Rightarrow |t + 1| = 2$，解得 $t = 1$ 或 $t = -3$，故 <strong>$P_1(1, 0)$</strong> 或 <strong>$P_2(-3, 4)$</strong>。</p></div>
+                
+            </div>
+            
+        </div>
+        
         </div>
 
         <!-- 单题专注模式底部导航 -->
         <div class="single-nav hidden no-print" id="single-nav">
             <button class="btn btn-outline" onclick="prevCard()">⬅️ 上一题</button>
-            <span id="single-indicator" style="font-size:14px; font-weight:600; color:#334155;">1 / 3</span>
+            <span id="single-indicator" style="font-size:14px; font-weight:600; color:#334155;">1 / 5</span>
             <button class="btn btn-outline" onclick="nextCard()">下一题 ➡️</button>
             <button class="btn btn-accent" onclick="randomCard()">🎲 随机抽一题</button>
         </div>

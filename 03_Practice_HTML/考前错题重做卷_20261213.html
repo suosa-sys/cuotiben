@@ -740,11 +740,11 @@
             <div class="filter-group">
                 <select class="filter-select" id="filter-subject" onchange="applyFilters()">
                     <option value="ALL">全部科目</option>
-                    <option value="物理">物理</option>
+                    <option value="数学">数学</option><option value="物理">物理</option>
                 </select>
                 <select class="filter-select" id="filter-error" onchange="applyFilters()">
                     <option value="ALL">全部错因</option>
-                    <option value="概念不清">概念不清</option>
+                    <option value="审题遗漏">审题遗漏</option><option value="思路卡壳">思路卡壳</option><option value="概念不清">概念不清</option>
                 </select>
                 <label style="font-size:13px; color:#475569; cursor:pointer; display:flex; align-items:center; gap:4px;">
                     <input type="checkbox" id="hide-mastered" onchange="applyFilters()"> 隐藏已掌握
@@ -757,7 +757,7 @@
                 </button>
             </div>
             <div class="mode-group">
-                <span class="progress-pill" id="progress-text">已掌握 0 / 1</span>
+                <span class="progress-pill" id="progress-text">已掌握 0 / 3</span>
                 <button class="btn btn-secondary" style="padding:6px 12px; font-size:13px;" id="mode-btn" onclick="toggleFocusMode()">🎯 单题专注模式</button>
             </div>
         </div>
@@ -765,17 +765,17 @@
         <!-- 试题列表 -->
         <div id="problems-container">
             
-        <div class="problem-card" id="card-1" data-idx="1" data-id="q_782d63cd66" data-subject="物理" data-error="概念不清">
+        <div class="problem-card" id="card-1" data-idx="1" data-id="q_bb0f05a06b" data-subject="数学" data-error="审题遗漏">
             <div class="problem-header">
                 <span class="q-num">第 1 题</span>
-                <span class="q-tag q-subj">物理</span>
-                <span class="q-tag q-topic">密度综合计算（冰水状态变化质量不变与实心部分密度）</span>
-                <span class="q-tag q-err">概念不清</span>
+                <span class="q-tag q-subj">数学</span>
+                <span class="q-tag q-topic">一线三等角全等模型（等腰直角三角形、等边三角形与角平分线综合）</span>
+                <span class="q-tag q-err">审题遗漏</span>
                 <span class="q-tag q-date">2026-12-13</span>
                 <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(1, this)" title="全屏沉浸作答">
                     🖥️ 全屏
                 </button>
-                <button class="btn-mastery no-print" onclick="toggleMastery('q_782d63cd66', this)" title="点击标记掌握状态">
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_bb0f05a06b', this)" title="点击标记掌握状态">
                     ⬜ 待复习
                 </button>
             </div>
@@ -800,7 +800,7 @@
                     <button class="tool-btn" onclick="redoCanvas(1)" title="重做">↪️</button>
                     <button class="tool-btn" onclick="clearCanvas(1)" title="清空">🗑️</button>
                     <button class="tool-btn" onclick="toggleScratchSpace(1, this)" title="加高草稿区">↕️</button>
-                    
+                    <span class="tool-sep">|</span><button class="tool-btn pin-fig-btn" onclick="openPinFigure('../assets/20261213_math_q19_triangles.png', '第 1 题配图')" title="悬浮画中画看图（写步骤/看解析不丢图）">📌 浮窗</button>
                     <button class="tool-btn sol-tool-btn" id="sol-tool-btn-1" onclick="toggleSolution(1)" title="在右侧抽屉打开错因与解析">👁️ 解析</button>
                 </div>
             </div>
@@ -808,10 +808,16 @@
             <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
             <div class="drawable-zone" id="zone-1">
                 <div class="problem-body">
-                    <p class="dictation-line">13.（跨学科实践·日常生活）小天买来 $0.32\text{ kg}$ 鲜豆腐，其密度为 $0.8\text{ g/cm}^3$。将鲜豆腐冰冻后化冻，让水全部流出，留下数量繁多的孔洞（总体积不变），变成了不含水分的海绵豆腐，在涮锅时可以充分吸收汤汁达到增加口感的目的，海绵豆腐内所有孔洞的体积占总体积的 $50\%$，则鲜豆腐的体积是 <span class="blank-line blank-word"></span> $\text{cm}^3$，鲜豆腐变成海绵豆腐时流出水的质量是 <span class="blank-line blank-word"></span> $\text{g}$，鲜豆腐的含水量（水的质量占总质量的百分比）为 <span class="blank-line blank-word"></span> $\%$，海绵豆腐实心部分的密度是 <span class="blank-line blank-word"></span> $\text{g/cm}^3$。（$\rho_{\text{冰}} = 0.9 \times 10^3\text{ kg/m}^3$）</p>
+                    <p>19. $\triangle ABC$ 和 $\triangle ECD$ 在线段 $BD$ 的同侧，且边 $BC$ 与 $CD$ 在同一直线上，$AB = CD$，$BC = ED$，连接 $AC$、$EC$、$AE$。</p>
+<div class='spacer'></div>
+<p><div class="img-container"><img src="../assets/20261213_math_q19_triangles.png" /></div></p>
+<div class='spacer'></div>
+<p class="dictation-line">(1) 在图 1 中，$\angle ABC = \angle EDC = 90^\circ$，$\triangle ACE$ 的形状为 <span class="blank-line blank-word"></span>；</p>
+<p>(2) 如图 2，若 $\angle ABC = \angle EDC = 60^\circ$，请判断 $\triangle ACE$ 的形状，并说明理由；</p>
+<p>(3) 如图 3，若 $\angle ABC = \angle EDC = 120^\circ$，$\angle BAC$ 和 $\angle CED$ 的角平分线交于点 $P$，请直接写出 $\angle P$ 的度数。</p>
                 </div>
                 <div class="scratch-space" id="space-1"></div>
-                <svg class="scratch-canvas no-print" id="canvas-1" data-id="q_782d63cd66"></svg>
+                <svg class="scratch-canvas no-print" id="canvas-1" data-id="q_bb0f05a06b"></svg>
             </div>
 
             <!-- 交互操作按钮 -->
@@ -822,7 +828,288 @@
 
             <!-- 解析原位锚点（在右侧抽屉打开期间移入抽屉，关闭后原样归位） -->
             <div class="sol-anchor" id="sol-anchor-1"></div>
-            <div class="solution-panel hidden" id="sol-1" data-idx="1" data-qid="q_782d63cd66" data-img="" data-has-tip="1">
+            <div class="solution-panel hidden" id="sol-1" data-idx="1" data-qid="q_bb0f05a06b" data-img="../assets/20261213_math_q19_triangles.png" data-has-tip="1">
+                <div class="solution-section" data-sec="error">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>你在原卷中第 (2)、(3) 问都做对了（(2) 证明出等边三角形，(3) 写出 $\angle P = 90^\circ$），但<strong>第 (1) 问只填了 <code class="inline-code">等腰三角形</code>，漏掉了“直角”二字</strong>。遇到“判断三角形形状”的填空题，一定要<strong>同时检查“边关系（等腰/等边）”和“角关系（直角/锐角/钝角）”</strong>，不能只证出 $AC = EC$ 就收笔。</p></div>
+                </div>
+                <div class="solution-section" data-sec="sol">
+                    <div class="sec-title sol-title">
+                        <span>【标准解析】</span>
+                        <button class="btn-mini-pin no-print" onclick="openPinFigure('../assets/20261213_math_q19_triangles.png', '第 1 题配图')">📌 浮窗对照原图</button>
+                    </div>
+                    <div class="sec-content"><li><strong>(1) 图 1 结论：<code class="inline-code">等腰直角三角形</code></strong></li>
+<li>由 $AB = CD$、$\angle B = \angle D = 90^\circ$、$BC = ED$，得 <strong>$\triangle ABC \cong \triangle CDE$ ($\text{SAS}$)</strong>，故 <strong>$AC = EC$</strong> 且 $\angle BAC = \angle ECD$；</li>
+<li>在 $\text{Rt}\triangle ABC$ 中，$\angle BAC + \angle ACB = 90^\circ$，故 $\angle ACB + \angle ECD = 90^\circ$，因此 $\angle ACE = 180^\circ - 90^\circ = \mathbf{90^\circ}$，所以 $\triangle ACE$ 是<strong>等腰直角三角形</strong>。</li>
+<li><strong>(2) 图 2 结论：<code class="inline-code">等边三角形</code></strong></li>
+<li>同理可证 <strong>$\triangle ABC \cong \triangle CDE$ ($\text{SAS}$)</strong>，得 <strong>$AC = EC$</strong> 且 $\angle BAC = \angle ECD$；</li>
+<li>在 $\triangle ABC$ 中，$\angle BAC + \angle ACB = 180^\circ - 60^\circ = 120^\circ$，故 $\angle ACB + \angle ECD = 120^\circ$，从而 $\angle ACE = 180^\circ - 120^\circ = \mathbf{60^\circ}$；</li>
+<li><strong>有一个角为 $60^\circ$ 的等腰三角形是等边三角形</strong>。</li>
+<li><strong>(3) 图 3 结论：$\angle P = \mathbf{90^\circ}$</strong></li>
+<li>同理 $\triangle ABC \cong \triangle CDE$ ($\text{SAS}$)，得 $AC = EC$，设 $\angle BAC = \angle ECD = \alpha$，$\angle ACB = \angle CED = \beta$；</li>
+<li>则 $\alpha + \beta = 180^\circ - 120^\circ = 60^\circ$，从而 $\angle ACE = 180^\circ - (\beta + \alpha) = 120^\circ$；</li>
+<li>在等腰 $\triangle ACE$ 中，$\angle CAE = \angle CEA = \frac{180^\circ - 120^\circ}{2} = 30^\circ$；</li>
+<li>又 $AP$、$EP$ 分别平分 $\angle BAC$、$\angle CED$，故在 $\triangle APE$ 中：</li>
+<p>$$\angle PAE + \angle PEA = \left(\frac{1}{2}\alpha + 30^\circ\right) + \left(\frac{1}{2}\beta + 30^\circ\right) = \frac{1}{2}(\alpha + \beta) + 60^\circ = 30^\circ + 60^\circ = 90^\circ$$</p>
+<li>因此 <strong>$\angle P = 180^\circ - 90^\circ = 90^\circ$</strong>。</li></div>
+                </div>
+                <div class="solution-section" data-sec="tip">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><li><strong>一线三等角通法</strong>：只要 $\angle B = \angle D = \theta$ 且 $AB = CD,\ BC = ED$，必有 $\triangle ABC \cong \triangle CDE$，进而必有 <strong>$AC = EC$ 且顶角 $\angle ACE = \theta$</strong>！所以图 1（$90^\circ$）是<strong>等腰直角</strong>，图 2（$60^\circ$）是<strong>等边</strong>，图 3（$120^\circ$）是<strong>顶角 $120^\circ$ 的等腰</strong>，判断形状永远“边角双查”！</li></div>
+                </div>
+            </div>
+
+            
+            <div class="var-panel hidden" id="var-1">
+                <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式批注</span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_1', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_1', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_1', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter('var_1', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('var_1', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('var_1', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('var_1', this)" title="套索拖动挪位置">🧲</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_1', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_1', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_1', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('var_1')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('var_1')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_1')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_1', this)" title="加高草稿区">↕️</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-var_1">
+                    <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
+<p>在如图 1 的“一线三直角”模型中，已知 $\angle ABC = \angle EDC = 90^\circ$，$B, C, D$ 三点共线，且 $AC \perp CE$，$AB = 3$，$BC = 4$，则线段 $AE$ 的长为 ( )</p>
+<p>A. $5$</p>
+<p>B. $5\sqrt{2}$</p>
+<p>C. $7$</p>
+<p>D. $2\sqrt{5}$</p></div>
+                    <div class="scratch-space" id="space-var_1"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-var_1" data-id="q_bb0f05a06b_var"></svg>
+                </div>
+                
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(1, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-1"><p><strong>变式题解析</strong>：</p>
+<p>由 $\angle ABC = \angle EDC = \angle ACE = 90^\circ$ 可证 $\triangle ABC \cong \triangle CDE$（若已知 $AC = CE$）或先算在 $\text{Rt}\triangle ABC$ 中 $AC = \sqrt{3^2 + 4^2} = 5$；</p>
+<p>若题目还满足 $AC = CE$（即 $AB = CD = 3,\ BC = DE = 4$），则 $\triangle ACE$ 为等腰直角三角形，斜边 $AE = \sqrt{5^2 + 5^2} = \mathbf{5\sqrt{2}}$，选 <strong>B</strong>。</p></div>
+                
+            </div>
+            
+        </div>
+        
+        <div class="problem-card" id="card-2" data-idx="2" data-id="q_1b87e488cb" data-subject="数学" data-error="思路卡壳">
+            <div class="problem-header">
+                <span class="q-num">第 2 题</span>
+                <span class="q-tag q-subj">数学</span>
+                <span class="q-tag q-topic">一次函数综合（解析式、铅垂法面积存在性、直角三角形存在性）</span>
+                <span class="q-tag q-err">思路卡壳</span>
+                <span class="q-tag q-date">2026-12-13</span>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(2, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_1b87e488cb', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(2, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(2, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(2, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(2, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(2, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(2, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(2, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(2, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(2, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(2, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(2)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(2)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(2)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(2, this)" title="加高草稿区">↕️</button>
+                    <span class="tool-sep">|</span><button class="tool-btn pin-fig-btn" onclick="openPinFigure('../assets/20261213_math_q20_coords.png', '第 2 题配图')" title="悬浮画中画看图（写步骤/看解析不丢图）">📌 浮窗</button>
+                    <button class="tool-btn sol-tool-btn" id="sol-tool-btn-2" onclick="toggleSolution(2)" title="在右侧抽屉打开错因与解析">👁️ 解析</button>
+                </div>
+            </div>
+
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-2">
+                <div class="problem-body">
+                    <p>20. 如图，在平面直角坐标系中，直线 $AB: y = kx + b$ 与 $x$ 轴交于点 $A(6, 0)$，与 $y$ 轴交于点 $B(0, 6)$，与直线 $CD$ 交于点 $E$。已知点 $D$ 的坐标为 $(0, 2)$，点 $C$ 在 $A$ 的左侧且 $AC = 12$。</p>
+<div class='spacer'></div>
+<p><div class="img-container"><img src="../assets/20261213_math_q20_coords.png" /></div></p>
+<div class='spacer'></div>
+<p>(1) 分别求出直线 $AB$ 和直线 $CD$ 的表达式；</p>
+<p>(2) 在直线 $CD$ 上，是否存在一点 $P$，使得 $S_{\triangle BEP} = 8$，若存在，请求出点 $P$ 的坐标；若不存在，请说明理由；</p>
+<p>(3) 在坐标轴上，是否存在一点 $Q$，使得 $\triangle BEQ$ 是以 $BE$ 为直角边的直角三角形，若存在，请直接写出点 $Q$ 的坐标；若不存在，请说明理由。</p>
+                </div>
+                <div class="scratch-space" id="space-2"></div>
+                <svg class="scratch-canvas no-print" id="canvas-2" data-id="q_1b87e488cb"></svg>
+            </div>
+
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" id="sol-btn-2" onclick="toggleSolution(2)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(2, this)">🔥 做一道变式题</button>
+            </div>
+
+            <!-- 解析原位锚点（在右侧抽屉打开期间移入抽屉，关闭后原样归位） -->
+            <div class="sol-anchor" id="sol-anchor-2"></div>
+            <div class="solution-panel hidden" id="sol-2" data-idx="2" data-qid="q_1b87e488cb" data-img="../assets/20261213_math_q20_coords.png" data-has-tip="1">
+                <div class="solution-section" data-sec="error">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>本题在原卷中<strong>完全未动笔（跳题空白）</strong>，主要卡在两类常见压轴考点上：</p>
+<p>1. <strong>第 (2) 问不会拆面积</strong>：看到 $\triangle BEP$ 的三边都不在坐标轴上，不知道利用<strong>公共直线 $CD$ 上的点 $D(0, 2)$ 与 $B(0, 6)$ 在 $y$ 轴上形成固定底边 $BD = 4$</strong>，直接用水平宽 $|x_P - x_E|$ 一步算出面积；</p>
+<p>2. <strong>第 (3) 问直角三角形分类遗漏</strong>：不会用“<strong>两直线垂直斜率乘积 $k_1 \cdot k_2 = -1$</strong>”或等腰直角三角形几何特征来找垂直点 $Q$。</p></div>
+                </div>
+                <div class="solution-section" data-sec="sol">
+                    <div class="sec-title sol-title">
+                        <span>【标准解析】</span>
+                        <button class="btn-mini-pin no-print" onclick="openPinFigure('../assets/20261213_math_q20_coords.png', '第 2 题配图')">📌 浮窗对照原图</button>
+                    </div>
+                    <div class="sec-content"><li><strong>(1) 求两直线表达式</strong></li>
+<li>直线 $AB$ 过 $A(6, 0)$、$B(0, 6)$，代入 $y = kx + b$ 得 $b = 6$，$6k + 6 = 0 \Rightarrow k = -1$，故直线 $AB$：<strong>$y = -x + 6$</strong>；</li>
+<li>因为点 $C$ 在 $A(6, 0)$ 左侧且 $AC = 12$，所以 $x_C = 6 - 12 = -6$，即 <strong>$C(-6, 0)$</strong>；</li>
+<li>设直线 $CD$ 为 $y = k'x + b'$，代入 $C(-6, 0)$、$D(0, 2)$ 得 $b' = 2$，$-6k' + 2 = 0 \Rightarrow k' = \frac{1}{3}$，故直线 $CD$：<strong>$y = \frac{1}{3}x + 2$</strong>。</li>
+<div class='spacer'></div>
+<li><strong>(2) 求点 $P$ 坐标（使 $S_{\triangle BEP} = 8$）</strong></li>
+<li>联立 $\begin{cases} y = -x + 6 \\ y = \frac{1}{3}x + 2 \end{cases}$，解得 $x = 3,\ y = 3$，故交点 <strong>$E(3, 3)$</strong>；</li>
+<li>点 $B(0, 6)$ 与 $D(0, 2)$ 都在 $y$ 轴上，故 <strong>$BD = 6 - 2 = 4$</strong>；</li>
+<li>设 $P\left(t,\ \frac{1}{3}t + 2\right)$。因为 $D, E, P$ 共线，以 $BD$ 为公共竖直截距差，无论 $P$ 在 $E$ 左侧还是右侧，均有：</li>
+<p>$$S_{\triangle BEP} = \frac{1}{2} \cdot BD \cdot |x_P - x_E| = \frac{1}{2} \times 4 \times |t - 3| = 2|t - 3|$$</p>
+<li>令 $2|t - 3| = 8 \Rightarrow |t - 3| = 4 \Rightarrow t = 7$ 或 $t = -1$：</li>
+<li>当 $t = 7$ 时，$y = \frac{1}{3}\times 7 + 2 = \frac{13}{3} \Rightarrow \mathbf{P_1\left(7,\ \frac{13}{3}\right)}$；</li>
+<li>当 $t = -1$ 时，$y = \frac{1}{3}\times (-1) + 2 = \frac{5}{3} \Rightarrow \mathbf{P_2\left(-1,\ \frac{5}{3}\right)}$。</li>
+<div class='spacer'></div>
+<li><strong>(3) 求坐标轴上点 $Q$（使 $\triangle BEQ$ 以 $BE$ 为直角边）</strong></li>
+<li>由 $B(0, 6)$、$E(3, 3)$，知直线 $BE$ 的斜率 $k_{BE} = -1$。因为 <strong>$BE$ 是直角边</strong>，所以直角顶点只能是 <strong>$B$</strong> 或 <strong>$E$</strong>：</li>
+<li><strong>情况一：$\angle EBQ = 90^\circ$（直角在 $B$）</strong></li>
+<li>$BQ \perp BE$，故 $k_{BQ} = 1$，直线 $BQ$ 为 $y = x + 6$；</li>
+<li>与 $y$ 轴交点即为 $B$ 本身（不能构成三角形，舍去）；与 $x$ 轴交点令 $y = 0 \Rightarrow x = -6$，得 <strong>$\mathbf{Q_1(-6, 0)}$</strong>（即点 $C$）。</li>
+<li><strong>情况二：$\angle BEQ = 90^\circ$（直角在 $E$）</strong></li>
+<li>$EQ \perp BE$，故 $k_{EQ} = 1$，过 $E(3, 3)$ 的直线 $EQ$ 为 $y - 3 = 1\cdot(x - 3) \Rightarrow y = x$；</li>
+<li>直线 $y = x$ 与 $x$ 轴、$y$ 轴的交点均为原点，得 <strong>$\mathbf{Q_2(0, 0)}$</strong>。</li>
+<li><strong>综上，存在点 $Q$，坐标为 $(-6, 0)$ 或 $(0, 0)$</strong>。</li></div>
+                </div>
+                <div class="solution-section" data-sec="tip">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><p>1. <strong>共线动点三角形面积公式</strong>：只要两动点/定点 $E, P$ 在同一条直线上，且第三顶点 $B$ 与该直线和 $y$ 轴交点 $D$ 构成竖直线段 $BD$，直接用 <strong>$S_{\triangle BEP} = \frac{1}{2} \cdot BD \cdot |x_P - x_E|$</strong> 秒杀，永远不会漏掉左右两种情况！</p>
+<p>2. <strong>直角三角形分类口诀</strong>：题说“以 $BE$ 为直角边”，就<strong>画两条过 $B$ 和过 $E$ 垂直于 $BE$ 的直线</strong>（斜率互为负倒数 $k_1 k_2 = -1$），再求它们与坐标轴的交点即可！</p></div>
+                </div>
+            </div>
+
+            
+            <div class="var-panel hidden" id="var-2">
+                <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式批注</span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_2', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_2', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_2', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter('var_2', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('var_2', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('var_2', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('var_2', this)" title="套索拖动挪位置">🧲</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_2', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_2', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_2', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('var_2')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('var_2')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_2')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_2', this)" title="加高草稿区">↕️</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-var_2">
+                    <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
+<p>已知直线 $l_1: y = 2x + 4$ 与 $y$ 轴交于点 $A$，与直线 $l_2: y = -x + 1$ 交于点 $B$，直线 $l_2$ 与 $y$ 轴交于点 $C$。</p>
+<p>(1) 求点 $B$ 的坐标及 $\triangle ABC$ 的面积；</p>
+<p>(2) 若点 $P$ 在直线 $l_2$ 上，且 $S_{\triangle ABP} = 2 S_{\triangle ABC}$，求点 $P$ 的坐标。</p></div>
+                    <div class="scratch-space" id="space-var_2"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-var_2" data-id="q_1b87e488cb_var"></svg>
+                </div>
+                
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(2, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-2"><p><strong>变式题解析</strong>：</p>
+<p>(1) 易得 $A(0, 4)$、$C(0, 1)$，联立 $2x + 4 = -x + 1 \Rightarrow x = -1,\ y = 2$，故 $B(-1, 2)$。</p>
+<p>$AC = 4 - 1 = 3$，$S_{\triangle ABC} = \frac{1}{2} \times 3 \times |-1| = \mathbf{1.5}$；</p>
+<p>(2) 设 $P(t, -t + 1)$ 在 $l_2$ 上，则 $S_{\triangle ABP} = \frac{1}{2} \cdot AC \cdot |x_P - x_B| = \frac{3}{2}|t - (-1)| = 2 \times 1.5 = 3 \Rightarrow |t + 1| = 2$，解得 $t = 1$ 或 $t = -3$，故 <strong>$P_1(1, 0)$</strong> 或 <strong>$P_2(-3, 4)$</strong>。</p></div>
+                
+            </div>
+            
+        </div>
+        
+        <div class="problem-card" id="card-3" data-idx="3" data-id="q_782d63cd66" data-subject="物理" data-error="概念不清">
+            <div class="problem-header">
+                <span class="q-num">第 3 题</span>
+                <span class="q-tag q-subj">物理</span>
+                <span class="q-tag q-topic">密度综合计算（冰水状态变化质量不变与实心部分密度）</span>
+                <span class="q-tag q-err">概念不清</span>
+                <span class="q-tag q-date">2026-12-13</span>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(3, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_782d63cd66', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(3, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(3, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(3, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(3, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(3, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(3, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(3, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(3, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(3, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(3, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(3)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(3)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(3)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(3, this)" title="加高草稿区">↕️</button>
+                    
+                    <button class="tool-btn sol-tool-btn" id="sol-tool-btn-3" onclick="toggleSolution(3)" title="在右侧抽屉打开错因与解析">👁️ 解析</button>
+                </div>
+            </div>
+
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-3">
+                <div class="problem-body">
+                    <p class="dictation-line">13.（跨学科实践·日常生活）小天买来 $0.32\text{ kg}$ 鲜豆腐，其密度为 $0.8\text{ g/cm}^3$。将鲜豆腐冰冻后化冻，让水全部流出，留下数量繁多的孔洞（总体积不变），变成了不含水分的海绵豆腐，在涮锅时可以充分吸收汤汁达到增加口感的目的，海绵豆腐内所有孔洞的体积占总体积的 $50\%$，则鲜豆腐的体积是 <span class="blank-line blank-word"></span> $\text{cm}^3$，鲜豆腐变成海绵豆腐时流出水的质量是 <span class="blank-line blank-word"></span> $\text{g}$，鲜豆腐的含水量（水的质量占总质量的百分比）为 <span class="blank-line blank-word"></span> $\%$，海绵豆腐实心部分的密度是 <span class="blank-line blank-word"></span> $\text{g/cm}^3$。（$\rho_{\text{冰}} = 0.9 \times 10^3\text{ kg/m}^3$）</p>
+                </div>
+                <div class="scratch-space" id="space-3"></div>
+                <svg class="scratch-canvas no-print" id="canvas-3" data-id="q_782d63cd66"></svg>
+            </div>
+
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" id="sol-btn-3" onclick="toggleSolution(3)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(3, this)">🔥 做一道变式题</button>
+            </div>
+
+            <!-- 解析原位锚点（在右侧抽屉打开期间移入抽屉，关闭后原样归位） -->
+            <div class="sol-anchor" id="sol-anchor-3"></div>
+            <div class="solution-panel hidden" id="sol-3" data-idx="3" data-qid="q_782d63cd66" data-img="" data-has-tip="1">
                 <div class="solution-section" data-sec="error">
                     <div class="sec-title error-title">【错因复盘】</div>
                     <div class="sec-content"><p>本题第 1 空算对了 <code class="inline-code">400</code>，但后 3 空连环出错，核心卡在以下三点：</p>
@@ -858,41 +1145,41 @@
             </div>
 
             
-            <div class="var-panel hidden" id="var-1">
+            <div class="var-panel hidden" id="var-3">
                 <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
                 <div class="scratchpad-toolbar no-print">
                     <span class="toolbar-label">✏️ 变式批注</span>
                     <div class="toolbar-tools">
-                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_1', '#1e293b', this)" title="黑笔">⚫</button>
-                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_1', '#dc2626', this)" title="红笔">🔴</button>
-                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_1', '#2563eb', this)" title="蓝笔">🔵</button>
-                        <button class="tool-btn" onclick="setHighlighter('var_1', this)" title="荧光笔划重点">🖍️</button>
-                        <button class="tool-btn" onclick="setEraser('var_1', this)" title="整笔橡皮擦">🧹</button>
-                        <button class="tool-btn" onclick="setLassoErase('var_1', this)" title="画圈擦除">⭕</button>
-                        <button class="tool-btn" onclick="setLassoMove('var_1', this)" title="套索拖动挪位置">🧲</button>
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_3', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_3', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_3', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter('var_3', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('var_3', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('var_3', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('var_3', this)" title="套索拖动挪位置">🧲</button>
                         <span class="tool-sep">|</span>
-                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_1', 2.0, this)" title="细笔">细</button>
-                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_1', 3.2, this)" title="中笔">中</button>
-                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_1', 5.0, this)" title="粗笔">粗</button>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_3', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_3', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_3', 5.0, this)" title="粗笔">粗</button>
                         <span class="tool-sep">|</span>
-                        <button class="tool-btn" onclick="undoCanvas('var_1')" title="撤销">↩️</button>
-                        <button class="tool-btn" onclick="redoCanvas('var_1')" title="重做">↪️</button>
-                        <button class="tool-btn" onclick="clearCanvas('var_1')" title="清空">🗑️</button>
-                        <button class="tool-btn" onclick="toggleScratchSpace('var_1', this)" title="加高草稿区">↕️</button>
+                        <button class="tool-btn" onclick="undoCanvas('var_3')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('var_3')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_3')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_3', this)" title="加高草稿区">↕️</button>
                     </div>
                 </div>
-                <div class="drawable-zone" id="zone-var_1">
+                <div class="drawable-zone" id="zone-var_3">
                     <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
 <p>质量为 $450\text{ g}$、密度为 $0.9\text{ g/cm}^3$ 的鲜豆腐冻成冰豆腐后化冻，水全部流出后变成不含水的海绵豆腐。测得海绵豆腐所有孔洞的体积占总体积的 $40\%$（整体外轮廓体积不变，已知 $\rho_{\text{冰}} = 0.9\text{ g/cm}^3$）。求：</p>
 <p>(1) 鲜豆腐的总体积为多少 $\text{cm}^3$？</p>
 <p>(2) 流出水的质量为多少 $\text{g}$？</p>
 <p>(3) 海绵豆腐实心部分的密度为多少 $\text{g/cm}^3$？</p></div>
-                    <div class="scratch-space" id="space-var_1"></div>
-                    <svg class="scratch-canvas no-print" id="canvas-var_1" data-id="q_782d63cd66_var"></svg>
+                    <div class="scratch-space" id="space-var_3"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-var_3" data-id="q_782d63cd66_var"></svg>
                 </div>
                 
-                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(1, this)">查看变式题解析</button>
-                <div class="var-ans hidden" id="var-ans-1"><p><strong>变式题解析</strong>：</p>
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(3, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-3"><p><strong>变式题解析</strong>：</p>
 <p>(1) 鲜豆腐总体积：$V_{\text{总}} = \frac{450\text{ g}}{0.9\text{ g/cm}^3} = \mathbf{500\text{ cm}^3}$；</p>
 <p>(2) 冰的体积（即孔洞体积）：$V_{\text{冰}} = 500\text{ cm}^3 \times 40\% = 200\text{ cm}^3$，流出水的质量等于冰的质量：$m_{\text{水}} = \rho_{\text{冰}} V_{\text{冰}} = 0.9\text{ g/cm}^3 \times 200\text{ cm}^3 = \mathbf{180\text{ g}}$；</p>
 <p>(3) 实心部分质量：$m_{\text{实}} = 450\text{ g} - 180\text{ g} = 270\text{ g}$，实心部分体积：$V_{\text{实}} = 500\text{ cm}^3 - 200\text{ cm}^3 = 300\text{ cm}^3$，故实心部分密度：$\rho_{\text{实}} = \frac{270\text{ g}}{300\text{ cm}^3} = \mathbf{0.9\text{ g/cm}^3}$。</p></div>
@@ -906,7 +1193,7 @@
         <!-- 单题专注模式底部导航 -->
         <div class="single-nav hidden no-print" id="single-nav">
             <button class="btn btn-outline" onclick="prevCard()">⬅️ 上一题</button>
-            <span id="single-indicator" style="font-size:14px; font-weight:600; color:#334155;">1 / 1</span>
+            <span id="single-indicator" style="font-size:14px; font-weight:600; color:#334155;">1 / 3</span>
             <button class="btn btn-outline" onclick="nextCard()">下一题 ➡️</button>
             <button class="btn btn-accent" onclick="randomCard()">🎲 随机抽一题</button>
         </div>
