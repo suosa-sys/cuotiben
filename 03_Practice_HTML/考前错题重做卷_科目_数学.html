@@ -733,7 +733,7 @@
         </div>
 
         <div class="exam-title">无纸化错题重做本 · 数学专项</div>
-        <div class="exam-subtitle">科目专项：数学错题本（共 5 题）  |  支持全屏作答 & 直接在题干/配图上画辅助线</div>
+        <div class="exam-subtitle">科目专项：数学错题本（共 8 题）  |  支持全屏作答 & 直接在题干/配图上画辅助线</div>
 
         <!-- 顶部交互控制栏 -->
         <div class="control-bar no-print">
@@ -757,7 +757,7 @@
                 </button>
             </div>
             <div class="mode-group">
-                <span class="progress-pill" id="progress-text">已掌握 0 / 5</span>
+                <span class="progress-pill" id="progress-text">已掌握 0 / 8</span>
                 <button class="btn btn-secondary" style="padding:6px 12px; font-size:13px;" id="mode-btn" onclick="toggleFocusMode()">🎯 单题专注模式</button>
             </div>
         </div>
@@ -1489,12 +1489,428 @@
             
         </div>
         
+        <div class="problem-card" id="card-6" data-idx="6" data-id="q_74d4aa5187" data-subject="数学" data-error="审题遗漏">
+            <div class="problem-header">
+                <span class="q-num">第 6 题</span>
+                <span class="q-tag q-subj">数学</span>
+                <span class="q-tag q-topic">等腰直角三角形旋转（三点共线分类讨论、手拉手全等与三线合一）</span>
+                <span class="q-tag q-err">审题遗漏</span>
+                <span class="q-tag q-date">2026-12-19</span>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(6, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_74d4aa5187', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(6, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(6, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(6, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(6, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(6, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(6, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(6, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(6, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(6, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(6, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(6)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(6)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(6)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(6, this)" title="加高草稿区">↕️</button>
+                    <span class="tool-sep">|</span><button class="tool-btn pin-fig-btn" onclick="openPinFigure('../assets/20261219_math_q3_p212.png', '第 6 题配图')" title="悬浮画中画看图（写步骤/看解析不丢图）">📌 浮窗</button>
+                    <button class="tool-btn sol-tool-btn" id="sol-tool-btn-6" onclick="toggleSolution(6)" title="在右侧抽屉打开错因与解析">👁️ 解析</button>
+                </div>
+            </div>
+
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-6">
+                <div class="problem-body">
+                    <p>3.（2026春·历城区校级月考）如图，等腰直角 $\triangle ABC$ 与等腰直角 $\triangle ADE$ 按图 1 位置放置，已知 $AC = 6$，$AD = 2\sqrt{2}$。</p>
+<div class='spacer'></div>
+<p><div class="img-container"><img src="../assets/20261219_math_q3_p212.png" /></div></p>
+<div class='spacer'></div>
+<p>(1) 填空：$DE = \underline{\qquad}$，$BC = \underline{\qquad}$；</p>
+<p>(2) 现将图 1 中等腰直角 $\triangle ADE$ 绕点 $A$ 旋转，当旋转到点 $C, D, E$ 在一条直线上时，直接写出 $CD$ 的长度；</p>
+<p>(3) 当图 1 中等腰直角 $\triangle ADE$ 绕点 $A$ 顺时针方向旋转到满足 $\angle ACD + \angle ECD = 45^\circ$ 时，如图 2 所示，求线段 $EC$ 的长度。</p>
+                </div>
+                <div class="scratch-space" id="space-6"></div>
+                <svg class="scratch-canvas no-print" id="canvas-6" data-id="q_74d4aa5187"></svg>
+            </div>
+
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" id="sol-btn-6" onclick="toggleSolution(6)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(6, this)">🔥 做一道变式题</button>
+            </div>
+
+            <!-- 解析原位锚点（在右侧抽屉打开期间移入抽屉，关闭后原样归位） -->
+            <div class="sol-anchor" id="sol-anchor-6"></div>
+            <div class="solution-panel hidden" id="sol-6" data-idx="6" data-qid="q_74d4aa5187" data-img="../assets/20261219_math_q3_p212.png" data-has-tip="1">
+                <div class="solution-section" data-sec="error">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>1. <strong>第 (2) 问“三点共线”漏解</strong>：你通过作垂线 $AH \perp DE$ 算出了 $AH = 2$、$CH = 4\sqrt{2}$，但只写了点 $D$ 在 $C, E$ 之间时的 $CD = CH - DH = 4\sqrt{2} - 2$，<strong>漏掉了点 $E$ 在 $C, D$ 之间时的另一解 $CD = CH + DH = 4\sqrt{2} + 2$</strong>；</p>
+<p>2. <strong>第 (3) 问辅助转折复杂</strong>：需先通过<strong>手拉手全等 $\triangle ABE \cong \triangle ACD$</strong> 结合“8 字形”导角证出 <strong>$CF \perp BE$</strong>，再把条件 $\angle ACD + \angle ECD = 45^\circ$ 与 $\angle ACB = 45^\circ$ 联立转化出角平分线，从而用<strong>三线合一</strong>秒求 $EC = BC$。</p></div>
+                </div>
+                <div class="solution-section" data-sec="sol">
+                    <div class="sec-title sol-title">
+                        <span>【标准解析】</span>
+                        <button class="btn-mini-pin no-print" onclick="openPinFigure('../assets/20261219_math_q3_p212.png', '第 6 题配图')">📌 浮窗对照原图</button>
+                    </div>
+                    <div class="sec-content"><li><strong>(1)</strong> 在等腰直角 $\triangle ADE$ 中，$AD = AE = 2\sqrt{2} \Rightarrow DE = \sqrt{2} AD = \mathbf{4}$；在等腰直角 $\triangle ABC$ 中，$AB = AC = 6 \Rightarrow BC = \sqrt{2} AC = \mathbf{6\sqrt{2}}$。</li>
+<li><strong>(2) 三点共线分两种情况</strong>：</li>
+<li>过点 $A$ 作 $AH \perp DE$ 于点 $H$，由等腰直角 $\triangle ADE$ 性质知 $H$ 为 $DE$ 中点，故 <strong>$AH = DH = EH = \frac{1}{2}DE = 2$</strong>；</li>
+<li>当 $C, D, E$ 共线时，$AH \perp$ 直线 $CDE$，在 $\text{Rt}\triangle AHC$ 中：</li>
+<p>$$CH = \sqrt{AC^2 - AH^2} = \sqrt{6^2 - 2^2} = \sqrt{32} = 4\sqrt{2}$$</p>
+<li><strong>情况一</strong>（点 $D$ 在线段 $CE$ 上）：$CD = CH - DH = \mathbf{4\sqrt{2} - 2}$；</li>
+<li><strong>情况二</strong>（点 $E$ 在线段 $CD$ 上）：$CD = CH + DH = \mathbf{4\sqrt{2} + 2}$。</li>
+<li>综上，$CD$ 的长度为 <strong>$4\sqrt{2} - 2$ 或 $4\sqrt{2} + 2$</strong>。</li>
+<li><strong>(3) 手拉手全等 + 三线合一求 $EC$</strong>：</li>
+<li>设 $BE$ 与 $CD$ 交于点 $F$。由 $\angle BAC = \angle DAE = 90^\circ$，得 $\angle BAE = \angle CAD$；</li>
+<li>又 $AB = AC$，$AE = AD$，故 <strong>$\triangle ABE \cong \triangle ACD$ ($\text{SAS}$)</strong>，从而 $\angle ABE = \angle ACD$；</li>
+<li>由“8 字形”导角可得 $\angle BFC = \angle BAC = 90^\circ$，即 <strong>$CF \perp BE$</strong>；</li>
+<li>在等腰直角 $\triangle ABC$ 中，$\angle ACB = 45^\circ$，即 $\angle ACD + \angle BCD = 45^\circ$；</li>
+<li>又已知 $\angle ACD + \angle ECD = 45^\circ$，故 <strong>$\angle ECD = \angle BCD$</strong>（即 $CF$ 平分 $\angle BCE$）；</li>
+<li>在 $\triangle BCE$ 中，$CF$ 既是角平分线又是高，由<strong>三线合一</strong>（或 $\triangle ECF \cong \triangle BCF$）得 $\triangle BCE$ 为等腰三角形，故 <strong>$EC = BC = 6\sqrt{2}$</strong>。</li></div>
+                </div>
+                <div class="solution-section" data-sec="tip">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><p>1. <strong>旋转共线必双解</strong>：动线段绕定点旋转至与另一定点共线时，<strong>圆与直线有两个切点/交点</strong>，一定画出“$D$ 在中间”和“$E$ 在中间”两张草图，答案必成对（$CH \pm DH$）！</p>
+<p>2. <strong>等腰直角手拉手双结论</strong>：$\triangle ABE \cong \triangle ACD$ 不仅给出<strong>线段相等</strong>，还必给出<strong>两对应边互相垂直</strong>（$BE \perp CD$），再配角平分线直接触发“三线合一”！</p></div>
+                </div>
+            </div>
+
+            
+            <div class="var-panel hidden" id="var-6">
+                <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式批注</span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_6', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_6', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_6', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter('var_6', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('var_6', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('var_6', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('var_6', this)" title="套索拖动挪位置">🧲</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_6', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_6', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_6', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('var_6')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('var_6')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_6')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_6', this)" title="加高草稿区">↕️</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-var_6">
+                    <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
+<p class="dictation-line">已知等腰直角 $\triangle ABC$ 与等腰直角 $\triangle ADE$ 共直角顶点 $A$，$AC = 5$，$AD = 3\sqrt{2}$。将 $\triangle ADE$ 绕点 $A$ 旋转，当点 $C, D, E$ 三点共线时，线段 $CD$ 的长为 <span class="blank-line blank-word"></span>。</p></div>
+                    <div class="scratch-space" id="space-var_6"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-var_6" data-id="q_74d4aa5187_var"></svg>
+                </div>
+                
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(6, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-6"><p><strong>变式题解析</strong>：</p>
+<p>在等腰直角 $\triangle ADE$ 中，$DE = \sqrt{2} \cdot 3\sqrt{2} = 6$，斜边上的高 $AH = DH = 3$。</p>
+<p>在 $\text{Rt}\triangle AHC$ 中，$CH = \sqrt{AC^2 - AH^2} = \sqrt{5^2 - 3^2} = 4$。</p>
+<p>分两种共线位置：$CD = CH - DH = 4 - 3 = 1$ 或 $CD = CH + DH = 4 + 3 = 7$。</p>
+<p>故答案为 <strong>$1$ 或 $7$</strong>。</p></div>
+                
+            </div>
+            
+        </div>
+        
+        <div class="problem-card" id="card-7" data-idx="7" data-id="q_2045d7f220" data-subject="数学" data-error="思路卡壳">
+            <div class="problem-header">
+                <span class="q-num">第 7 题</span>
+                <span class="q-tag q-subj">数学</span>
+                <span class="q-tag q-topic">手拉手旋转与截长补短（等腰直角三角形倍长/截长构造全等）</span>
+                <span class="q-tag q-err">思路卡壳</span>
+                <span class="q-tag q-date">2026-12-19</span>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(7, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_2045d7f220', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(7, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(7, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(7, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(7, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(7, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(7, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(7, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(7, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(7, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(7, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(7)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(7)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(7)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(7, this)" title="加高草稿区">↕️</button>
+                    <span class="tool-sep">|</span><button class="tool-btn pin-fig-btn" onclick="openPinFigure('../assets/20261219_math_q5_p214.png', '第 7 题配图')" title="悬浮画中画看图（写步骤/看解析不丢图）">📌 浮窗</button>
+                    <button class="tool-btn sol-tool-btn" id="sol-tool-btn-7" onclick="toggleSolution(7)" title="在右侧抽屉打开错因与解析">👁️ 解析</button>
+                </div>
+            </div>
+
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-7">
+                <div class="problem-body">
+                    <p>5.（2026春·市中区校级期中）将两块大小不同的等腰 $\text{Rt}\triangle ABC$ 和等腰 $\text{Rt}\triangle CDE$，按图 1 的方式摆放，$\angle ACB = \angle ECD = 90^\circ$，随后保持 $\triangle ABC$ 不动，将 $\triangle CDE$ 绕点 $C$ 按逆时针方向旋转 $\alpha$（$0^\circ < \alpha < 90^\circ$），连接 $AE$、$BD$，延长 $BD$ 交 $AE$ 于点 $F$，连接 $CF$，进行如下探究：</p>
+<div class='spacer'></div>
+<p><div class="img-container"><img src="../assets/20261219_math_q5_p214.png" /></div></p>
+<div class='spacer'></div>
+<p>【初步探究】(1) 如图 2，当 $ED \parallel BC$ 时，则 $\alpha = \underline{\qquad}$；</p>
+<p>(2) 如图 3，当点 $E, F$ 重合时，请求出 $AF, BF, CF$ 之间的数量关系；</p>
+<p>【深入探究】(3) 如图 4，当点 $E, F$ 不重合时，(2) 中的结论是否成立？请说明理由；</p>
+<p>【拓展延伸】(4) 如图 4，若 $AF = 1$，$FC = 3\sqrt{2}$，则 $AB = \underline{\qquad}$。</p>
+                </div>
+                <div class="scratch-space" id="space-7"></div>
+                <svg class="scratch-canvas no-print" id="canvas-7" data-id="q_2045d7f220"></svg>
+            </div>
+
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" id="sol-btn-7" onclick="toggleSolution(7)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(7, this)">🔥 做一道变式题</button>
+            </div>
+
+            <!-- 解析原位锚点（在右侧抽屉打开期间移入抽屉，关闭后原样归位） -->
+            <div class="sol-anchor" id="sol-anchor-7"></div>
+            <div class="solution-panel hidden" id="sol-7" data-idx="7" data-qid="q_2045d7f220" data-img="../assets/20261219_math_q5_p214.png" data-has-tip="1">
+                <div class="solution-section" data-sec="error">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>本题是八年级“<strong>等腰直角手拉手 + 截长补短</strong>”最经典的压轴母题，从图 3 的特殊位置过渡到图 4 的一般位置时，关键难点在于<strong>能否在长线段 $BF$ 上主动截取 $BH = AF$ 并连接 $CH$</strong>，把分散的 $AF, BF, CF$ 转化为等腰直角 $\triangle CFH$ 的斜边 $FH = \sqrt{2}CF$；第 (4) 问还需敏锐利用手拉手“8 字形”得出 $\angle AFB = 90^\circ$，再用勾股定理求 $AB$。</p></div>
+                </div>
+                <div class="solution-section" data-sec="sol">
+                    <div class="sec-title sol-title">
+                        <span>【标准解析】</span>
+                        <button class="btn-mini-pin no-print" onclick="openPinFigure('../assets/20261219_math_q5_p214.png', '第 7 题配图')">📌 浮窗对照原图</button>
+                    </div>
+                    <div class="sec-content"><li><strong>(1)</strong> 因为 $ED \parallel BC$，所以内错角 $\angle DCB = \angle CDE = 45^\circ$，即旋转角 <strong>$\alpha = 45^\circ$</strong>。</li>
+<li><strong>(2) 数量关系：$BF = AF + \sqrt{2}CF$</strong></li>
+<li>由 $\angle ACB = \angle ECD = 90^\circ$，得 $\angle ACE = \angle BCD = \alpha$；</li>
+<li>又 $AC = BC,\ CE = CD$，故 <strong>$\triangle ACE \cong \triangle BCD$ ($\text{SAS}$)</strong>，得 $AE = BD$；</li>
+<li>当 $E, F$ 重合时，$AF = AE = BD$，且在等腰 $\text{Rt}\triangle CDE$ 中，$DF = DE = \sqrt{2}CE = \sqrt{2}CF$；</li>
+<li>因此 <strong>$BF = BD + DF = AF + \sqrt{2}CF$</strong>。</li>
+<li><strong>(3) 仍然成立</strong></li>
+<li>同 (2) 可证 $\triangle ACE \cong \triangle BCD$ ($\text{SAS}$)，得 <strong>$\angle CAF = \angle CBD$</strong>；</li>
+<li><strong>辅助线（截长法）</strong>：在 $BF$ 上截取 <strong>$BH = AF$</strong>，连接 $CH$；</li>
+<li>在 $\triangle ACF$ 与 $\triangle BCH$ 中，$AC = BC$，$\angle CAF = \angle CBH$，$AF = BH$，故 <strong>$\triangle ACF \cong \triangle BCH$ ($\text{SAS}$)</strong>；</li>
+<li>从而 <strong>$CF = CH$</strong>，且 $\angle ACF = \angle BCH$；</li>
+<li>因此 $\angle FCH = \angle FCB + \angle BCH = \angle FCB + \angle ACF = \angle ACB = 90^\circ$，即 $\triangle CFH$ 是<strong>等腰直角三角形</strong>，得 <strong>$FH = \sqrt{2}CF$</strong>；</li>
+<li>故 <strong>$BF = BH + FH = AF + \sqrt{2}CF$</strong>。</li>
+<li><strong>(4) 求 $AB$</strong></li>
+<li>由 (3) 结论：$BF = AF + \sqrt{2}CF = 1 + \sqrt{2} \times 3\sqrt{2} = 1 + 6 = 7$；</li>
+<li>由 $\triangle ACE \cong \triangle BCD$ 得 $\angle CAF = \angle CBF$，结合“8 字形”知 <strong>$\angle AFB = \angle ACB = 90^\circ$</strong>；</li>
+<li>在 $\text{Rt}\triangle AFB$ 中，$AB = \sqrt{AF^2 + BF^2} = \sqrt{1^2 + 7^2} = \sqrt{50} = \mathbf{5\sqrt{2}}$。</li></div>
+                </div>
+                <div class="solution-section" data-sec="tip">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><li><strong>手拉手交点 $F$ 必考三大通性</strong>（顶角为 $90^\circ$ 时）：① <strong>$AE = BD$ 且 $AE \perp BD$</strong>（$\angle AFB = 90^\circ$）；② <strong>$CF$ 平分 $\angle BFE$</strong>（$\angle AFC = \angle BFC = 45^\circ$）；③ <strong>长边 $=$ 短边 $+ \sqrt{2}CF$</strong>（用截长法在长边截短边构造等腰直角 $\triangle CFH$ 一招证明）！</li></div>
+                </div>
+            </div>
+
+            
+            <div class="var-panel hidden" id="var-7">
+                <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式批注</span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_7', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_7', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_7', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter('var_7', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('var_7', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('var_7', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('var_7', this)" title="套索拖动挪位置">🧲</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_7', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_7', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_7', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('var_7')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('var_7')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_7')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_7', this)" title="加高草稿区">↕️</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-var_7">
+                    <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
+<p class="dictation-line">在如图 4 所示模型中，若 $AF = 2$，$BF = 6$，则 $CF$ 的长为 <span class="blank-line blank-word"></span>，$AB$ 的长为 <span class="blank-line blank-word"></span>。</p></div>
+                    <div class="scratch-space" id="space-var_7"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-var_7" data-id="q_2045d7f220_var"></svg>
+                </div>
+                
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(7, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-7"><p><strong>变式题解析</strong>：</p>
+<p>由结论 $BF = AF + \sqrt{2}CF$ 得 $6 = 2 + \sqrt{2}CF \Rightarrow CF = \frac{4}{\sqrt{2}} = \mathbf{2\sqrt{2}}$；</p>
+<p>由 $\angle AFB = 90^\circ$，在 $\text{Rt}\triangle AFB$ 中，$AB = \sqrt{2^2 + 6^2} = \sqrt{40} = \mathbf{2\sqrt{10}}$。</p></div>
+                
+            </div>
+            
+        </div>
+        
+        <div class="problem-card" id="card-8" data-idx="8" data-id="q_1aff76bb46" data-subject="数学" data-error="思路卡壳">
+            <div class="problem-header">
+                <span class="q-num">第 8 题</span>
+                <span class="q-tag q-subj">数学</span>
+                <span class="q-tag q-topic">等边三角形旋转手拉手模型（动点分类讨论与旋转 $60^\circ$ 转化线段和）</span>
+                <span class="q-tag q-err">思路卡壳</span>
+                <span class="q-tag q-date">2026-12-19</span>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(8, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_1aff76bb46', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(8, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(8, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(8, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(8, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(8, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(8, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(8, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(8, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(8, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(8, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(8)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(8)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(8)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(8, this)" title="加高草稿区">↕️</button>
+                    <span class="tool-sep">|</span><button class="tool-btn pin-fig-btn" onclick="openPinFigure('../assets/20261219_math_q3_p216.png', '第 8 题配图')" title="悬浮画中画看图（写步骤/看解析不丢图）">📌 浮窗</button>
+                    <button class="tool-btn sol-tool-btn" id="sol-tool-btn-8" onclick="toggleSolution(8)" title="在右侧抽屉打开错因与解析">👁️ 解析</button>
+                </div>
+            </div>
+
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-8">
+                <div class="problem-body">
+                    <p>3.（2024春·历下区期中）（一）猜测探究</p>
+<p>在等边 $\triangle ABC$ 中，点 $D$ 是直线 $AB$ 上的一个动点，线段 $CD$ 绕点 $C$ 逆时针旋转 $60^\circ$ 得到线段 $CE$，连接 $DE$、$BE$。</p>
+<div class='spacer'></div>
+<p><div class="img-container"><img src="../assets/20261219_math_q3_p216.png" /></div></p>
+<div class='spacer'></div>
+<p class="dictation-line">(1) 如图 1，当点 $D$ 在 $AB$ 边上运动时，线段 $BD$、$BC$ 和 $BE$ 的关系是 <span class="blank-line blank-word"></span>；</p>
+<p>(2) 如图 2，当点 $D$ 运动到线段 $AB$ 的延长线上时，(1) 中结论是否仍然成立？若成立，请给予证明；若不成立，请说明理由；</p>
+<p>（二）拓展应用</p>
+<p>如图 3，将 $\triangle ABC$ 绕点 $C$ 逆时针旋转 $60^\circ$ 得到 $\triangle CDE$，连接 $AB$、$DE$ 交于点 $F$，连接 $CF$。若 $CF = 5$，$BF = 2$，$DF = 3$，求线段 $DE$ 的长。</p>
+                </div>
+                <div class="scratch-space" id="space-8"></div>
+                <svg class="scratch-canvas no-print" id="canvas-8" data-id="q_1aff76bb46"></svg>
+            </div>
+
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" id="sol-btn-8" onclick="toggleSolution(8)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(8, this)">🔥 做一道变式题</button>
+            </div>
+
+            <!-- 解析原位锚点（在右侧抽屉打开期间移入抽屉，关闭后原样归位） -->
+            <div class="sol-anchor" id="sol-anchor-8"></div>
+            <div class="solution-panel hidden" id="sol-8" data-idx="8" data-qid="q_1aff76bb46" data-img="../assets/20261219_math_q3_p216.png" data-has-tip="1">
+                <div class="solution-section" data-sec="error">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>1. <strong>第 (2) 问证明中途字母写混且未收尾</strong>：你敏锐判断出了结论变为 $BD + BC = BE$，但在证全等时误引入了不存在的交点 $F$（把 $\angle ACD$ 写成了 $\angle ACF$），最后停在 $AD = BE$ 没有把 $AD = AB + BD = BC + BD$ 完整写出来；</p>
+<p>2. <strong>（二）拓展应用完全空题</strong>：不知道如何把分散在两条线上的 $CF = 5,\ BF = 2,\ DF = 3$ 拼接到 $DE$ 上。核心破题点是将 <strong>$\triangle CFB$ 绕点 $C$ 逆时针旋转 $60^\circ$</strong>（或在 $FE$ 上截取 $FF' = CF = 5$），直接把 $BF$ 和 $CF$ 全部搬运到线段 $FE$ 上！</p></div>
+                </div>
+                <div class="solution-section" data-sec="sol">
+                    <div class="sec-title sol-title">
+                        <span>【标准解析】</span>
+                        <button class="btn-mini-pin no-print" onclick="openPinFigure('../assets/20261219_math_q3_p216.png', '第 8 题配图')">📌 浮窗对照原图</button>
+                    </div>
+                    <div class="sec-content"><li><strong>(1) 图 1 关系：$BD + BE = BC$</strong></li>
+<li>由旋转知 $CD = CE,\ \angle DCE = 60^\circ$，又 $\triangle ABC$ 为等边三角形，$AC = BC,\ \angle ACB = 60^\circ$，故 $\angle ACD = \angle BCE$；</li>
+<li>证得 $\triangle ACD \cong \triangle BCE$ ($\text{SAS}$) $\Rightarrow AD = BE$，又 $AD + BD = AB = BC$，故 <strong>$BD + BE = BC$</strong>。</li>
+<li><strong>(2) 不成立，此时关系为 $BE - BD = BC$（即 $BD + BC = BE$）</strong></li>
+<li>证明：由旋转知 $CD = CE,\ \angle DCE = 60^\circ$，由等边 $\triangle ABC$ 知 $AC = BC = AB,\ \angle ACB = 60^\circ$；</li>
+<li>故 $\angle ACB + \angle BCD = \angle DCE + \angle BCD$，即 <strong>$\angle ACD = \angle BCE$</strong>；</li>
+<li>在 $\triangle ACD$ 和 $\triangle BCE$ 中，$AC = BC,\ \angle ACD = \angle BCE,\ CD = CE$，所以 <strong>$\triangle ACD \cong \triangle BCE$ ($\text{SAS}$)</strong>，得 <strong>$AD = BE$</strong>；</li>
+<li>又点 $D$ 在 $AB$ 延长线上，$AD = AB + BD = BC + BD$，所以 <strong>$BE = BC + BD$</strong>，原结论不成立。</li>
+<li><strong>（二）拓展应用：求 $DE$ 的长</strong></li>
+<li>由将 $\triangle ABC$ 绕点 $C$ 逆时针旋转 $60^\circ$ 得 $\triangle CDE$，知 <strong>$CB = CE,\ \angle BCE = 60^\circ$</strong>，且 $\triangle ABC \cong \triangle DEC$，故 $\angle CBF = \angle CEF$，由“8 字形”知 <strong>$\angle BFE = \angle BCE = 60^\circ$</strong>，进而 $\angle AFE = 120^\circ$；</li>
+<li>又全等三角形对应高相等（点 $C$ 到 $AB$ 与到 $DE$ 的距离相等），故 <strong>$CF$ 平分 $\angle AFE$</strong>，得 <strong>$\angle CFA = \angle CFE = 60^\circ$</strong>；</li>
+<li><strong>辅助线（旋转构造等边）</strong>：将 $\triangle CFB$ 绕点 $C$ 逆时针旋转 $60^\circ$ 得到 $\triangle CF'E$（因为 $CB$ 旋转 $60^\circ$ 恰好与 $CE$ 重合，且 $\angle CFE = 60^\circ$，故落点 $F'$ 恰好在线段 $FE$ 上）；</li>
+<li>则 <strong>$CF' = CF = 5$</strong>，$\angle FCF' = 60^\circ \Rightarrow \triangle CFF'$ 为<strong>等边三角形</strong>，故 <strong>$FF' = CF = 5$</strong>；</li>
+<li>且 <strong>$F'E = BF = 2$</strong>；</li>
+<li>因此 $FE = FF' + F'E = 5 + 2 = 7$，从而：</li>
+<p>$$DE = DF + FE = 3 + 7 = \mathbf{10}$$</p></div>
+                </div>
+                <div class="solution-section" data-sec="tip">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><li><strong>等边手拉手拓展秒杀公式</strong>（旋转 $60^\circ$ 交于点 $F$）：交点 $F$ 与旋转中心 $C$ 的连线必满足 <strong>$\angle CFE = 60^\circ$</strong>，直接用“旋转 $60^\circ$ 造等边”得 <strong>$FE = CF + BF$</strong>（对比等腰直角 $90^\circ$ 时的 $BF = AF + \sqrt{2}CF$，本质完全同源，只是等边斜边系数是 $1$，等腰直角斜边系数是 $\sqrt{2}$）！</li></div>
+                </div>
+            </div>
+
+            
+            <div class="var-panel hidden" id="var-8">
+                <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式批注</span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_8', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_8', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_8', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter('var_8', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('var_8', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('var_8', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('var_8', this)" title="套索拖动挪位置">🧲</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_8', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_8', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_8', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('var_8')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('var_8')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_8')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_8', this)" title="加高草稿区">↕️</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-var_8">
+                    <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
+<p class="dictation-line">在如图 3 的旋转模型中（将 $\triangle ABC$ 绕点 $C$ 逆时针旋转 $60^\circ$ 得 $\triangle CDE$，$AB$ 与 $DE$ 交于点 $F$），若 $CF = 4$，$BF = 3$，$DF = 2$，则线段 $AB$ 的长为 <span class="blank-line blank-word"></span>。</p></div>
+                    <div class="scratch-space" id="space-var_8"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-var_8" data-id="q_1aff76bb46_var"></svg>
+                </div>
+                
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(8, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-8"><p><strong>变式题解析</strong>：</p>
+<p>由拓展应用通法知 $FE = CF + BF = 4 + 3 = 7$，故 $DE = DF + FE = 2 + 7 = 9$。</p>
+<p>由旋转全等 $\triangle ABC \cong \triangle DEC$，得 <strong>$AB = DE = 9$</strong>。</p></div>
+                
+            </div>
+            
+        </div>
+        
         </div>
 
         <!-- 单题专注模式底部导航 -->
         <div class="single-nav hidden no-print" id="single-nav">
             <button class="btn btn-outline" onclick="prevCard()">⬅️ 上一题</button>
-            <span id="single-indicator" style="font-size:14px; font-weight:600; color:#334155;">1 / 5</span>
+            <span id="single-indicator" style="font-size:14px; font-weight:600; color:#334155;">1 / 8</span>
             <button class="btn btn-outline" onclick="nextCard()">下一题 ➡️</button>
             <button class="btn btn-accent" onclick="randomCard()">🎲 随机抽一题</button>
         </div>
