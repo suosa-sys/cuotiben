@@ -42,6 +42,62 @@
                 <b style=""color: #f0ad4e;"">【秒杀技巧/核心口诀】</b><br/><li><strong>统计大题防丢分两件套</strong>：① 两位乘一位（如 $48 \times 6$）拆成 $40 \times 6 + 8 \times 6 = 240 + 48 = 288$ 验算一遍；② 写“答”前必回扫题干最后一句话，看清问的是<strong>“分别多少人”</strong>还是<strong>“共有多少人”</strong>！</li>
             </div>",数学 数据的分析（中位数、众数、方差、扇形统计图与样本估计总体） 计算失误 / 审题遗漏 2026-12-27
 "<div style=""font-size: 15px; font-weight: bold; color: #1f4e79; margin-bottom: 8px;"">
+                [数学] 平面直角坐标系中图形平移距离与对应点坐标转化 (2026-12-27)
+            </div>
+            <div style=""font-size: 14px; line-height: 1.6;"">
+                <p>6. 如图，点 $A, B$ 的坐标分别为 $(1, 2)$、$(4, 0)$，将三角形沿 $x$ 轴向右平移，得到三角形 $CDE$，已知 $DB = 1$，则点 $C$ 的坐标为（　）</p> <div class='spacer'></div> <p>A. $(2, 2)$　　B. $(4, 3)$　　C. $(3, 2)$　　D. $(4, 2)$</p> <div class='spacer'></div> <p><div class=""img-container""><img src=""../assets/20261227_math_q6_translate_coord.png"" /></div></p>
+            </div>","<div style=""margin-bottom: 10px; border-left: 3px solid #d9534f; padding-left: 8px;"">
+                <b style=""color: #d9534f;"">【错因复盘】</b><br/><p>你在原卷上圈出了题号，且最初错选了 B（后改正为 D）。这类题的易错点在于<strong>误把已知线段 $DB = 1$ 直接当成平移距离</strong>，或者没有看清点 $O$ 的对应点是 $D$，导致算错平移距离（实际平移距离是 $OD = OB - DB = 4 - 1 = 3$）。</p>
+            </div>
+            <div style=""margin-bottom: 10px; border-left: 3px solid #2e6da4; padding-left: 8px;"">
+                <b style=""color: #2e6da4;"">【标准解析】</b><br/><p>1. <strong>找准对应点与平移距离</strong>：</p> <li>$\triangle OAB$ 沿 $x$ 轴向右平移得到 $\triangle DCE$，因此原点 $O(0, 0)$ 的对应点是点 $D$，点 $A(1, 2)$ 的对应点是点 $C$。</li> <li>由点 $B(4, 0)$ 可知 $OB = 4$。</li> <li>又 $\because DB = 1$，且点 $D$ 在线段 $OB$ 上，$\therefore$ <strong>平移距离 $OD = OB - DB = 4 - 1 = 3$</strong>。</li> <p>2. <strong>求点 $C$ 坐标</strong>：</p> <li>沿 $x$ 轴向右平移 $3$ 个单位，横坐标加 $3$，纵坐标不变：</li> <p>$$C(1 + 3, 2) = (4, 2)$$</p> <div class='spacer'></div> <p><strong>答案</strong>：<strong>D</strong></p>
+            </div>
+            <div style=""margin-bottom: 10px; border-left: 3px solid #f0ad4e; padding-left: 8px;"">
+                <b style=""color: #f0ad4e;"">【秒杀技巧/核心口诀】</b><br/><li><strong>平移求坐标第一步先找“对应点间距”</strong>：切忌把重叠线段（如 $DB$）当成平移距离！平移距离永远等于<strong>任意一对对应点之间的距离</strong>（本题为 $OD = BE = AC$）。</li>
+            </div>",数学 平面直角坐标系中图形平移距离与对应点坐标转化 审题遗漏 / 思路卡壳 2026-12-27
+"<div style=""font-size: 15px; font-weight: bold; color: #1f4e79; margin-bottom: 8px;"">
+                [数学] 平面直角坐标系中点的平移规律探究（4步一周期模型） (2026-12-27)
+            </div>
+            <div style=""font-size: 14px; line-height: 1.6;"">
+                <p>8. 如图，在平面直角坐标系上有个点 $A(-1, 0)$，点 $A$ 第 $1$ 次向上跳动 $1$ 个单位至点 $A_1(-1, 1)$，紧接着第 $2$ 次向右跳动 $2$ 个单位至点 $A_2(1, 1)$，第 $3$ 次向上跳动 $1$ 个单位，第 $4$ 次向左跳动 $3$ 个单位，第 $5$ 次又向上跳动 $1$ 个单位，第 $6$ 次向右跳动 $4$ 个单位，……，依此规律跳动下去，点 $A$ 第 $2025$ 次跳动至点 $A_{2025}$ 的坐标是（　）</p> <div class='spacer'></div> <p>A. $(-506, 1012)$　　B. $(506, 1012)$　　C. $(-507, 1013)$　　D. $(507, 1013)$</p> <div class='spacer'></div> <p><div class=""img-container""><img src=""../assets/20261227_math_q8_point_jump.png"" /></div></p>
+            </div>","<div style=""margin-bottom: 10px; border-left: 3px solid #d9534f; padding-left: 8px;"">
+                <b style=""color: #d9534f;"">【错因复盘】</b><br/><p>你在原卷上圈出了题号，草稿列出了 $A_1 \sim A_6$ 的坐标并做对了，但这类周期规律题容易在<strong>余数分组与序号偏移</strong>（把 $k$ 和 $k+1$ 搞混，例如 $2025 = 4 \times 506 + 1$ 时误选成 $-506$ 或 $1012$）上出错，值得考前重点巩固。</p>
+            </div>
+            <div style=""margin-bottom: 10px; border-left: 3px solid #2e6da4; padding-left: 8px;"">
+                <b style=""color: #2e6da4;"">【标准解析】</b><br/><p>1. <strong>列举前 $8$ 个点，找出 $4$ 步一周期的规律</strong>：</p> <li>$A_1(-1, 1)$，$A_2(1, 1)$，$A_3(1, 2)$，$A_4(-2, 2)$；</li> <li>$A_5(-2, 3)$，$A_6(2, 3)$，$A_7(2, 4)$，$A_8(-3, 4)$；</li> <li>$A_9(-3, 5)$，……</li> <p>2. <strong>归纳第 $4k + 1$ 个点的通项公式（$k = 0, 1, 2, \dots$）</strong>：</p> <li>观察下标除以 $4$ 余 $1$ 的点：$A_1(-1, 1)$、$A_5(-2, 3)$、$A_9(-3, 5)$……</li> <li>每增加 $4$ 次（$k$ 增加 $1$），横坐标减 $1$，纵坐标加 $2$：</li> <p>$$A_{4k+1}\big(-(k + 1),\ 2k + 1\big)$$</p> <li><strong>回代检验</strong>：当 $k = 0$ 时，$A_1(-1, 1)$；当 $k = 1$ 时，$A_5(-2, 3)$，完全吻合！</li> <p>3. <strong>代入 $n = 2025$ 计算</strong>：</p> <li>$2025 \div 4 = 506 \cdots\cdots 1$，故 <strong>$k = 506$</strong>。</li> <li>横坐标：$-(506 + 1) = -507$；</li> <li>纵坐标：$2 \times 506 + 1 = 1013$。</li> <li>$\therefore A_{2025}(-507, 1013)$。</li> <div class='spacer'></div> <p><strong>答案</strong>：<strong>C</strong></p>
+            </div>
+            <div style=""margin-bottom: 10px; border-left: 3px solid #f0ad4e; padding-left: 8px;"">
+                <b style=""color: #f0ad4e;"">【秒杀技巧/核心口诀】</b><br/><li><strong>点跳动规律三步秒杀</strong>：① <strong>先列两轮</strong>（至少写到 $A_8$ 确认周期 $T=4$）；② <strong>按余数定通项</strong>（只需归纳与目标同余的那一列，如 $4k+1$）；③ <strong>用 $k=0, 1$ 反代验算</strong>，杜绝差 $1$ 错误！</li>
+            </div>",数学 平面直角坐标系中点的平移规律探究（4步一周期模型） 思路卡壳 2026-12-27
+"<div style=""font-size: 15px; font-weight: bold; color: #1f4e79; margin-bottom: 8px;"">
+                [数学] 图形平移的面积转化（等积法）与勾股定理综合 (2026-12-27)
+            </div>
+            <div style=""font-size: 14px; line-height: 1.6;"">
+                <p>10. 如图，将四边形 $ABCD$ 沿射线 $AD$ 的方向平移 $10\text{ cm}$ 得到四边形 $EFGH$，其中 $\angle C = 90^\circ$，$CD = 24\text{ cm}$，$WG = 8\text{ cm}$，则阴影部分的面积为________$\text{cm}^2$。</p> <div class='spacer'></div> <p><div class=""img-container""><img src=""../assets/20261227_math_q10_translate_area.png"" /></div></p>
+            </div>","<div style=""margin-bottom: 10px; border-left: 3px solid #d9534f; padding-left: 8px;"">
+                <b style=""color: #d9534f;"">【错因复盘】</b><br/><p>你在原卷中重点圈出了题号和图号，且答案先写成了 <code class=""inline-code"">152</code> 后修改为 <code class=""inline-code"">168</code>。本题难点在于<strong>双转化</strong>：既要把不规则阴影转化为<strong>直角梯形 $DHGW$</strong>，又要识别出 $\triangle WCG$ 是斜边 $CG = 10\text{ cm}$、直角边 $WG = 8\text{ cm}$ 的直角三角形，用勾股定理求出水平段 $WC = 6\text{ cm}$，绝不能误把平移距离 $10\text{ cm}$ 当作梯形的高！</p>
+            </div>
+            <div style=""margin-bottom: 10px; border-left: 3px solid #2e6da4; padding-left: 8px;"">
+                <b style=""color: #2e6da4;"">【标准解析】</b><br/><p>1. <strong>利用平移性质转化阴影面积（等积法）</strong>：</p> <li>由平移性质得 $S_{\text{四边形 }ABCD} = S_{\text{四边形 }EFGH}$。</li> <li>两图形同时减去公共重叠部分（四边形 $EFWD$）：</li> <p>$$S_{\text{阴影}} = S_{\text{四边形 }ABCD} - S_{\text{四边形 }EFWD} = S_{\text{四边形 }EFGH} - S_{\text{四边形 }EFWD} = S_{\text{梯形 }DHGW}$$</p> <p>2. <strong>用勾股定理求梯形的上底 $DW$</strong>：</p> <li>由平移性质得：$HG = CD = 24\text{ cm}$，$CG = DH = 10\text{ cm}$，且 $FG \parallel BC$。</li> <li>$\because \angle C = 90^\circ$ 且 $FG \parallel BC$，$\therefore \angle CWG = 90^\circ$（两直线平行，同位角相等），即 $\triangle WCG$ 是直角三角形。</li> <li>在 $\text{Rt}\triangle WCG$ 中，由勾股定理得：</li> <p>$$WC = \sqrt{CG^2 - WG^2} = \sqrt{10^2 - 8^2} = 6\text{ cm}$$</p> <li>$\therefore$ 梯形上底 <strong>$DW = CD - WC = 24 - 6 = 18\text{ cm}$</strong>。</li> <p>3. <strong>计算直角梯形 $DHGW$ 的面积</strong>：</p> <li>在直角梯形 $DHGW$ 中，$DW \parallel HG$，高为 <strong>$WG = 8\text{ cm}$</strong>：</li> <p>$$S_{\text{阴影}} = S_{\text{梯形 }DHGW} = \frac{1}{2}(DW + HG) \cdot WG = \frac{1}{2} \times (18 + 24) \times 8 = 168\text{ cm}^2$$</p> <div class='spacer'></div> <p><strong>答案</strong>：<strong>$168$</strong></p>
+            </div>
+            <div style=""margin-bottom: 10px; border-left: 3px solid #f0ad4e; padding-left: 8px;"">
+                <b style=""color: #f0ad4e;"">【秒杀技巧/核心口诀】</b><br/><li><strong>平移求不规则阴影面积口诀</strong>：<strong>“总面积相等，同减重叠留梯形”</strong>；</li> <li><strong>斜向平移警惕“高”</strong>：平移距离 $10\text{ cm}$ 是斜边 $CG$，不是高！必须先在角落的直角三角形中用<strong>勾股定理</strong>算出水平差 $WC$，再用垂直边 $WG$ 作梯形的高！</li>
+            </div>",数学 图形平移的面积转化（等积法）与勾股定理综合 思路卡壳 / 计算失误 2026-12-27
+"<div style=""font-size: 15px; font-weight: bold; color: #1f4e79; margin-bottom: 8px;"">
+                [数学] 含30°角的直角三角形性质与平移形成的平行四边形面积 (2026-12-27)
+            </div>
+            <div style=""font-size: 14px; line-height: 1.6;"">
+                <p>12. 如图，在 $\text{Rt}\triangle ABC$ 中，$\angle C = 90^\circ$，$\angle ABC = 30^\circ$，$AB = 10$，将 $\triangle ABC$ 沿 $CB$ 方向向右平移得到 $\triangle DEF$，若四边形 $ABED$ 的面积为 $20$，则平移距离为________。</p> <div class='spacer'></div> <p><div class=""img-container""><img src=""../assets/20261227_math_q12_rt_translate.png"" /></div></p>
+            </div>","<div style=""margin-bottom: 10px; border-left: 3px solid #d9534f; padding-left: 8px;"">
+                <b style=""color: #d9534f;"">【错因复盘】</b><br/><p>你在原卷上圈出了题号。本题关键在于建立两个几何反射弧：① 看到 $\angle C = 90^\circ, \angle ABC = 30^\circ, AB = 10$ 立刻算出 $AC = 5$；② 识别出平移形成的<strong>四边形 $ABED$ 是平行四边形</strong>，且它的高正好是 $AC$，底正好是平移距离 $BE$（或 $AD$）。</p>
+            </div>
+            <div style=""margin-bottom: 10px; border-left: 3px solid #2e6da4; padding-left: 8px;"">
+                <b style=""color: #2e6da4;"">【标准解析】</b><br/><p>1. <strong>利用含 $30^\circ$ 角的直角三角形求高 $AC$</strong>：</p> <li>在 $\text{Rt}\triangle ABC$ 中，$\angle C = 90^\circ$，$\angle ABC = 30^\circ$，$AB = 10$，</li> <li>根据“$30^\circ$ 角所对的直角边等于斜边的一半”：</li> <p>$$AC = \frac{1}{2} AB = \frac{1}{2} \times 10 = 5$$</p> <p>2. <strong>利用平移性质确定平行四边形 $ABED$ 的底与高</strong>：</p> <li>由平移性质得：$AD \parallel BE$ 且 $AD = BE$，故<strong>四边形 $ABED$ 是平行四边形</strong>；</li> <li>线段 $BE$（或 $AD$）的长度即为平移距离；</li> <li>又 $\because AC \perp CB$（即 $AC \perp BE$），$\therefore$ 平行四边形 $ABED$ 中以 $BE$ 为底边的高就是 <strong>$AC = 5$</strong>。</li> <p>3. <strong>列方程求平移距离</strong>：</p> <p>$$S_{\text{四边形 }ABED} = BE \cdot AC = 20 \implies BE \times 5 = 20 \implies BE = 4$$</p> <div class='spacer'></div> <p><strong>答案</strong>：<strong>$4$</strong></p>
+            </div>
+            <div style=""margin-bottom: 10px; border-left: 3px solid #f0ad4e; padding-left: 8px;"">
+                <b style=""color: #f0ad4e;"">【秒杀技巧/核心口诀】</b><br/><li><strong>平移扫出平行四边形</strong>：斜边 $AB$ 沿水平方向平移扫出的四边形 $ABED$ 必为<strong>平行四边形</strong>，其面积 $= \text{平移距离} \times \text{铅垂高}$！</li>
+            </div>",数学 含30°角的直角三角形性质与平移形成的平行四边形面积 思路卡壳 2026-12-27
+"<div style=""font-size: 15px; font-weight: bold; color: #1f4e79; margin-bottom: 8px;"">
                 [物理] 凸透镜成像规律应用（投影仪原理与虚实像辨析） (2026-12-27)
             </div>
             <div style=""font-size: 14px; line-height: 1.6;"">
