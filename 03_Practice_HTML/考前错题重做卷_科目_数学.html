@@ -733,7 +733,7 @@
         </div>
 
         <div class="exam-title">无纸化错题重做本 · 数学专项</div>
-        <div class="exam-subtitle">科目专项：数学错题本（共 8 题）  |  支持全屏作答 & 直接在题干/配图上画辅助线</div>
+        <div class="exam-subtitle">科目专项：数学错题本（共 11 题）  |  支持全屏作答 & 直接在题干/配图上画辅助线</div>
 
         <!-- 顶部交互控制栏 -->
         <div class="control-bar no-print">
@@ -744,7 +744,7 @@
                 </select>
                 <select class="filter-select" id="filter-error" onchange="applyFilters()">
                     <option value="ALL">全部错因</option>
-                    <option value="审题遗漏">审题遗漏</option><option value="思路卡壳">思路卡壳</option><option value="思路卡壳 / 审题遗漏">思路卡壳 / 审题遗漏</option><option value="思路卡壳 / 计算失误">思路卡壳 / 计算失误</option>
+                    <option value="审题遗漏">审题遗漏</option><option value="审题遗漏 / 思路卡壳">审题遗漏 / 思路卡壳</option><option value="思路卡壳">思路卡壳</option><option value="思路卡壳 / 审题遗漏">思路卡壳 / 审题遗漏</option><option value="思路卡壳 / 计算失误">思路卡壳 / 计算失误</option><option value="概念不清 / 审题遗漏">概念不清 / 审题遗漏</option><option value="计算失误 / 审题遗漏">计算失误 / 审题遗漏</option>
                 </select>
                 <label style="font-size:13px; color:#475569; cursor:pointer; display:flex; align-items:center; gap:4px;">
                     <input type="checkbox" id="hide-mastered" onchange="applyFilters()"> 隐藏已掌握
@@ -757,7 +757,7 @@
                 </button>
             </div>
             <div class="mode-group">
-                <span class="progress-pill" id="progress-text">已掌握 0 / 8</span>
+                <span class="progress-pill" id="progress-text">已掌握 0 / 11</span>
                 <button class="btn btn-secondary" style="padding:6px 12px; font-size:13px;" id="mode-btn" onclick="toggleFocusMode()">🎯 单题专注模式</button>
             </div>
         </div>
@@ -1905,12 +1905,441 @@
             
         </div>
         
+        <div class="problem-card" id="card-9" data-idx="9" data-id="q_99d1db12ad" data-subject="数学" data-error="概念不清 / 审题遗漏">
+            <div class="problem-header">
+                <span class="q-num">第 9 题</span>
+                <span class="q-tag q-subj">数学</span>
+                <span class="q-tag q-topic">平面直角坐标系中的平移距离、中心对称与绕原点顺时针旋转90°</span>
+                <span class="q-tag q-err">概念不清 / 审题遗漏</span>
+                <span class="q-tag q-date">2026-12-27</span>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(9, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_99d1db12ad', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(9, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(9, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(9, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(9, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(9, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(9, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(9, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(9, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(9, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(9, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(9)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(9)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(9)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(9, this)" title="加高草稿区">↕️</button>
+                    <span class="tool-sep">|</span><button class="tool-btn pin-fig-btn" onclick="openPinFigure('../assets/20261227_math_q13_grid_rotate.png', '第 9 题配图')" title="悬浮画中画看图（写步骤/看解析不丢图）">📌 浮窗</button>
+                    <button class="tool-btn sol-tool-btn" id="sol-tool-btn-9" onclick="toggleSolution(9)" title="在右侧抽屉打开错因与解析">👁️ 解析</button>
+                </div>
+            </div>
+
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-9">
+                <div class="problem-body">
+                    <p>如图，方格纸中的每个小方格都是边长为 $1$ 个单位的正方形，在建立平面直角坐标系后，$\triangle ABC$ 的顶点都在格点上，点 $C$ 的坐标为 $(4, -1)$。</p>
+<div class='spacer'></div>
+<p>(1) 把 $\triangle ABC$ 向上平移 $5$ 个单位向左 $3$ 个单位后得到对应的 $\triangle A_1B_1C_1$，画出 $\triangle A_1B_1C_1$，并写出 $C_1$ 的坐标，线段 $AC$ 平移距离为________；</p>
+<p>(2) 以原点 $O$ 为对称中心，再画出 $\triangle ABC$ 关于原点 $O$ 对称的 $\triangle A_2B_2C_2$，并写出 $C_2$ 的坐标；</p>
+<p>(3) 画出 $\triangle ABC$ 绕原点 $O$ 顺时针旋转 $90^\circ$ 得到的 $\triangle A_3B_3C_3$，写出 $C_3$ 坐标；</p>
+<p>(4) 找旋转中心和中心对称的对称中心方法是：________。</p>
+<div class='spacer'></div>
+<p><div class="img-container"><img src="../assets/20261227_math_q13_grid_rotate.png" /></div></p>
+                </div>
+                <div class="scratch-space" id="space-9"></div>
+                <svg class="scratch-canvas no-print" id="canvas-9" data-id="q_99d1db12ad"></svg>
+            </div>
+
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" id="sol-btn-9" onclick="toggleSolution(9)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(9, this)">🔥 做一道变式题</button>
+            </div>
+
+            <!-- 解析原位锚点（在右侧抽屉打开期间移入抽屉，关闭后原样归位） -->
+            <div class="sol-anchor" id="sol-anchor-9"></div>
+            <div class="solution-panel hidden" id="sol-9" data-idx="9" data-qid="q_99d1db12ad" data-img="../assets/20261227_math_q13_grid_rotate.png" data-has-tip="1">
+                <div class="solution-section" data-sec="error">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>1. <strong>第 (1) 问平移距离概念混淆</strong>：你在横线上填了 <code class="inline-code">5</code>，只取了“向上平移 $5$ 个单位”的竖直分量，忽略了同时“向左平移 $3$ 个单位”的水平分量。<strong>平移距离是对应点连线的直线段长度</strong>，必须用勾股定理计算斜边 $\sqrt{3^2 + 5^2} = \sqrt{34}$。</p>
+<p>2. <strong>第 (3) 问旋转方向看反</strong>：题目要求绕原点 $O$ <strong>顺时针</strong>旋转 $90^\circ$（应从第四象限转到<strong>第三象限</strong>），但你在网格中画到了第一象限，并把 $C_3$ 误写成了 $(1, 4)$，实际做成了<strong>逆时针</strong>旋转 $90^\circ$。</p></div>
+                </div>
+                <div class="solution-section" data-sec="sol">
+                    <div class="sec-title sol-title">
+                        <span>【标准解析】</span>
+                        <button class="btn-mini-pin no-print" onclick="openPinFigure('../assets/20261227_math_q13_grid_rotate.png', '第 9 题配图')">📌 浮窗对照原图</button>
+                    </div>
+                    <div class="sec-content"><p>由图可知，$\triangle ABC$ 三个顶点的坐标分别为 $A(1, -4)$、$B(5, -4)$、$C(4, -1)$。</p>
+<div class='spacer'></div>
+<p>1. <strong>第 (1) 问（平移与平移距离）</strong>：</p>
+<li>向上平移 $5$ 个单位、向左平移 $3$ 个单位，各顶点坐标变换为 $(x, y) \to (x - 3, y + 5)$：</li>
+<p>$$A_1(-2, 1), \quad B_1(2, 1), \quad C_1(1, 4)$$</p>
+<li><strong>线段 $AC$ 的平移距离</strong>等于对应点 $C(4, -1)$ 与 $C_1(1, 4)$ 之间的距离：</li>
+<p>$$CC_1 = \sqrt{(-3)^2 + 5^2} = \sqrt{9 + 25} = \sqrt{34}$$</p>
+<p>2. <strong>第 (2) 问（关于原点中心对称）</strong>：</p>
+<li>关于原点对称的坐标规律为 $(x, y) \to (-x, -y)$：</li>
+<p>$$A_2(-1, 4), \quad B_2(-5, 4), \quad C_2(-4, 1)$$</p>
+<p>3. <strong>第 (3) 问（绕原点顺时针旋转 $90^\circ$）</strong>：</p>
+<li><strong>顺时针旋转 $90^\circ$ 坐标公式</strong>：$(x, y) \to (y, -x)$（第四象限转至<strong>第三象限</strong>）：</li>
+<p>$$A_3(-4, -1), \quad B_3(-4, -5), \quad C_3(-1, -4)$$</p>
+<li>在第三象限顺次连接 $A_3, B_3, C_3$ 即得 $\triangle A_3B_3C_3$，$C_3$ 坐标为 <strong>$(-1, -4)$</strong>。</li>
+<li>（<em class="pos-tag">补充</em>：若求半径线段 $OC$ 绕原点旋转 $90^\circ$ 扫过的扇形面积，由 $OC = \sqrt{4^2 + (-1)^2} = \sqrt{17}$，面积为 $S = \frac{90^\circ}{360^\circ}\pi \cdot OC^2 = \frac{17}{4}\pi$。）</li>
+<p>4. <strong>第 (4) 问（找旋转中心与对称中心）</strong>：</p>
+<li><strong>旋转中心</strong>：任意两组对应点连线的<strong>垂直平分线的交点</strong>；</li>
+<li><strong>对称中心</strong>：任意两组对应点连线的<strong>交点</strong>（或任一组对应点连线的<strong>中点</strong>）。</li></div>
+                </div>
+                <div class="solution-section" data-sec="tip">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><li><strong>平移距离看斜边</strong>：水平移 $a$、竖直移 $b$，平移距离永远是 $\sqrt{a^2 + b^2}$，不是单独的 $a$ 或 $b$！</li>
+<li><strong>绕原点旋转 $90^\circ$ 象限防错法</strong>：先用手指比划钟表指针方向定出<strong>目标象限</strong>，再用口诀——<strong>顺时针 $(x, y) \to (y, -x)$，逆时针 $(x, y) \to (-y, x)$</strong>，正负号一秒核对不翻车！</li></div>
+                </div>
+            </div>
+
+            
+            <div class="var-panel hidden" id="var-9">
+                <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式批注</span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_9', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_9', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_9', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter('var_9', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('var_9', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('var_9', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('var_9', this)" title="套索拖动挪位置">🧲</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_9', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_9', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_9', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('var_9')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('var_9')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_9')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_9', this)" title="加高草稿区">↕️</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-var_9">
+                    <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
+<p>在平面直角坐标系中，点 $P(3, -2)$ 先向右平移 $4$ 个单位，再向下平移 $3$ 个单位得到点 $P_1$，则点 $P$ 的平移距离为________；若将点 $P(3, -2)$ 绕原点 $O$ 顺时针旋转 $90^\circ$ 得到点 $P_2$，则点 $P_2$ 的坐标为________。</p></div>
+                    <div class="scratch-space" id="space-var_9"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-var_9" data-id="q_99d1db12ad_var"></svg>
+                </div>
+                
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(9, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-9"><p><strong>变式题解析</strong>：</p>
+<p>1. 水平平移 $4$ 个单位，竖直平移 $3$ 个单位，由勾股定理得平移距离为 $\sqrt{4^2 + 3^2} = 5$。</p>
+<p>2. 点 $P(3, -2)$ 在第四象限，绕原点顺时针旋转 $90^\circ$ 进入第三象限，由公式 $(x, y) \to (y, -x)$ 得 $P_2(-2, -3)$。</p>
+<div class='spacer'></div>
+<p><strong>答案</strong>：$5$；$(-2, -3)$</p></div>
+                
+            </div>
+            
+        </div>
+        
+        <div class="problem-card" id="card-10" data-idx="10" data-id="q_8823e992fc" data-subject="数学" data-error="审题遗漏 / 思路卡壳">
+            <div class="problem-header">
+                <span class="q-num">第 10 题</span>
+                <span class="q-tag q-subj">数学</span>
+                <span class="q-tag q-topic">等边三角形与120°等腰三角形半角模型（截长补短与旋转全等）</span>
+                <span class="q-tag q-err">审题遗漏 / 思路卡壳</span>
+                <span class="q-tag q-date">2026-12-27</span>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(10, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_8823e992fc', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(10, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(10, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(10, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(10, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(10, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(10, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(10, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(10, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(10, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(10, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(10)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(10)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(10)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(10, this)" title="加高草稿区">↕️</button>
+                    <span class="tool-sep">|</span><button class="tool-btn pin-fig-btn" onclick="openPinFigure('../assets/20261227_math_q23_half_angle.png', '第 10 题配图')" title="悬浮画中画看图（写步骤/看解析不丢图）">📌 浮窗</button>
+                    <button class="tool-btn sol-tool-btn" id="sol-tool-btn-10" onclick="toggleSolution(10)" title="在右侧抽屉打开错因与解析">👁️ 解析</button>
+                </div>
+            </div>
+
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-10">
+                <div class="problem-body">
+                    <p>如图，$\triangle ABC$ 是正三角形，$\triangle BDC$ 是顶角 $\angle BDC = 120^\circ$ 的等腰三角形，以 $D$ 为顶点作一个 $60^\circ$ 角，使角的两边分别交边 $AB, CA$ 的延长线于 $M, N$ 两点，连接 $MN$。请直接写出线段 $BM, MN, NC$ 之间的关系，并加以证明。</p>
+<div class='spacer'></div>
+<p><div class="img-container"><img src="../assets/20261227_math_q23_half_angle.png" /></div></p>
+                </div>
+                <div class="scratch-space" id="space-10"></div>
+                <svg class="scratch-canvas no-print" id="canvas-10" data-id="q_8823e992fc"></svg>
+            </div>
+
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" id="sol-btn-10" onclick="toggleSolution(10)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(10, this)">🔥 做一道变式题</button>
+            </div>
+
+            <!-- 解析原位锚点（在右侧抽屉打开期间移入抽屉，关闭后原样归位） -->
+            <div class="sol-anchor" id="sol-anchor-10"></div>
+            <div class="solution-panel hidden" id="sol-10" data-idx="10" data-qid="q_8823e992fc" data-img="../assets/20261227_math_q23_half_angle.png" data-has-tip="1">
+                <div class="solution-section" data-sec="error">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>你在原卷中第 (1)、(2) 问证明非常规范且完全正确，但在第 (3) 问画出了辅助图后<strong>遗漏了最终结论</strong>。半角模型中当动点跑到延长线上时，原本的“和关系 $MN = BM + NC$”会转化为<strong>“差关系”</strong>，核心依然是通过旋转/截长补短构造全等三角形。</p></div>
+                </div>
+                <div class="solution-section" data-sec="sol">
+                    <div class="sec-title sol-title">
+                        <span>【标准解析】</span>
+                        <button class="btn-mini-pin no-print" onclick="openPinFigure('../assets/20261227_math_q23_half_angle.png', '第 10 题配图')">📌 浮窗对照原图</button>
+                    </div>
+                    <div class="sec-content"><p><strong>结论</strong>：<strong>$MN = NC - BM$</strong>（或写作 $NC = MN + BM$）。</p>
+<div class='spacer'></div>
+<p><strong>证明思路（截长法 / 旋转法）</strong>：</p>
+<p>1. <strong>利用等边三角形与 $120^\circ$ 等腰三角形确定直角</strong>：</p>
+<li>$\because \triangle ABC$ 是等边三角形，$\therefore \angle ABC = \angle ACB = 60^\circ$。</li>
+<li>$\because \triangle BDC$ 是等腰三角形且 $\angle BDC = 120^\circ$，$\therefore BD = CD$，$\angle DBC = \angle DCB = 30^\circ$。</li>
+<li>$\therefore \angle ABD = \angle ACD = 60^\circ + 30^\circ = 90^\circ$，进而邻补角 <strong>$\angle MBD = 180^\circ - 90^\circ = 90^\circ$</strong>。</li>
+<p>2. <strong>在 $CN$ 上截取 $CE = BM$，连接 $DE$，证第一次全等</strong>：</p>
+<li>在 $\triangle MBD$ 和 $\triangle ECD$ 中：</li>
+<p>$$BM = CE, \quad \angle MBD = \angle ECD = 90^\circ, \quad BD = CD$$</p>
+<li>$\therefore$ <strong>$\triangle MBD \cong \triangle ECD \ (\text{SAS})$</strong>。</li>
+<li>$\therefore$ <strong>$DM = DE$</strong>，且 <strong>$\angle BDM = \angle CDE$</strong>。</li>
+<p>3. <strong>导角证第二次全等</strong>：</p>
+<li>$\because \angle MDN = 60^\circ$，$\angle BDC = 120^\circ$，</li>
+<li>观察图中角的关系：$\angle BDC = \angle BDN + \angle NDC = (\angle MDN - \angle BDM) + \angle NDC = 120^\circ$，</li>
+<li>整理得 $\angle NDC - \angle BDM = 60^\circ$（即 $\angle NDC - \angle CDE = 60^\circ$）。</li>
+<li>$\therefore$ <strong>$\angle NDE = \angle NDC - \angle CDE = 60^\circ = \angle MDN$</strong>。</li>
+<li>在 $\triangle MDN$ 和 $\triangle EDN$ 中：</li>
+<p>$$DM = DE, \quad \angle MDN = \angle EDN = 60^\circ, \quad DN = DN$$</p>
+<li>$\therefore$ <strong>$\triangle MDN \cong \triangle EDN \ (\text{SAS})$</strong>。</li>
+<li>$\therefore MN = NE = NC - CE = NC - BM$，即 <strong>$MN = NC - BM$</strong>。</li></div>
+                </div>
+                <div class="solution-section" data-sec="tip">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><li><strong>$120^\circ$ 含 $60^\circ$ 半角模型口诀</strong>：</li>
+<li>$M, N$ 在<strong>边上</strong>：$MN = BM + NC$（延长补短）；</li>
+<li>$M, N$ 在<strong>延长线上</strong>：<strong>大线段 = 另外两段之和</strong>（看图哪条边最长，本题 $NC$ 最长，故 $NC = MN + BM$，即 $MN = NC - BM$）。</li></div>
+                </div>
+            </div>
+
+            
+            <div class="var-panel hidden" id="var-10">
+                <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式批注</span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_10', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_10', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_10', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter('var_10', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('var_10', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('var_10', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('var_10', this)" title="套索拖动挪位置">🧲</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_10', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_10', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_10', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('var_10')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('var_10')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_10')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_10', this)" title="加高草稿区">↕️</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-var_10">
+                    <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
+<p>若在上题条件中，改为点 $M$ 在边 $BA$ 的延长线上（$A$ 上方），点 $N$ 在边 $AC$ 的延长线上（$C$ 下方），其余条件不变（$\angle MDN = 60^\circ$），则线段 $BM, MN, NC$ 之间的数量关系为________。</p></div>
+                    <div class="scratch-space" id="space-var_10"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-var_10" data-id="q_8823e992fc_var"></svg>
+                </div>
+                
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(10, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-10"><p><strong>变式题解析</strong>：</p>
+<p>与原题第 (3) 问完全对称，此时 $BM$ 是最长线段。在 $BM$ 上截取 $BE = CN$，连接 $DE$，先证 $\triangle NCD \cong \triangle EBD \ (\text{SAS})$，再证 $\triangle MDN \cong \triangle MDE \ (\text{SAS})$，可得 $MN = ME = BM - BE = BM - NC$。</p>
+<div class='spacer'></div>
+<p><strong>答案</strong>：$MN = BM - NC$（或 $BM = MN + NC$）</p></div>
+                
+            </div>
+            
+        </div>
+        
+        <div class="problem-card" id="card-11" data-idx="11" data-id="q_58263311fc" data-subject="数学" data-error="计算失误 / 审题遗漏">
+            <div class="problem-header">
+                <span class="q-num">第 11 题</span>
+                <span class="q-tag q-subj">数学</span>
+                <span class="q-tag q-topic">数据的分析（中位数、众数、方差、扇形统计图与样本估计总体）</span>
+                <span class="q-tag q-err">计算失误 / 审题遗漏</span>
+                <span class="q-tag q-date">2026-12-27</span>
+                <button class="btn-fullscreen no-print" onclick="toggleFullscreenCard(11, this)" title="全屏沉浸作答">
+                    🖥️ 全屏
+                </button>
+                <button class="btn-mastery no-print" onclick="toggleMastery('q_58263311fc', this)" title="点击标记掌握状态">
+                    ⬜ 待复习
+                </button>
+            </div>
+
+            <!-- 精简吸顶画笔工具栏（绝不抖动折行） -->
+            <div class="scratchpad-toolbar no-print">
+                <span class="toolbar-label">✏️ 批注</span>
+                <div class="toolbar-tools">
+                    <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen(11, '#1e293b', this)" title="黑笔">⚫</button>
+                    <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen(11, '#dc2626', this)" title="红笔">🔴</button>
+                    <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen(11, '#2563eb', this)" title="蓝笔">🔵</button>
+                    <button class="tool-btn" onclick="setHighlighter(11, this)" title="荧光笔划重点">🖍️</button>
+                    <button class="tool-btn" onclick="setEraser(11, this)" title="整笔橡皮擦">🧹</button>
+                    <button class="tool-btn" onclick="setLassoErase(11, this)" title="画圈擦除">⭕</button>
+                    <button class="tool-btn" onclick="setLassoMove(11, this)" title="套索拖动挪位置">🧲</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize(11, 2.0, this)" title="细笔">细</button>
+                    <button class="tool-btn size-btn" data-size="3.2" onclick="setSize(11, 3.2, this)" title="中笔">中</button>
+                    <button class="tool-btn size-btn" data-size="5.0" onclick="setSize(11, 5.0, this)" title="粗笔">粗</button>
+                    <span class="tool-sep">|</span>
+                    <button class="tool-btn" onclick="undoCanvas(11)" title="撤销">↩️</button>
+                    <button class="tool-btn" onclick="redoCanvas(11)" title="重做">↪️</button>
+                    <button class="tool-btn" onclick="clearCanvas(11)" title="清空">🗑️</button>
+                    <button class="tool-btn" onclick="toggleScratchSpace(11, this)" title="加高草稿区">↕️</button>
+                    <span class="tool-sep">|</span><button class="tool-btn pin-fig-btn" onclick="openPinFigure('../assets/20261227_math_q21_pie_chart.png', '第 11 题配图')" title="悬浮画中画看图（写步骤/看解析不丢图）">📌 浮窗</button>
+                    <button class="tool-btn sol-tool-btn" id="sol-tool-btn-11" onclick="toggleSolution(11)" title="在右侧抽屉打开错因与解析">👁️ 解析</button>
+                </div>
+            </div>
+
+            <!-- 整题可手写区域：覆盖题干 + 配图 + 下方演算白板（真矢量 SVG，任意放大不失真） -->
+            <div class="drawable-zone" id="zone-11">
+                <div class="problem-body">
+                    <p>从七、八年级各随机抽取了 $10$ 名学生的法律知识竞赛成绩（百分制），成绩得分用 $x$ 表示，共分成四组：$A.\ 80 \le x < 85$，$B.\ 85 \le x < 90$，$C.\ 90 \le x < 95$，$D.\ 95 \le x \le 100$。</p>
+<div class='spacer'></div>
+<p>七年级 $10$ 名学生的成绩是：$99, 80, 99, 86, 99, 96, 90, 100, 89, 82$。</p>
+<p>八年级 $10$ 名学生的成绩在 $C$ 组中的数据是：$94, 90, 92$。</p>
+<div class='spacer'></div>
+<p>| 年级 | 平均数 | 中位数 | 众数 | 方差 |</p>
+<p>| :---: | :---: | :---: | :---: | :---: |</p>
+<p>| 七年级 | $92$ | $b$ | $c$ | $52$ |</p>
+<p>| 八年级 | $92$ | $93$ | $100$ | $50.4$ |</p>
+<div class='spacer'></div>
+<p><div class="img-container"><img src="../assets/20261227_math_q21_pie_chart.png" /></div></p>
+<div class='spacer'></div>
+<p>根据以上信息，解答下列问题：</p>
+<p>(1) 这次测试中________年级成绩更平衡，更稳定；</p>
+<p>(2) 直接写出上述 $a, b, c$ 的值：$a =$________，$b =$________，$c =$________；</p>
+<p>(3) 若七年级有 $480$ 名学生参加测试，八年级有 $500$ 名学生参加测试，估计七、八年级成绩为优秀（$x \ge 90$）的学生<strong>共有</strong>多少人？</p>
+                </div>
+                <div class="scratch-space" id="space-11"></div>
+                <svg class="scratch-canvas no-print" id="canvas-11" data-id="q_58263311fc"></svg>
+            </div>
+
+            <!-- 交互操作按钮 -->
+            <div class="action-bar no-print">
+                <button class="btn btn-primary" id="sol-btn-11" onclick="toggleSolution(11)">👁️ 查看错因与解析</button>
+                <button class="btn btn-accent" onclick="toggleVariation(11, this)">🔥 做一道变式题</button>
+            </div>
+
+            <!-- 解析原位锚点（在右侧抽屉打开期间移入抽屉，关闭后原样归位） -->
+            <div class="sol-anchor" id="sol-anchor-11"></div>
+            <div class="solution-panel hidden" id="sol-11" data-idx="11" data-qid="q_58263311fc" data-img="../assets/20261227_math_q21_pie_chart.png" data-has-tip="1">
+                <div class="solution-section" data-sec="error">
+                    <div class="sec-title error-title">【错因复盘】</div>
+                    <div class="sec-content"><p>1. <strong>简单乘法口算失误</strong>：第 (3) 问中，你正确列出了七年级优秀人数算式 $480 \times \frac{6}{10}$，却把 $48 \times 6 = 288$ 错算成了 <code class="inline-code">308</code>；</p>
+<p>2. <strong>审题漏读关键字“共有”</strong>：题目问的是七、八年级优秀学生<strong>共有</strong>多少人，你分别写出“七年级有 308 人，八年级有 350 人”后便结束作答，漏掉了最后一步求和！</p></div>
+                </div>
+                <div class="solution-section" data-sec="sol">
+                    <div class="sec-title sol-title">
+                        <span>【标准解析】</span>
+                        <button class="btn-mini-pin no-print" onclick="openPinFigure('../assets/20261227_math_q21_pie_chart.png', '第 11 题配图')">📌 浮窗对照原图</button>
+                    </div>
+                    <div class="sec-content"><p>1. <strong>第 (1) 问</strong>：$\because 50.4 < 52$，八年级方差更小，$\therefore$ <strong>八</strong>年级成绩更平衡、更稳定。</p>
+<p>2. <strong>第 (2) 问</strong>：</p>
+<li>八年级 $C$ 组有 $3$ 人，占 $\frac{3}{10} = 30\%$，故 $a\% = 1 - 20\% - 10\% - 30\% = 40\%$，即 <strong>$a = 40$</strong>；</li>
+<li>七年级成绩从小到大排列：$80, 82, 86, 89, \mathbf{90, 96}, 99, 99, 99, 100$，中位数 <strong>$b = \frac{90 + 96}{2} = 93$</strong>；</li>
+<li>出现次数最多的是 $99$（$3$ 次），众数 <strong>$c = 99$</strong>。</li>
+<p>3. <strong>第 (3) 问（样本估计总体 + 求总和）</strong>：</p>
+<li>七年级样本中 $x \ge 90$ 的有 $90, 96, 99, 99, 99, 100$，共 $6$ 人，占比 $\frac{6}{10} = 60\%$，估计七年级优秀人数为：</li>
+<p>$$480 \times \frac{6}{10} = 48 \times 6 = \mathbf{288}\text{（人）}$$</p>
+<li>八年级成绩优秀（$C$ 组和 $D$ 组）占比为 $30\% + 40\% = 70\%$，估计八年级优秀人数为：</li>
+<p>$$500 \times 70\% = \mathbf{350}\text{（人）}$$</p>
+<li><strong>合并求总人数</strong>：</li>
+<p>$$288 + 350 = \mathbf{638}\text{（人）}$$</p>
+<li><strong>答</strong>：估计七、八年级成绩为优秀的学生共有 <strong>$638$ 人</strong>。</li></div>
+                </div>
+                <div class="solution-section" data-sec="tip">
+                    <div class="sec-title tip-title">【核心结论 / 秒杀技巧】</div>
+                    <div class="sec-content"><li><strong>统计大题防丢分两件套</strong>：① 两位乘一位（如 $48 \times 6$）拆成 $40 \times 6 + 8 \times 6 = 240 + 48 = 288$ 验算一遍；② 写“答”前必回扫题干最后一句话，看清问的是<strong>“分别多少人”</strong>还是<strong>“共有多少人”</strong>！</li></div>
+                </div>
+            </div>
+
+            
+            <div class="var-panel hidden" id="var-11">
+                <div class="var-header">🔥 【举一反三 · 同类变式巩固】</div>
+                <div class="scratchpad-toolbar no-print">
+                    <span class="toolbar-label">✏️ 变式批注</span>
+                    <div class="toolbar-tools">
+                        <button class="tool-btn pen-btn active" data-color="#1e293b" onclick="setPen('var_11', '#1e293b', this)" title="黑笔">⚫</button>
+                        <button class="tool-btn pen-btn" data-color="#dc2626" onclick="setPen('var_11', '#dc2626', this)" title="红笔">🔴</button>
+                        <button class="tool-btn pen-btn" data-color="#2563eb" onclick="setPen('var_11', '#2563eb', this)" title="蓝笔">🔵</button>
+                        <button class="tool-btn" onclick="setHighlighter('var_11', this)" title="荧光笔划重点">🖍️</button>
+                        <button class="tool-btn" onclick="setEraser('var_11', this)" title="整笔橡皮擦">🧹</button>
+                        <button class="tool-btn" onclick="setLassoErase('var_11', this)" title="画圈擦除">⭕</button>
+                        <button class="tool-btn" onclick="setLassoMove('var_11', this)" title="套索拖动挪位置">🧲</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn size-btn active" data-size="2.0" onclick="setSize('var_11', 2.0, this)" title="细笔">细</button>
+                        <button class="tool-btn size-btn" data-size="3.2" onclick="setSize('var_11', 3.2, this)" title="中笔">中</button>
+                        <button class="tool-btn size-btn" data-size="5.0" onclick="setSize('var_11', 5.0, this)" title="粗笔">粗</button>
+                        <span class="tool-sep">|</span>
+                        <button class="tool-btn" onclick="undoCanvas('var_11')" title="撤销">↩️</button>
+                        <button class="tool-btn" onclick="redoCanvas('var_11')" title="重做">↪️</button>
+                        <button class="tool-btn" onclick="clearCanvas('var_11')" title="清空">🗑️</button>
+                        <button class="tool-btn" onclick="toggleScratchSpace('var_11', this)" title="加高草稿区">↕️</button>
+                    </div>
+                </div>
+                <div class="drawable-zone" id="zone-var_11">
+                    <div class="problem-body var-body"><p><strong>变式题</strong>：</p>
+<p>某校七年级有 $520$ 人，八年级有 $450$ 人。随机各抽 $20$ 人进行体能测试，七年级有 $13$ 人达标，八年级达标率为 $80\%$，请估计该校七、八年级体能测试达标的学生共有多少人？</p></div>
+                    <div class="scratch-space" id="space-var_11"></div>
+                    <svg class="scratch-canvas no-print" id="canvas-var_11" data-id="q_58263311fc_var"></svg>
+                </div>
+                
+                <button class="btn btn-sm btn-outline" onclick="toggleVarAns(11, this)">查看变式题解析</button>
+                <div class="var-ans hidden" id="var-ans-11"><p><strong>变式题解析</strong>：</p>
+<li>七年级估计达标人数：$520 \times \frac{13}{20} = 26 \times 13 = 338$（人）；</li>
+<li>八年级估计达标人数：$450 \times 80\% = 360$（人）；</li>
+<li>共有达标人数：$338 + 360 = 698$（人）。</li>
+<div class='spacer'></div>
+<p><strong>答案</strong>：$698$ 人</p></div>
+                
+            </div>
+            
+        </div>
+        
         </div>
 
         <!-- 单题专注模式底部导航 -->
         <div class="single-nav hidden no-print" id="single-nav">
             <button class="btn btn-outline" onclick="prevCard()">⬅️ 上一题</button>
-            <span id="single-indicator" style="font-size:14px; font-weight:600; color:#334155;">1 / 8</span>
+            <span id="single-indicator" style="font-size:14px; font-weight:600; color:#334155;">1 / 11</span>
             <button class="btn btn-outline" onclick="nextCard()">下一题 ➡️</button>
             <button class="btn btn-accent" onclick="randomCard()">🎲 随机抽一题</button>
         </div>
